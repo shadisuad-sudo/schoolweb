@@ -2,25 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>البستان · بستان زيتونة</title>
+  <title>الرئيسية · بستان زيتونة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
-<body class="app-page orchard-page">
-  <header class="topbar"><a class="brand" href="home.html"><span class="brand-mark">🫒</span><span>بستان زيتونة</span></a><div class="connection-pill"><span class="status-dot"></span> متصل</div></header>
+<body class="app-page learning-home">
+  <header class="topbar learning-topbar"><a class="brand" href="home.html"><span class="brand-mark">🫒</span><span>بستان زيتونة</span></a><div class="connection-pill"><span class="status-dot"></span> متصل</div></header>
   <main class="page-content">
-    <section class="welcome-row"><div><p class="eyebrow">صباح الخير يا</p><h1>سند <span class="wave">👋</span></h1><p class="muted">لنكمل مغامرتنا اليوم</p></div><div class="avatar-chip">س</div></section>
-    <section class="orchard-card">
-      <div class="orchard-card-copy"><span class="season-badge light">الخريف · المهمة 1</span><h2>بستانك يكبر!</h2><p>أكمل درسًا لتضيف ورقة جديدة إلى شجرتك.</p><a class="secondary-action" href="lessons.html">تابع التعلم <span>←</span></a></div>
-      <div class="mini-orchard"><span class="mini-sun">☀️</span><span class="mini-tree">🌳</span><div class="olive-character" data-olive aria-label="زيتونة سعيدة"><span class="olive-emoji">🫒</span><span class="olive-face">◡</span></div></div>
-    </section>
-    <section class="section-heading"><div><p class="eyebrow">خطوتك القادمة</p><h2>مهمة اليوم</h2></div><span class="tiny-badge">5 دقائق</span></section>
-    <a class="daily-card" href="lesson.html"><span class="daily-icon">🌱</span><span><strong>اسقِ النبتة الصغيرة</strong><small>رياضيات · الأرقام من 1 إلى 5</small></span><span class="arrow">←</span></a>
-    <section class="section-heading"><div><p class="eyebrow">رحلتك</p><h2>تقدمك هذا الأسبوع</h2></div><span class="progress-number">3/5</span></section>
-    <div class="progress-card"><div class="progress-line"><span style="width:60%"></span></div><div class="progress-labels"><span>بذرة</span><span>شتلة</span><span>شجرة</span></div></div>
-  </main>
-  <nav class="bottom-nav" aria-label="التنقل الرئيسي"><a class="nav-item active" href="home.html"><span>🌳</span><small>البستان</small></a><a class="nav-item" href="subjects.html"><span>📚</span><small>تعلّم</small></a><a class="nav-item" href="progress.html"><span>⭐</span><small>تقدمي</small></a><a class="nav-item" href="settings.html"><span>⚙️</span><small>إعدادات</small></a></nav>
-  <a class="home-toggle" href="subjects.html" data-home-toggle aria-label="بدّل الشاشة الرئيسية"><span>⌂</span><small>جرّب المواد</small></a>
-  <script src="script.js"></script>
-</body>
-</html>
+    <section class="learning-welcome"><div><p class="eyebrow">مرحبًا يا</p><h1>سند <span class="wave">👋</span></h1><p class="muted">ماذا تريد أن تتعلم اليوم؟</p></div><div class="small-olive" data-olive-svg="normal" aria-label="زيتونة تبتسم"></div></section>
+    <section class="learning-picker" aria-labelledby="grade-title"><div class="page-intro"><p class="eyebrow">خطوتك الأولى</p><h2 id="grade-title">اختر صفك</h2><p class="muted">سنفتح لك دروسًا مناسبة لرحلتك.</p></div><div class="grade-grid"><button class="grade-card grade-one" type="button" data-grade-card="1"><span class="grade-number">1</span><span>الصف الأول</span><small>ادخل · بداية جميلة</small></button><button class="grade-card grade-two" type="button" data-grade-card="2"><span class="grade-number">2</span><span>الصف الثاني</span><small>ادخل · نواصل النمو</small></button><button class="grade-card grade-three" type="button" data-grade-card="3"><span class="grade-number">3</span><span>الصف الثالث</span><small>ادخل · نكتشف أكثر</small></button><button class="grade-card grade-four" type="button" data-grade-card="4"><span class="grade-number">4</span><span>الصف الرابع</span><small>ادخل · نُثمر المعرفة</small></button></div></section>
+    <section class="home-subject-picker" id="subject-picker" hidden aria-labelledby="subject-title"><div class="section-heading"><div><p class="eyebrow">الصف المختار: <span data-selected-grade>الأول</span></p><h2 id="subject-title">اختر مادة</h2></div><button class="change-grade" type="button" data-change-grade>غيّر الصف</button></div><div class="home-subject-grid"><a class="home-subject-card math" href="subjects.html"><span>🔢</span><strong>رياضيات</strong><small>أرقام وأشكال</small></a><a class="home-subject-card arabic" href="subjects.html"><span>أ</span><strong>العربية</strong><small>حروف وحكايات</small></a><a class="home-subject-card science" href="subjects.html"><span>🌿</span><strong>علوم</strong><small>نكتشف الحياة</small></a></div></section>
+    <a class="primary-action big-action start-learning" href="subjects.html" data-start-learning aria-disabled="true">ابدأ التعلم <span>←</span></a>
+  </main><nav class="bottom-nav" aria-label="التنقل الرئيسي"></nav><script src="script.js"></script>
+</body></html>

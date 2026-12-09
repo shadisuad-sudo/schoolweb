@@ -42,11 +42,26 @@
     target.innerHTML = oliveSvg("normal");
   });
   const navIcons = {
+    "🏠": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m6 23 18-16 18 16v18H29V29h-10v12H6z" fill="#4A90D9" stroke="#24324A" stroke-width="2" stroke-linejoin="round"/></svg>',
     "🌳": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="23" r="10" fill="#789D2D"/><circle cx="30" cy="18" r="12" fill="#6B8E23"/><circle cx="35" cy="29" r="10" fill="#789D2D"/><path d="M24 28v12M16 40h16" stroke="#8B4513" stroke-width="4" stroke-linecap="round"/></svg>',
     "📚": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11q8-4 16 2v27q-8-6-16-2zM40 11q-8-4-16 2v27q8-6 16-2z" fill="#4A90D9" stroke="#24324A" stroke-width="2"/><path d="M24 13v27" stroke="#fff" stroke-width="2"/></svg>',
     "⭐": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 5.8 11.8 13 1.9-9.4 9.2 2.2 13L24 34.8 12.4 41l2.2-13L5.2 18.7l13-1.9z" fill="#FFD700" stroke="#B88700" stroke-width="2"/></svg>',
     "⚙️": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m20 5 8 0 2 6 5 3 6-2 4 7-5 4v6l5 4-4 7-6-2-5 3-2 6h-8l-2-6-5-3-6 2-4-7 5-4v-6l-5-4 4-7 6 2 5-3z" fill="#6B8E23" stroke="#4D6C19" stroke-width="2"/><circle cx="24" cy="26" r="6" fill="#FFFDF7" stroke="#24324A" stroke-width="2"/></svg>'
   };
+  document.querySelectorAll(".nav-item span").forEach(function (target) {
+    if (navIcons[target.textContent.trim()]) target.innerHTML = navIcons[target.textContent.trim()];
+  });
+
+  const navActivePage = ["progress.html", "passport.html"].includes(page) ? "progress.html" : ["subjects.html", "semesters.html", "units.html", "lessons.html", "lesson.html"].includes(page) ? "subjects.html" : page === "settings.html" ? "settings.html" : "home.html";
+  if (!document.querySelector(".bottom-nav") && page !== "index.html") {
+    const nav = document.createElement("nav");
+    nav.className = "bottom-nav";
+    nav.setAttribute("aria-label", "التنقل الرئيسي");
+    document.body.appendChild(nav);
+  }
+  document.querySelectorAll(".bottom-nav").forEach(function (nav) {
+    nav.innerHTML = `<a class="nav-item ${navActivePage === 'home.html' ? 'active' : ''}" href="home.html"><span>🏠</span><small>الرئيسية</small></a><a class="nav-item ${navActivePage === 'subjects.html' ? 'active' : ''}" href="subjects.html"><span>📚</span><small>تعلّم</small></a><a class="nav-item ${navActivePage === 'progress.html' ? 'active' : ''}" href="progress.html"><span>🌳</span><small>البستان</small></a><a class="nav-item ${navActivePage === 'settings.html' ? 'active' : ''}" href="settings.html"><span>⚙️</span><small>الإعدادات</small></a>`;
+  });
   document.querySelectorAll(".nav-item span").forEach(function (target) {
     if (navIcons[target.textContent.trim()]) target.innerHTML = navIcons[target.textContent.trim()];
   });
@@ -98,6 +113,45 @@
         mini.prepend(backdrop);
       }
     }
+    document.querySelectorAll("[data-grade-card]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        localStorage.setItem("selected-grade", card.dataset.gradeCard);
+        document.querySelectorAll("[data-grade-card]").forEach(function (item) { item.classList.remove("selected"); });
+        card.classList.add("selected");
+        const picker = document.querySelector("#subject-picker");
+        if (picker) picker.hidden = false;
+        const label = document.querySelector("[data-selected-grade]");
+        if (label) label.textContent = card.dataset.gradeCard;
+        const start = document.querySelector("[data-start-learning]");
+        if (start) { start.removeAttribute("aria-disabled"); start.classList.add("ready"); }
+      });
+    });
+    document.querySelector("[data-change-grade]")?.addEventListener("click", function () { document.querySelector("#subject-picker").hidden = true; window.scrollTo({ top: 0, behavior: "smooth" }); });
+  }
+
+  if (["subjects.html", "semesters.html", "units.html", "lessons.html"].includes(page)) {
+    const grade = localStorage.getItem("selected-grade") || "1";
+    const gradeNames = { "1": "الأول", "2": "الثاني", "3": "الثالث", "4": "الرابع" };
+    document.querySelectorAll("[data-grade-label]").forEach(function (label, index) { label.textContent = document.querySelectorAll("[data-grade-label]").length > 1 && index === 1 ? gradeNames[grade] : grade; });
+  }
+
+  if (page === "subjects.html") {
+    document.querySelectorAll("[data-subject]").forEach(function (subject) { subject.addEventListener("click", function () { localStorage.setItem("selected-subject", subject.dataset.subject); }); });
+  }
+
+  if (page === "semesters.html") {
+    document.querySelectorAll("[data-semester]").forEach(function (semester) { semester.addEventListener("click", function () { localStorage.setItem("selected-semester", semester.dataset.semester); }); });
+  }
+
+  if (page === "units.html") {
+    document.querySelectorAll("[data-unit]").forEach(function (unit) { unit.addEventListener("click", function () { localStorage.setItem("selected-unit", unit.dataset.unit); }); });
+  }
+
+  if (page === "progress.html") {
+    const festivalSlot = document.querySelector(".orchard-festival-slot");
+    if (festivalSlot) { festivalSlot.innerHTML = "<div class='festival-banner embroidery-edge'><span>🌾</span><strong>مهرجان قطف الزيتون — أكتوبر</strong><span>🌾</span></div>"; }
+    const taskSlot = document.querySelector(".orchard-task-slot");
+    if (taskSlot) { taskSlot.innerHTML = "<section class='weekly-task embroidery-edge'><div class='task-icon'>🫒</div><div><p class='eyebrow'>مهمة هذا الأسبوع</p><h2>عدّ 5 حبات زيتون في مطبخك</h2><p>المهمة التحفيزية هنا، بعد أن تنهي دروسك.</p></div><button class='task-done' type='button'>تم!</button></section>"; taskSlot.querySelector(".task-done").addEventListener("click", function () { this.textContent = "تمت! ✓"; taskSlot.querySelector(".weekly-task").classList.add("completed"); }); }
   }
 
   if (page === "celebration.html") {
@@ -128,7 +182,7 @@
     if (badges) { const passport = document.createElement("a"); passport.className = "passport-link primary-action"; passport.href = "passport.html"; passport.innerHTML = "افتح جواز الإتقان <span>←</span>"; badges.after(passport); }
   }
 
-  if (!toggle && page !== "index.html") {
+  if (!toggle && page !== "index.html" && page !== "home.html") {
     toggle = document.createElement("a");
     toggle.className = "home-toggle";
     toggle.dataset.homeToggle = "";
