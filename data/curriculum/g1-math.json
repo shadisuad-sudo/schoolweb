@@ -10,6 +10,24 @@
       "semester": "first",
       "themeA": "home",
       "themeB": "space",
+      "titles": [
+        "العدد 1",
+        "العدد 2",
+        "العدد 3",
+        "العدد 4",
+        "العدد 5",
+        "العدد 6",
+        "العدد 7",
+        "العدد 8",
+        "العدد 9",
+        "مقارنة عددين",
+        "الترتيب التصاعدي",
+        "الترتيب التنازلي",
+        "العدد التالي",
+        "العدد السابق",
+        "العدد الترتيبي",
+        "العدد صفر"
+      ],
       "lessons": [
         {
           "id": "u1-l1",
@@ -1220,6 +1238,14 @@
       "semester": "first",
       "themeA": "market",
       "themeB": "forest",
+      "titles": [
+        "مقارنة الأعداد",
+        "المقارنة بالصور",
+        "أكبر من وأصغر من",
+        "يساوي",
+        "ترتيب مجموعات",
+        "مراجعة المقارنة"
+      ],
       "lessons": [
         {
           "id": "u2-l1",
@@ -1673,6 +1699,12 @@
       "semester": "first",
       "themeA": "farm",
       "themeB": "lab",
+      "titles": [
+        "مكونات الأعداد أولاً",
+        "مكونات العدد 9",
+        "مكونات الأعداد ثانياً",
+        "الجمع ضمن 9"
+      ],
       "lessons": [
         {
           "id": "u3-l1",
@@ -1895,6 +1927,97 @@
               "theme": "farm"
             }
           ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "الجمع ضمن 9",
+          "isGoldStandard": true,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "سنتعلم الجمع ضمن العدد 9",
+            "سنضيف تفاحات معًا",
+            "سنجد المجموع"
+          ],
+          "video": {
+            "title": "شاهد: جمع التفاحات",
+            "type": "interactive",
+            "durationSeconds": 30,
+            "interactiveAtSeconds": 5,
+            "question": "كان لدينا تفاحتان وأضفنا تفاحة. كم أصبح لدينا؟",
+            "options": [
+              "2",
+              "3",
+              "4"
+            ],
+            "correct": "3"
+          },
+          "game": {
+            "title": "اسحب التفاحات إلى السلة",
+            "type": "drag",
+            "target": "سلة الجمع",
+            "items": [
+              "تفاحتان",
+              "ثلاث تفاحات"
+            ],
+            "success": "أحسنت! وجدت المجموع"
+          },
+          "assessment": [
+            {
+              "question": "2 + 1 = ؟",
+              "options": [
+                "2",
+                "3",
+                "4"
+              ],
+              "correct": "3"
+            },
+            {
+              "question": "4 + 2 = ؟",
+              "options": [
+                "5",
+                "6",
+                "7"
+              ],
+              "correct": "6"
+            },
+            {
+              "question": "3 + 3 = ؟",
+              "options": [
+                "5",
+                "6",
+                "7"
+              ],
+              "correct": "6"
+            }
+          ],
+          "worksheet": {
+            "title": "اجمع التفاحات وارسم المجموع",
+            "printable": true
+          },
+          "character": "sabra",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
         }
       ]
     },
@@ -1904,58 +2027,83 @@
       "semester": "first",
       "themeA": "farm",
       "themeB": "lab",
+      "titles": [
+        "الطرح ضمن 9",
+        "العلاقة بين الجمع والطرح",
+        "قياس الطول",
+        "قياس الزمن",
+        "تطبيقات القياس",
+        "مراجعة الفصل الأول"
+      ],
       "lessons": [
         {
           "id": "u4-l1",
-          "title": "الجمع ضمن 9",
-          "isGoldStandard": false,
+          "title": "الطرح ضمن 9",
+          "isGoldStandard": true,
           "themeA": "farm",
           "themeB": "lab",
           "objectives": [
-            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+            "سنتعلم الطرح ضمن العدد 9",
+            "سنطرح تفاحات",
+            "سنجد الباقي"
           ],
           "video": {
-            "title": "(عنوان الفيديو: الجمع ضمن 9)",
-            "type": "placeholder"
+            "title": "شاهد: الطرح ضمن 9",
+            "type": "interactive",
+            "durationSeconds": 30,
+            "interactiveAtSeconds": 5,
+            "question": "كان لدينا 5 تفاحات، أكلنا 2. كم بقي؟",
+            "options": [
+              "2",
+              "3",
+              "4"
+            ],
+            "correct": "3"
           },
           "game": {
-            "title": "لعبة: الجمع ضمن 9",
-            "type": "placeholder"
+            "title": "اسحب كرتين إلى سلة المهملات",
+            "type": "drag",
+            "target": "سلة المختبر",
+            "items": [
+              "5 كرات",
+              "سلة مهملات"
+            ],
+            "success": "أحسنت! تبقى 3 كرات"
           },
           "assessment": [
             {
-              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "question": "5 - 2 = ؟",
               "options": [
-                "(خيار)",
-                "(خيار)",
-                "(خيار)"
+                "2",
+                "3",
+                "4"
               ],
-              "correct": ""
+              "correct": "3"
             },
             {
-              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "question": "4 - 1 = ؟",
               "options": [
-                "(خيار)",
-                "(خيار)",
-                "(خيار)"
+                "3",
+                "4",
+                "5"
               ],
-              "correct": ""
+              "correct": "3"
             },
             {
-              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "question": "6 - 3 = ؟",
               "options": [
-                "(خيار)",
-                "(خيار)",
-                "(خيار)"
+                "2",
+                "3",
+                "4"
               ],
-              "correct": ""
+              "correct": "3"
             }
           ],
           "worksheet": {
-            "title": "ورقة عمل: الجمع ضمن 9",
+            "title": "اطرح: 5 - 2 = ___ وارسم الباقي",
             "printable": true
           },
-          "character": "new",
+          "character": "sabra",
           "sections": [
             {
               "id": "objectives",
@@ -1981,80 +2129,6 @@
         },
         {
           "id": "u4-l2",
-          "title": "الطرح ضمن 9",
-          "isGoldStandard": false,
-          "themeA": "farm",
-          "themeB": "lab",
-          "objectives": [
-            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
-          ],
-          "video": {
-            "title": "(عنوان الفيديو: الطرح ضمن 9)",
-            "type": "placeholder"
-          },
-          "game": {
-            "title": "لعبة: الطرح ضمن 9",
-            "type": "placeholder"
-          },
-          "assessment": [
-            {
-              "question": "(السؤال الأول يُملأ لاحقًا)",
-              "options": [
-                "(خيار)",
-                "(خيار)",
-                "(خيار)"
-              ],
-              "correct": ""
-            },
-            {
-              "question": "(السؤال الثاني يُملأ لاحقًا)",
-              "options": [
-                "(خيار)",
-                "(خيار)",
-                "(خيار)"
-              ],
-              "correct": ""
-            },
-            {
-              "question": "(السؤال الثالث يُملأ لاحقًا)",
-              "options": [
-                "(خيار)",
-                "(خيار)",
-                "(خيار)"
-              ],
-              "correct": ""
-            }
-          ],
-          "worksheet": {
-            "title": "ورقة عمل: الطرح ضمن 9",
-            "printable": true
-          },
-          "character": "new",
-          "sections": [
-            {
-              "id": "objectives",
-              "theme": "farm"
-            },
-            {
-              "id": "video",
-              "theme": "farm"
-            },
-            {
-              "id": "game",
-              "theme": "lab"
-            },
-            {
-              "id": "assessment",
-              "theme": "lab"
-            },
-            {
-              "id": "worksheet",
-              "theme": "farm"
-            }
-          ]
-        },
-        {
-          "id": "u4-l3",
           "title": "العلاقة بين الجمع والطرح",
           "isGoldStandard": false,
           "themeA": "farm",
@@ -2128,7 +2202,7 @@
           ]
         },
         {
-          "id": "u4-l4",
+          "id": "u4-l3",
           "title": "قياس الطول",
           "isGoldStandard": false,
           "themeA": "farm",
@@ -2202,7 +2276,7 @@
           ]
         },
         {
-          "id": "u4-l5",
+          "id": "u4-l4",
           "title": "قياس الزمن",
           "isGoldStandard": false,
           "themeA": "farm",
@@ -2276,7 +2350,7 @@
           ]
         },
         {
-          "id": "u4-l6",
+          "id": "u4-l5",
           "title": "تطبيقات القياس",
           "isGoldStandard": false,
           "themeA": "farm",
@@ -2350,7 +2424,7 @@
           ]
         },
         {
-          "id": "u4-l7",
+          "id": "u4-l6",
           "title": "مراجعة الفصل الأول",
           "isGoldStandard": false,
           "themeA": "farm",
@@ -2431,6 +2505,13 @@
       "semester": "second",
       "themeA": "class",
       "themeB": "sea",
+      "titles": [
+        "العدد 10 ومكوناته",
+        "الأعداد 11-19",
+        "العدد 20 ومكوناته",
+        "تمثيل الأعداد",
+        "مراجعة الأعداد 10-20"
+      ],
       "lessons": [
         {
           "id": "u5-l1",
@@ -2810,6 +2891,17 @@
       "semester": "second",
       "themeA": "body",
       "themeB": "city",
+      "titles": [
+        "النصف والربع",
+        "المربع",
+        "المستطيل",
+        "المثلث",
+        "الدائرة",
+        "متوازي المستطيلات",
+        "المكعب",
+        "الكرة",
+        "الاستقامة والانحناء"
+      ],
       "lessons": [
         {
           "id": "u6-l1",
@@ -3485,6 +3577,11 @@
       "semester": "second",
       "themeA": "market",
       "themeB": "space",
+      "titles": [
+        "مقارنة الأعداد 10-20",
+        "ترتيب الأعداد 10-20",
+        "تطبيقات المقارنة"
+      ],
       "lessons": [
         {
           "id": "u7-l1",
@@ -3716,6 +3813,11 @@
       "semester": "second",
       "themeA": "farm",
       "themeB": "sea",
+      "titles": [
+        "الجمع ضمن 18",
+        "استراتيجيات الجمع",
+        "مسائل الجمع"
+      ],
       "lessons": [
         {
           "id": "u8-l1",
@@ -3947,6 +4049,11 @@
       "semester": "second",
       "themeA": "farm",
       "themeB": "sea",
+      "titles": [
+        "الطرح ضمن 18",
+        "استراتيجيات الطرح",
+        "مسائل الطرح"
+      ],
       "lessons": [
         {
           "id": "u9-l1",
@@ -4178,6 +4285,10 @@
       "semester": "second",
       "themeA": "class",
       "themeB": "city",
+      "titles": [
+        "الأعداد 21-29",
+        "الأعداد 30-99"
+      ],
       "lessons": [
         {
           "id": "u10-l1",
@@ -4335,6 +4446,10 @@
       "semester": "second",
       "themeA": "city",
       "themeB": "space",
+      "titles": [
+        "أشكال في مدينتي",
+        "الأشكال الهندسية"
+      ],
       "lessons": [
         {
           "id": "u11-l1",
@@ -4412,55 +4527,73 @@
         },
         {
           "id": "u11-l2",
-          "title": "مراجعة الهندسة",
-          "isGoldStandard": false,
+          "title": "الأشكال الهندسية",
+          "isGoldStandard": true,
           "themeA": "city",
           "themeB": "space",
           "objectives": [
-            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+            "سنتعرف على الأشكال الهندسية",
+            "سنتعرف على الدائرة والمربع",
+            "سنجد الأشكال حولنا"
           ],
           "video": {
-            "title": "(عنوان الفيديو: مراجعة الهندسة)",
-            "type": "placeholder"
+            "title": "شاهد: الأشكال في المدينة",
+            "type": "interactive",
+            "durationSeconds": 30,
+            "interactiveAtSeconds": 5,
+            "question": "أي شكل يشبه عجلة السيارة؟",
+            "options": [
+              "دائرة",
+              "مربع",
+              "مثلث"
+            ],
+            "correct": "دائرة"
           },
           "game": {
-            "title": "لعبة: مراجعة الهندسة",
-            "type": "placeholder"
+            "title": "مطابقة الأشكال في الفضاء",
+            "type": "drag",
+            "target": "الكوكب والنافذة والصاروخ",
+            "items": [
+              "دائرة",
+              "مربع",
+              "مثلث"
+            ],
+            "success": "أحسنت! طابقت الأشكال"
           },
           "assessment": [
             {
-              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "question": "أين المربع؟",
               "options": [
-                "(خيار)",
-                "(خيار)",
-                "(خيار)"
+                "دائرة",
+                "مربع",
+                "مثلث"
               ],
-              "correct": ""
+              "correct": "مربع"
             },
             {
-              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "question": "كم ضلعًا للمثلث؟",
               "options": [
-                "(خيار)",
-                "(خيار)",
-                "(خيار)"
+                "2",
+                "3",
+                "4"
               ],
-              "correct": ""
+              "correct": "3"
             },
             {
-              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "question": "أي شكل يشبه القمر؟",
               "options": [
-                "(خيار)",
-                "(خيار)",
-                "(خيار)"
+                "دائرة",
+                "مستطيل",
+                "مربع"
               ],
-              "correct": ""
+              "correct": "دائرة"
             }
           ],
           "worksheet": {
-            "title": "ورقة عمل: مراجعة الهندسة",
+            "title": "لوّن الدوائر بالأحمر، والمربعات بالأزرق",
             "printable": true
           },
-          "character": "new",
+          "character": "abu-zeitoun",
           "sections": [
             {
               "id": "objectives",
