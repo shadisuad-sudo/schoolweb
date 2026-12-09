@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schoolweb.local/schemas/lesson-pack.schema.json",
+  "title": "حزمة درس تعليمية",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "content", "media", "worksheet", "game", "assessment", "offline", "accessibility"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grade", "subject", "term", "unit", "lesson", "title", "skills", "language", "createdAt"],
+      "properties": {
+        "grade": { "type": "string", "minLength": 1 },
+        "subject": { "type": "string", "minLength": 1 },
+        "term": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 },
+        "lesson": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+        "createdAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objectives", "explanation"],
+      "properties": {
+        "objectives": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "explanation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "images"],
+          "properties": {
+            "text": { "type": "string", "minLength": 1 },
+            "images": { "type": "array", "items": { "$ref": "#/$defs/image" } }
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["video", "audio", "images"],
+      "properties": {
+        "video": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "durationSeconds", "sizeBytes", "altText"],
+              "properties": {
+                "source": { "type": "string", "minLength": 1 },
+                "durationSeconds": { "type": "integer", "minimum": 1 },
+                "sizeBytes": { "type": "integer", "minimum": 0 },
+                "altText": { "type": "string", "minLength": 1 }
+              }
+            }
+          ]
+        },
+        "audio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["instructions", "sizeBytes"],
+          "properties": {
+            "instructions": { "type": "array", "items": { "$ref": "#/$defs/audio" } },
+            "sizeBytes": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "images": { "type": "array", "items": { "$ref": "#/$defs/image" } }
+      }
+    },
+    "worksheet": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "source", "sizeBytes"],
+          "properties": {
+            "type": { "const": "pdf" },
+            "source": { "type": "string", "minLength": 1 },
+            "sizeBytes": { "type": "integer", "minimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "questions"],
+          "properties": {
+            "type": { "const": "interactive" },
+            "questions": { "type": "array", "items": { "$ref": "question.schema.json" }, "minItems": 1 }
+          }
+        }
+      ]
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "activityType", "sizeBytes"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "activityType": { "type": "string", "minLength": 1 },
+        "sizeBytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questions"],
+      "properties": {
+        "questions": { "type": "array", "items": { "$ref": "question.schema.json" }, "minItems": 1 }
+      }
+    },
+    "offline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalSizeBytes", "includesVideo", "worksOffline"],
+      "properties": {
+        "totalSizeBytes": { "type": "integer", "minimum": 0, "maximum": 36700160 },
+        "includesVideo": { "type": "boolean" },
+        "worksOffline": { "type": "boolean" }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["altText", "ttsInstructions"],
+      "properties": {
+        "altText": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["video", "audio", "images"],
+          "properties": {
+            "video": { "type": "string", "minLength": 1 },
+            "audio": { "type": "string", "minLength": 1 },
+            "images": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "ttsInstructions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "altText", "sizeBytes"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "altText": { "type": "string", "minLength": 1 },
+        "sizeBytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "altText", "sizeBytes"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "altText": { "type": "string", "minLength": 1 },
+        "sizeBytes": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

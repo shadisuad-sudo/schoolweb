@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# builds and coverage
+dist/
+build/
+.next/
+coverage/
+.vercel/
+
+# local environment and secrets
+.env
+.env.*
+!.env.example
+
+# logs and caches
+*.log
+.npm/
+.eslintcache
+.turbo/
+
+# editor and OS files
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# local test/browser artifacts
+playwright-report/
+test-results/

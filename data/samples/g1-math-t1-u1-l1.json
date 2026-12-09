@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "grade": "1",
+    "subject": "رياضيات",
+    "term": "الفصل الأول",
+    "unit": "الوحدة الأولى",
+    "lesson": "الدرس الأول",
+    "title": "الأعداد من 1 إلى 5",
+    "skills": ["numbers-1-10", "compare-quantities"],
+    "language": "ar",
+    "createdAt": "2026-12-09T00:00:00Z"
+  },
+  "content": {
+    "objectives": [
+      "يتعرف الطفل إلى الأعداد من 1 إلى 5",
+      "يربط الطفل العدد بكمية مناسبة"
+    ],
+    "explanation": {
+      "text": "نعد الأشياء من واحد إلى خمسة، ثم نختار الرقم الذي يمثل عددها.",
+      "images": [
+        {
+          "source": "assets/images/apples-1-5.png",
+          "altText": "خمس مجموعات من التفاح تمثل الأعداد من واحد إلى خمسة",
+          "sizeBytes": 42000
+        }
+      ]
+    }
+  },
+  "media": {
+    "video": {
+      "source": "media/video/count-1-5.mp4",
+      "durationSeconds": 120,
+      "sizeBytes": 9000000,
+      "altText": "فيديو تعليمي يعد أشياء من واحد إلى خمسة"
+    },
+    "audio": {
+      "instructions": [
+        {
+          "source": "media/audio/welcome-ar.mp3",
+          "altText": "تعليمات صوتية للبدء في الدرس",
+          "sizeBytes": 180000
+        },
+        {
+          "source": "media/audio/encouragement-ar.mp3",
+          "altText": "صوت تشجيعي عند إتمام النشاط",
+          "sizeBytes": 120000
+        }
+      ],
+      "sizeBytes": 300000
+    },
+    "images": [
+      {
+        "source": "assets/images/olive-tree-counting.png",
+        "altText": "شجرة زيتون كرتونية بجانب أعداد من واحد إلى خمسة",
+        "sizeBytes": 85000
+      }
+    ]
+  },
+  "worksheet": {
+    "type": "interactive",
+    "questions": [
+      {
+        "id": "worksheet-count-apples",
+        "skillId": "numbers-1-10",
+        "type": "multiple-choice",
+        "prompt": "كم تفاحة ترى؟",
+        "options": ["2", "3", "5"],
+        "correctAnswer": "3",
+        "feedback": "أحسنت! عدد التفاحات ثلاث.",
+        "difficulty": "easy",
+        "estimatedSeconds": 20
+      }
+    ]
+  },
+  "game": {
+    "source": "h5p/g1-math-t1-u1-l1-count.h5p.html",
+    "activityType": "drag-and-drop",
+    "sizeBytes": 1200000
+  },
+  "assessment": {
+    "questions": [
+      {
+        "id": "assessment-number-five",
+        "skillId": "numbers-1-10",
+        "type": "multiple-choice",
+        "prompt": "أي رقم يمثل خمس نجوم؟",
+        "options": ["3", "4", "5"],
+        "correctAnswer": "5",
+        "feedback": "ممتاز! الرقم خمسة يمثل خمس نجوم.",
+        "difficulty": "easy",
+        "estimatedSeconds": 25
+      },
+      {
+        "id": "assessment-compare-three-four",
+        "skillId": "compare-quantities",
+        "type": "multiple-choice",
+        "prompt": "أي مجموعة فيها أشياء أكثر: 3 أم 4؟",
+        "options": ["3", "4"],
+        "correctAnswer": "4",
+        "feedback": "صحيح! أربعة أكثر من ثلاثة.",
+        "difficulty": "easy",
+        "estimatedSeconds": 30
+      }
+    ]
+  },
+  "offline": {
+    "totalSizeBytes": 11200000,
+    "includesVideo": true,
+    "worksOffline": true
+  },
+  "accessibility": {
+    "altText": {
+      "video": "فيديو يشرح عد الأشياء من واحد إلى خمسة",
+      "audio": "تسجيلات تعليمات وتشجيع باللغة العربية الفصحى المبسطة",
+      "images": [
+        "خمس مجموعات تفاح للعد",
+        "شجرة زيتون وأعداد من واحد إلى خمسة"
+      ]
+    },
+    "ttsInstructions": [
+      "استمع إلى الشرح ثم عد الأشياء ببطء.",
+      "اختر الرقم الذي يطابق عدد الأشياء."
+    ]
+  }
+}
