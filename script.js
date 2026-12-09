@@ -5,6 +5,129 @@
   const storedHome = localStorage.getItem("olive-home") || "home.html";
   let toggle = document.querySelector("[data-home-toggle]");
 
+  const oliveSvg = (state = "normal") => {
+    const joyful = state === "joyful";
+    const thinking = state === "thinking";
+    const eyes = joyful
+      ? '<path d="M35 43q5 7 10 0M70 43q5 7 10 0" class="olive-line"/>'
+      : '<circle cx="40" cy="43" r="3.5" class="olive-eye"/><circle cx="75" cy="43" r="3.5" class="olive-eye"/>';
+    const mouth = joyful
+      ? '<path d="M40 59q17 19 35 0" class="olive-mouth joyful-mouth"/>'
+      : '<path d="M48 60q10 8 20 0" class="olive-mouth"/>';
+    const hand = thinking ? '<path d="M78 78q20 5 12 25l-12 7-5-7 10-8-15-3" class="olive-hand"/>' : '';
+    return `<svg class="olive-svg ${state}" viewBox="0 0 120 150" role="img" aria-label="زيتونة ${state === 'thinking' ? 'تفكر' : state === 'joyful' ? 'فرحانة' : 'تبتسم'}"><ellipse cx="60" cy="78" rx="38" ry="55" class="olive-body"/><path d="M59 24q-2-19 13-24M66 2q17-4 24 8" class="olive-branch"/><ellipse cx="77" cy="-1" rx="14" ry="6" transform="rotate(25 77 -1)" class="olive-leaf"/>${eyes}${mouth}<path d="M31 83q-13 12-4 28M89 83q13 12 4 28" class="olive-arm"/>${hand}</svg>`;
+  };
+
+  const characterSvg = (type) => {
+    const shapes = {
+      bird: '<ellipse cx="50" cy="52" rx="28" ry="20" fill="#4A90D9"/><circle cx="76" cy="38" r="15" fill="#78B7E6"/><circle cx="80" cy="35" r="3" fill="#24324A"/><path d="M90 39l13 5-13 5M30 50L10 38l5 23" fill="#2F6FA8"/><path d="M39 72h-8m25 0h8" stroke="#8B4513" stroke-width="4"/>',
+      bee: '<ellipse cx="55" cy="50" rx="28" ry="21" fill="#FFD43B"/><path d="M38 31v38M54 29v42M70 33v34" stroke="#8B4513" stroke-width="7"/><circle cx="83" cy="48" r="14" fill="#FFD43B"/><circle cx="87" cy="45" r="3" fill="#24324A"/><path d="M84 35q20-20 25 3M65 31q-3-23-19-18" fill="#CFEFF5" opacity=".9"/><path d="M96 50l12 4-12 4" fill="#F5B041"/>',
+      turtle: '<ellipse cx="57" cy="55" rx="37" ry="24" fill="#6B8E23"/><path d="M30 48q27-22 54 0v20q-27 22-54 0z" fill="#A8C686"/><path d="M43 49l14 25m0-25 14 25M35 61h44" stroke="#6B8E23" stroke-width="4"/><circle cx="96" cy="53" r="13" fill="#8DBB62"/><circle cx="100" cy="50" r="3" fill="#24324A"/><path d="M27 48l-13-11m13 27-13 11m58-18 14-12m-14 22 14 12" stroke="#6B8E23" stroke-width="9" stroke-linecap="round"/>',
+      grandfather: '<circle cx="60" cy="37" r="22" fill="#F0C39B"/><path d="M38 37q7-33 45-5v19q-10 25-23 25T38 51z" fill="#fff"/><path d="M37 32q7-24 25-24t26 24q-25-11-51 0" fill="#F5F5F0"/><circle cx="52" cy="37" r="3" fill="#24324A"/><circle cx="69" cy="37" r="3" fill="#24324A"/><path d="M48 66q12 10 24 0" stroke="#8B4513" stroke-width="5" fill="none"/><path d="M37 72h46l14 52H23z" fill="#8B4513"/><path d="M51 75l9 18 9-18" fill="#F5E6D3"/><path d="M30 124h-13m73 0h13" stroke="#24324A" stroke-width="7" stroke-linecap="round"/>'
+    };
+    return `<svg class="secondary-svg ${type}" viewBox="0 0 120 140" role="img" aria-label="${type}">${shapes[type] || shapes.bird}</svg>`;
+  };
+
+  document.querySelectorAll(".olive-character[data-olive]").forEach(function (olive) {
+    const state = olive.classList.contains("joyful") ? "joyful" : olive.classList.contains("thinking") ? "thinking" : "normal";
+    olive.innerHTML = oliveSvg(state);
+  });
+  document.querySelectorAll("[data-olive-svg]").forEach(function (target) {
+    target.innerHTML = oliveSvg(target.dataset.oliveSvg || "normal");
+  });
+  document.querySelectorAll("[data-character]").forEach(function (target) {
+    target.innerHTML = characterSvg(target.dataset.character);
+  });
+  document.querySelectorAll(".brand-mark").forEach(function (target) {
+    target.innerHTML = oliveSvg("normal");
+  });
+  const navIcons = {
+    "🌳": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="23" r="10" fill="#789D2D"/><circle cx="30" cy="18" r="12" fill="#6B8E23"/><circle cx="35" cy="29" r="10" fill="#789D2D"/><path d="M24 28v12M16 40h16" stroke="#8B4513" stroke-width="4" stroke-linecap="round"/></svg>',
+    "📚": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11q8-4 16 2v27q-8-6-16-2zM40 11q-8-4-16 2v27q8-6 16-2z" fill="#4A90D9" stroke="#24324A" stroke-width="2"/><path d="M24 13v27" stroke="#fff" stroke-width="2"/></svg>',
+    "⭐": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 5.8 11.8 13 1.9-9.4 9.2 2.2 13L24 34.8 12.4 41l2.2-13L5.2 18.7l13-1.9z" fill="#FFD700" stroke="#B88700" stroke-width="2"/></svg>',
+    "⚙️": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m20 5 8 0 2 6 5 3 6-2 4 7-5 4v6l5 4-4 7-6-2-5 3-2 6h-8l-2-6-5-3-6 2-4-7 5-4v-6l-5-4 4-7 6 2 5-3z" fill="#6B8E23" stroke="#4D6C19" stroke-width="2"/><circle cx="24" cy="26" r="6" fill="#FFFDF7" stroke="#24324A" stroke-width="2"/></svg>'
+  };
+  document.querySelectorAll(".nav-item span").forEach(function (target) {
+    if (navIcons[target.textContent.trim()]) target.innerHTML = navIcons[target.textContent.trim()];
+  });
+
+  const muteButton = document.createElement("button");
+  muteButton.type = "button";
+  muteButton.className = "mute-control";
+  muteButton.setAttribute("aria-label", "كتم الصوت");
+  muteButton.innerHTML = "<span>🔊</span><small>الصوت</small>";
+  muteButton.addEventListener("click", function () {
+    const muted = document.body.classList.toggle("muted");
+    muteButton.innerHTML = muted ? "<span>🔇</span><small>مكتوم</small>" : "<span>🔊</span><small>الصوت</small>";
+    muteButton.setAttribute("aria-label", muted ? "إلغاء كتم الصوت" : "كتم الصوت");
+  });
+  document.body.appendChild(muteButton);
+
+  if (page === "home.html") {
+    const main = document.querySelector("main.page-content");
+    const orchardCard = document.querySelector(".orchard-card");
+    if (main && orchardCard) {
+      const festival = document.createElement("div");
+      festival.className = "festival-banner embroidery-edge";
+      festival.innerHTML = "<span>🌾</span><strong>مهرجان قطف الزيتون — أكتوبر</strong><span>🌾</span>";
+      main.insertBefore(festival, orchardCard);
+      const task = document.createElement("section");
+      task.className = "weekly-task embroidery-edge";
+      task.innerHTML = "<div class='task-icon'>🫒</div><div><p class='eyebrow'>مهمة هذا الأسبوع</p><h2>عدّ 5 حبات زيتون في مطبخك</h2><p>انظر حولك، عدّ بهدوء، ثم عد إلينا.</p></div><button class='task-done' type='button'>تم!</button>";
+      main.insertBefore(task, main.querySelector(".section-heading"));
+      task.querySelector(".task-done").addEventListener("click", function () { this.textContent = "تمت! ✓"; task.classList.add("completed"); });
+      const listen = document.createElement("button");
+      listen.type = "button";
+      listen.className = "sound-listen";
+      listen.textContent = "🔊 استمع";
+      listen.setAttribute("aria-label", "استمع إلى تعليمات المهمة");
+      task.querySelector("p:last-child").appendChild(listen);
+      const mini = document.querySelector(".mini-orchard");
+      if (mini) {
+        ["bird", "bee", "turtle", "grandfather"].forEach(function (type, index) {
+          const character = document.createElement("span");
+          character.className = "secondary-character secondary-" + type;
+          character.dataset.character = type;
+          character.style.setProperty("--character-order", index);
+          character.innerHTML = characterSvg(type);
+          mini.appendChild(character);
+        });
+        const backdrop = document.createElement("div");
+        backdrop.className = "palestine-orchard-svg";
+        backdrop.innerHTML = `<svg viewBox="0 0 500 220" aria-label="تلال وبستان زيتون وشمس دافئة"><circle cx="410" cy="48" r="27" fill="#F5B041"/><path d="M0 160Q100 80 220 150T500 125V220H0z" fill="#B68C5A" opacity=".45"/><path d="M0 180Q110 110 260 170T500 145V220H0z" fill="#6B8E23" opacity=".55"/><path d="M345 168q8-70 42-91m-42 42q-34-24-51-4m59-19q31-26 48-8" stroke="#8B4513" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="389" cy="73" r="34" fill="#6B8E23"/><circle cx="363" cy="81" r="25" fill="#789D2D"/><circle cx="413" cy="84" r="25" fill="#789D2D"/></svg>`;
+        mini.prepend(backdrop);
+      }
+    }
+  }
+
+  if (page === "celebration.html") {
+    const heading = document.querySelector("h1");
+    if (heading) heading.textContent = "زهرة جديدة في بستانك!";
+  }
+
+  if (page === "lesson.html") {
+    const voiceHint = document.querySelector(".voice-hint");
+    if (voiceHint) {
+      const guide = document.createElement("span");
+      guide.className = "lesson-olive-guide";
+      guide.innerHTML = oliveSvg("normal");
+      voiceHint.prepend(guide);
+      const listen = document.createElement("button");
+      listen.type = "button";
+      listen.className = "sound-listen";
+      listen.textContent = "🔊 استمع";
+      listen.setAttribute("aria-label", "استمع إلى تعليمات الدرس");
+      voiceHint.appendChild(listen);
+    }
+  }
+
+  if (page === "progress.html") {
+    const tree = document.querySelector(".big-tree");
+    if (tree) { tree.innerHTML = oliveSvg("joyful"); tree.setAttribute("aria-label", "شجرة زيتون تنمو"); }
+    const badges = document.querySelector(".badges");
+    if (badges) { const passport = document.createElement("a"); passport.className = "passport-link primary-action"; passport.href = "passport.html"; passport.innerHTML = "افتح جواز الإتقان <span>←</span>"; badges.after(passport); }
+  }
+
   if (!toggle && page !== "index.html") {
     toggle = document.createElement("a");
     toggle.className = "home-toggle";
