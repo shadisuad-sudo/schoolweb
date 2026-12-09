@@ -1,0 +1,4490 @@
+{
+  "grade": 1,
+  "subject": "رياضيات",
+  "title": "رياضيات الصف الأول",
+  "totalLessons": 59,
+  "units": [
+    {
+      "id": "u1",
+      "title": "الأعداد 1-9",
+      "semester": "first",
+      "themeA": "home",
+      "themeB": "space",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "العدد 1",
+          "isGoldStandard": true,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "سنتعلم العدد 1",
+            "سنتعرف على شكل الرقم 1",
+            "سنعدّ شيئًا واحدًا"
+          ],
+          "video": {
+            "title": "شاهد: العدد 1",
+            "type": "interactive",
+            "durationSeconds": 30,
+            "interactiveAtSeconds": 5,
+            "question": "كم ولدًا في الفيديو؟",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": "1"
+          },
+          "game": {
+            "title": "اسحب القمر الواحد",
+            "type": "drag",
+            "target": "السماء",
+            "items": [
+              "قمر واحد",
+              "ثلاثة نجوم"
+            ],
+            "success": "أحسنت! هذا قمر واحد"
+          },
+          "assessment": [
+            {
+              "question": "كم قمرًا في الصورة؟",
+              "options": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correct": "1"
+            },
+            {
+              "question": "أين الرقم 1؟",
+              "options": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correct": "1"
+            },
+            {
+              "question": "كم نجمة واحدة؟",
+              "options": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correct": "1"
+            }
+          ],
+          "worksheet": {
+            "title": "ارسم شيئًا واحدًا في بيتك",
+            "printable": true
+          },
+          "character": "nawara",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "العدد 2",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 2)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 2",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 2",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "العدد 3",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 3)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 3",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 3",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "العدد 4",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 4)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 4",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 4",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "العدد 5",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 5)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 5",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 5",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l6",
+          "title": "العدد 6",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 6)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 6",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 6",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l7",
+          "title": "العدد 7",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 7)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 7",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 7",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l8",
+          "title": "العدد 8",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 8)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 8",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 8",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l9",
+          "title": "العدد 9",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 9)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 9",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 9",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l10",
+          "title": "مقارنة عددين",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مقارنة عددين)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مقارنة عددين",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مقارنة عددين",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l11",
+          "title": "الترتيب التصاعدي",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الترتيب التصاعدي)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الترتيب التصاعدي",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الترتيب التصاعدي",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l12",
+          "title": "الترتيب التنازلي",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الترتيب التنازلي)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الترتيب التنازلي",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الترتيب التنازلي",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l13",
+          "title": "العدد التالي",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد التالي)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد التالي",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد التالي",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l14",
+          "title": "العدد السابق",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد السابق)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد السابق",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد السابق",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l15",
+          "title": "العدد الترتيبي",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد الترتيبي)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد الترتيبي",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد الترتيبي",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        },
+        {
+          "id": "u1-l16",
+          "title": "العدد صفر",
+          "isGoldStandard": false,
+          "themeA": "home",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد صفر)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد صفر",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد صفر",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "home"
+            },
+            {
+              "id": "video",
+              "theme": "home"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "مقارنة الأعداد",
+      "semester": "first",
+      "themeA": "market",
+      "themeB": "forest",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "مقارنة الأعداد",
+          "isGoldStandard": false,
+          "themeA": "market",
+          "themeB": "forest",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مقارنة الأعداد)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مقارنة الأعداد",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مقارنة الأعداد",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "market"
+            },
+            {
+              "id": "video",
+              "theme": "market"
+            },
+            {
+              "id": "game",
+              "theme": "forest"
+            },
+            {
+              "id": "assessment",
+              "theme": "forest"
+            },
+            {
+              "id": "worksheet",
+              "theme": "market"
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "المقارنة بالصور",
+          "isGoldStandard": false,
+          "themeA": "market",
+          "themeB": "forest",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: المقارنة بالصور)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: المقارنة بالصور",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: المقارنة بالصور",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "market"
+            },
+            {
+              "id": "video",
+              "theme": "market"
+            },
+            {
+              "id": "game",
+              "theme": "forest"
+            },
+            {
+              "id": "assessment",
+              "theme": "forest"
+            },
+            {
+              "id": "worksheet",
+              "theme": "market"
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "أكبر من وأصغر من",
+          "isGoldStandard": false,
+          "themeA": "market",
+          "themeB": "forest",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: أكبر من وأصغر من)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: أكبر من وأصغر من",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: أكبر من وأصغر من",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "market"
+            },
+            {
+              "id": "video",
+              "theme": "market"
+            },
+            {
+              "id": "game",
+              "theme": "forest"
+            },
+            {
+              "id": "assessment",
+              "theme": "forest"
+            },
+            {
+              "id": "worksheet",
+              "theme": "market"
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "يساوي",
+          "isGoldStandard": false,
+          "themeA": "market",
+          "themeB": "forest",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: يساوي)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: يساوي",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: يساوي",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "market"
+            },
+            {
+              "id": "video",
+              "theme": "market"
+            },
+            {
+              "id": "game",
+              "theme": "forest"
+            },
+            {
+              "id": "assessment",
+              "theme": "forest"
+            },
+            {
+              "id": "worksheet",
+              "theme": "market"
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "ترتيب مجموعات",
+          "isGoldStandard": false,
+          "themeA": "market",
+          "themeB": "forest",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: ترتيب مجموعات)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: ترتيب مجموعات",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: ترتيب مجموعات",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "market"
+            },
+            {
+              "id": "video",
+              "theme": "market"
+            },
+            {
+              "id": "game",
+              "theme": "forest"
+            },
+            {
+              "id": "assessment",
+              "theme": "forest"
+            },
+            {
+              "id": "worksheet",
+              "theme": "market"
+            }
+          ]
+        },
+        {
+          "id": "u2-l6",
+          "title": "مراجعة المقارنة",
+          "isGoldStandard": false,
+          "themeA": "market",
+          "themeB": "forest",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مراجعة المقارنة)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مراجعة المقارنة",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مراجعة المقارنة",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "market"
+            },
+            {
+              "id": "video",
+              "theme": "market"
+            },
+            {
+              "id": "game",
+              "theme": "forest"
+            },
+            {
+              "id": "assessment",
+              "theme": "forest"
+            },
+            {
+              "id": "worksheet",
+              "theme": "market"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "الجمع ضمن 9",
+      "semester": "first",
+      "themeA": "farm",
+      "themeB": "lab",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "مكونات الأعداد أولاً",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مكونات الأعداد أولاً)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مكونات الأعداد أولاً",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مكونات الأعداد أولاً",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "مكونات العدد 9",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مكونات العدد 9)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مكونات العدد 9",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مكونات العدد 9",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "مكونات الأعداد ثانياً",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مكونات الأعداد ثانياً)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مكونات الأعداد ثانياً",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مكونات الأعداد ثانياً",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "الطرح ضمن 9 والقياس",
+      "semester": "first",
+      "themeA": "farm",
+      "themeB": "lab",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "الجمع ضمن 9",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الجمع ضمن 9)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الجمع ضمن 9",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الجمع ضمن 9",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "الطرح ضمن 9",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الطرح ضمن 9)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الطرح ضمن 9",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الطرح ضمن 9",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "العلاقة بين الجمع والطرح",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العلاقة بين الجمع والطرح)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العلاقة بين الجمع والطرح",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العلاقة بين الجمع والطرح",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "قياس الطول",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: قياس الطول)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: قياس الطول",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: قياس الطول",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "قياس الزمن",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: قياس الزمن)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: قياس الزمن",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: قياس الزمن",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u4-l6",
+          "title": "تطبيقات القياس",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: تطبيقات القياس)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: تطبيقات القياس",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: تطبيقات القياس",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u4-l7",
+          "title": "مراجعة الفصل الأول",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "lab",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مراجعة الفصل الأول)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مراجعة الفصل الأول",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مراجعة الفصل الأول",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "lab"
+            },
+            {
+              "id": "assessment",
+              "theme": "lab"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "الأعداد 10-20",
+      "semester": "second",
+      "themeA": "class",
+      "themeB": "sea",
+      "lessons": [
+        {
+          "id": "u5-l1",
+          "title": "العدد 10 ومكوناته",
+          "isGoldStandard": false,
+          "themeA": "class",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 10 ومكوناته)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 10 ومكوناته",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 10 ومكوناته",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "class"
+            },
+            {
+              "id": "video",
+              "theme": "class"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "class"
+            }
+          ]
+        },
+        {
+          "id": "u5-l2",
+          "title": "الأعداد 11-19",
+          "isGoldStandard": false,
+          "themeA": "class",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الأعداد 11-19)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الأعداد 11-19",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الأعداد 11-19",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "class"
+            },
+            {
+              "id": "video",
+              "theme": "class"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "class"
+            }
+          ]
+        },
+        {
+          "id": "u5-l3",
+          "title": "العدد 20 ومكوناته",
+          "isGoldStandard": false,
+          "themeA": "class",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: العدد 20 ومكوناته)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: العدد 20 ومكوناته",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: العدد 20 ومكوناته",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "class"
+            },
+            {
+              "id": "video",
+              "theme": "class"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "class"
+            }
+          ]
+        },
+        {
+          "id": "u5-l4",
+          "title": "تمثيل الأعداد",
+          "isGoldStandard": false,
+          "themeA": "class",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: تمثيل الأعداد)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: تمثيل الأعداد",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: تمثيل الأعداد",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "class"
+            },
+            {
+              "id": "video",
+              "theme": "class"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "class"
+            }
+          ]
+        },
+        {
+          "id": "u5-l5",
+          "title": "مراجعة الأعداد 10-20",
+          "isGoldStandard": false,
+          "themeA": "class",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مراجعة الأعداد 10-20)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مراجعة الأعداد 10-20",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مراجعة الأعداد 10-20",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "class"
+            },
+            {
+              "id": "video",
+              "theme": "class"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "class"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "الهندسة والقياس",
+      "semester": "second",
+      "themeA": "body",
+      "themeB": "city",
+      "lessons": [
+        {
+          "id": "u6-l1",
+          "title": "النصف والربع",
+          "isGoldStandard": false,
+          "themeA": "body",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: النصف والربع)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: النصف والربع",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: النصف والربع",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "body"
+            },
+            {
+              "id": "video",
+              "theme": "body"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "body"
+            }
+          ]
+        },
+        {
+          "id": "u6-l2",
+          "title": "المربع",
+          "isGoldStandard": false,
+          "themeA": "body",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: المربع)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: المربع",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: المربع",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "body"
+            },
+            {
+              "id": "video",
+              "theme": "body"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "body"
+            }
+          ]
+        },
+        {
+          "id": "u6-l3",
+          "title": "المستطيل",
+          "isGoldStandard": false,
+          "themeA": "body",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: المستطيل)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: المستطيل",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: المستطيل",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "body"
+            },
+            {
+              "id": "video",
+              "theme": "body"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "body"
+            }
+          ]
+        },
+        {
+          "id": "u6-l4",
+          "title": "المثلث",
+          "isGoldStandard": false,
+          "themeA": "body",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: المثلث)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: المثلث",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: المثلث",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "body"
+            },
+            {
+              "id": "video",
+              "theme": "body"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "body"
+            }
+          ]
+        },
+        {
+          "id": "u6-l5",
+          "title": "الدائرة",
+          "isGoldStandard": false,
+          "themeA": "body",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الدائرة)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الدائرة",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الدائرة",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "body"
+            },
+            {
+              "id": "video",
+              "theme": "body"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "body"
+            }
+          ]
+        },
+        {
+          "id": "u6-l6",
+          "title": "متوازي المستطيلات",
+          "isGoldStandard": false,
+          "themeA": "body",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: متوازي المستطيلات)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: متوازي المستطيلات",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: متوازي المستطيلات",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "body"
+            },
+            {
+              "id": "video",
+              "theme": "body"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "body"
+            }
+          ]
+        },
+        {
+          "id": "u6-l7",
+          "title": "المكعب",
+          "isGoldStandard": false,
+          "themeA": "body",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: المكعب)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: المكعب",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: المكعب",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "body"
+            },
+            {
+              "id": "video",
+              "theme": "body"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "body"
+            }
+          ]
+        },
+        {
+          "id": "u6-l8",
+          "title": "الكرة",
+          "isGoldStandard": false,
+          "themeA": "body",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الكرة)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الكرة",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الكرة",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "body"
+            },
+            {
+              "id": "video",
+              "theme": "body"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "body"
+            }
+          ]
+        },
+        {
+          "id": "u6-l9",
+          "title": "الاستقامة والانحناء",
+          "isGoldStandard": false,
+          "themeA": "body",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الاستقامة والانحناء)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الاستقامة والانحناء",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الاستقامة والانحناء",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "body"
+            },
+            {
+              "id": "video",
+              "theme": "body"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "title": "مقارنة 10-20",
+      "semester": "second",
+      "themeA": "market",
+      "themeB": "space",
+      "lessons": [
+        {
+          "id": "u7-l1",
+          "title": "مقارنة الأعداد 10-20",
+          "isGoldStandard": false,
+          "themeA": "market",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مقارنة الأعداد 10-20)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مقارنة الأعداد 10-20",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مقارنة الأعداد 10-20",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "market"
+            },
+            {
+              "id": "video",
+              "theme": "market"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "market"
+            }
+          ]
+        },
+        {
+          "id": "u7-l2",
+          "title": "ترتيب الأعداد 10-20",
+          "isGoldStandard": false,
+          "themeA": "market",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: ترتيب الأعداد 10-20)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: ترتيب الأعداد 10-20",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: ترتيب الأعداد 10-20",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "market"
+            },
+            {
+              "id": "video",
+              "theme": "market"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "market"
+            }
+          ]
+        },
+        {
+          "id": "u7-l3",
+          "title": "تطبيقات المقارنة",
+          "isGoldStandard": false,
+          "themeA": "market",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: تطبيقات المقارنة)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: تطبيقات المقارنة",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: تطبيقات المقارنة",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "market"
+            },
+            {
+              "id": "video",
+              "theme": "market"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "market"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "title": "الجمع ضمن 18",
+      "semester": "second",
+      "themeA": "farm",
+      "themeB": "sea",
+      "lessons": [
+        {
+          "id": "u8-l1",
+          "title": "الجمع ضمن 18",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الجمع ضمن 18)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الجمع ضمن 18",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الجمع ضمن 18",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u8-l2",
+          "title": "استراتيجيات الجمع",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: استراتيجيات الجمع)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: استراتيجيات الجمع",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: استراتيجيات الجمع",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u8-l3",
+          "title": "مسائل الجمع",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مسائل الجمع)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مسائل الجمع",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مسائل الجمع",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "title": "الطرح ضمن 18",
+      "semester": "second",
+      "themeA": "farm",
+      "themeB": "sea",
+      "lessons": [
+        {
+          "id": "u9-l1",
+          "title": "الطرح ضمن 18",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الطرح ضمن 18)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الطرح ضمن 18",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الطرح ضمن 18",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u9-l2",
+          "title": "استراتيجيات الطرح",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: استراتيجيات الطرح)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: استراتيجيات الطرح",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: استراتيجيات الطرح",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        },
+        {
+          "id": "u9-l3",
+          "title": "مسائل الطرح",
+          "isGoldStandard": false,
+          "themeA": "farm",
+          "themeB": "sea",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مسائل الطرح)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مسائل الطرح",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مسائل الطرح",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "farm"
+            },
+            {
+              "id": "video",
+              "theme": "farm"
+            },
+            {
+              "id": "game",
+              "theme": "sea"
+            },
+            {
+              "id": "assessment",
+              "theme": "sea"
+            },
+            {
+              "id": "worksheet",
+              "theme": "farm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "title": "الأعداد 21-99",
+      "semester": "second",
+      "themeA": "class",
+      "themeB": "city",
+      "lessons": [
+        {
+          "id": "u10-l1",
+          "title": "الأعداد 21-29",
+          "isGoldStandard": false,
+          "themeA": "class",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الأعداد 21-29)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الأعداد 21-29",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الأعداد 21-29",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "class"
+            },
+            {
+              "id": "video",
+              "theme": "class"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "class"
+            }
+          ]
+        },
+        {
+          "id": "u10-l2",
+          "title": "الأعداد 30-99",
+          "isGoldStandard": false,
+          "themeA": "class",
+          "themeB": "city",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: الأعداد 30-99)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: الأعداد 30-99",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: الأعداد 30-99",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "class"
+            },
+            {
+              "id": "video",
+              "theme": "class"
+            },
+            {
+              "id": "game",
+              "theme": "city"
+            },
+            {
+              "id": "assessment",
+              "theme": "city"
+            },
+            {
+              "id": "worksheet",
+              "theme": "class"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u11",
+      "title": "الهندسة",
+      "semester": "second",
+      "themeA": "city",
+      "themeB": "space",
+      "lessons": [
+        {
+          "id": "u11-l1",
+          "title": "أشكال في مدينتي",
+          "isGoldStandard": false,
+          "themeA": "city",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: أشكال في مدينتي)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: أشكال في مدينتي",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: أشكال في مدينتي",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "city"
+            },
+            {
+              "id": "video",
+              "theme": "city"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "city"
+            }
+          ]
+        },
+        {
+          "id": "u11-l2",
+          "title": "مراجعة الهندسة",
+          "isGoldStandard": false,
+          "themeA": "city",
+          "themeB": "space",
+          "objectives": [
+            "(أهداف الدرس تُملأ من المحتوى الفعلي لاحقًا)"
+          ],
+          "video": {
+            "title": "(عنوان الفيديو: مراجعة الهندسة)",
+            "type": "placeholder"
+          },
+          "game": {
+            "title": "لعبة: مراجعة الهندسة",
+            "type": "placeholder"
+          },
+          "assessment": [
+            {
+              "question": "(السؤال الأول يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثاني يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            },
+            {
+              "question": "(السؤال الثالث يُملأ لاحقًا)",
+              "options": [
+                "(خيار)",
+                "(خيار)",
+                "(خيار)"
+              ],
+              "correct": ""
+            }
+          ],
+          "worksheet": {
+            "title": "ورقة عمل: مراجعة الهندسة",
+            "printable": true
+          },
+          "character": "new",
+          "sections": [
+            {
+              "id": "objectives",
+              "theme": "city"
+            },
+            {
+              "id": "video",
+              "theme": "city"
+            },
+            {
+              "id": "game",
+              "theme": "space"
+            },
+            {
+              "id": "assessment",
+              "theme": "space"
+            },
+            {
+              "id": "worksheet",
+              "theme": "city"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

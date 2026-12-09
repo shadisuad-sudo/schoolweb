@@ -261,3 +261,10 @@
     });
   });
 })();
+
+// محمل بيانات المنهج للصفحات التي تقرأ JSON؛ يعمل عبر خادم static، مع fallback داخل الصفحة عند file://.
+window.loadCurriculum = async function (source = "data/curriculum/g1-math.json") {
+  const response = await fetch(source);
+  if (!response.ok) throw new Error(`تعذر تحميل ${source}`);
+  return response.json();
+};

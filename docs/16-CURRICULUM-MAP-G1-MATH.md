@@ -21,3 +21,69 @@
 ## ملاحظات الوكيل
 
 هذه الخريطة تثبت نطاق رياضيات الصف الأول فقط، ولا تستنتج عناوين أو ترتيبًا للصفوف والمواد الأخرى. يجب مطابقة الفصل الثاني مع فهرس كتاب المستخدم قبل تحويله إلى حزم دروس.
+
+## حالة البناء الحالية
+
+| الوحدة | المعرّف | الدرس | الحالة |
+|---|---|---|---|
++| u1 | u1-l1 | العدد 1 | ذهبي |
+| u1 | u1-l2 | العدد 2 | Placeholder |
+| u1 | u1-l3 | العدد 3 | Placeholder |
+| u1 | u1-l4 | العدد 4 | Placeholder |
+| u1 | u1-l5 | العدد 5 | Placeholder |
+| u1 | u1-l6 | العدد 6 | Placeholder |
+| u1 | u1-l7 | العدد 7 | Placeholder |
+| u1 | u1-l8 | العدد 8 | Placeholder |
+| u1 | u1-l9 | العدد 9 | Placeholder |
+| u1 | u1-l10 | مقارنة عددين | Placeholder |
+| u1 | u1-l11 | الترتيب التصاعدي | Placeholder |
+| u1 | u1-l12 | الترتيب التنازلي | Placeholder |
+| u1 | u1-l13 | العدد التالي | Placeholder |
+| u1 | u1-l14 | العدد السابق | Placeholder |
+| u1 | u1-l15 | العدد الترتيبي | Placeholder |
+| u1 | u1-l16 | العدد صفر | Placeholder |
+| u2 | u2-l1 | مقارنة الأعداد | Placeholder |
+| u2 | u2-l2 | المقارنة بالصور | Placeholder |
+| u2 | u2-l3 | أكبر من وأصغر من | Placeholder |
+| u2 | u2-l4 | يساوي | Placeholder |
+| u2 | u2-l5 | ترتيب مجموعات | Placeholder |
+| u2 | u2-l6 | مراجعة المقارنة | Placeholder |
+| u3 | u3-l1 | مكونات الأعداد أولاً | Placeholder |
+| u3 | u3-l2 | مكونات العدد 9 | Placeholder |
+| u3 | u3-l3 | مكونات الأعداد ثانياً | Placeholder |
+| u4 | u4-l1 | الجمع ضمن 9 | Placeholder |
+| u4 | u4-l2 | الطرح ضمن 9 | Placeholder |
+| u4 | u4-l3 | العلاقة بين الجمع والطرح | Placeholder |
+| u4 | u4-l4 | قياس الطول | Placeholder |
+| u4 | u4-l5 | قياس الزمن | Placeholder |
+| u4 | u4-l6 | تطبيقات القياس | Placeholder |
+| u4 | u4-l7 | مراجعة الفصل الأول | Placeholder |
+| u5 | u5-l1 | العدد 10 ومكوناته | Placeholder |
+| u5 | u5-l2 | الأعداد 11-19 | Placeholder |
+| u5 | u5-l3 | العدد 20 ومكوناته | Placeholder |
+| u5 | u5-l4 | تمثيل الأعداد | Placeholder |
+| u5 | u5-l5 | مراجعة الأعداد 10-20 | Placeholder |
+| u6 | u6-l1 | النصف والربع | Placeholder |
+| u6 | u6-l2 | المربع | Placeholder |
+| u6 | u6-l3 | المستطيل | Placeholder |
+| u6 | u6-l4 | المثلث | Placeholder |
+| u6 | u6-l5 | الدائرة | Placeholder |
+| u6 | u6-l6 | متوازي المستطيلات | Placeholder |
+| u6 | u6-l7 | المكعب | Placeholder |
+| u6 | u6-l8 | الكرة | Placeholder |
+| u6 | u6-l9 | الاستقامة والانحناء | Placeholder |
+| u7 | u7-l1 | مقارنة الأعداد 10-20 | Placeholder |
+| u7 | u7-l2 | ترتيب الأعداد 10-20 | Placeholder |
+| u7 | u7-l3 | تطبيقات المقارنة | Placeholder |
+| u8 | u8-l1 | الجمع ضمن 18 | Placeholder |
+| u8 | u8-l2 | استراتيجيات الجمع | Placeholder |
+| u8 | u8-l3 | مسائل الجمع | Placeholder |
+| u9 | u9-l1 | الطرح ضمن 18 | Placeholder |
+| u9 | u9-l2 | استراتيجيات الطرح | Placeholder |
+| u9 | u9-l3 | مسائل الطرح | Placeholder |
+| u10 | u10-l1 | الأعداد 21-29 | Placeholder |
+| u10 | u10-l2 | الأعداد 30-99 | Placeholder |
+| u11 | u11-l1 | أشكال في مدينتي | Placeholder |
+| u11 | u11-l2 | مراجعة الهندسة | Placeholder |
+
+العدد الإجمالي: 59 درسًا؛ درس ذهبي واحد و58 درس Placeholder.
