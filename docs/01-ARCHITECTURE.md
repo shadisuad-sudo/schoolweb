@@ -1,17 +1,18 @@
 # 01 — المعمارية والمكدس التقني
 
-## المكدس المقترح
+## المكدس المعتمد
 
 - **Frontend:** React مع TypeScript.
+- **أداة البناء والتنقل:** Vite + React Router.
 - **التنسيق:** Tailwind CSS مع طبقة tokens للتصميم.
 - **المصادقة والبيانات:** Supabase Auth وPostgreSQL مع Row Level Security (RLS).
 - **الاستضافة:** Vercel؛ Netlify بديل مقبول.
 - **الملفات:** Cloudflare R2.
-- **الفيديو:** Bunny Stream أو Cloudflare Stream لاحقًا؛ لا YouTube في المسار الأساسي.
+- **الفيديو:** Cloudflare Stream مع R2؛ يُعاد تقييم المزود في v2.
 - **المحتوى التفاعلي:** H5P مُصدّر بواسطة Lumi ويُضمّن في الدرس.
-- **Offline/PWA:** Web App Manifest وService Worker مع Workbox.
+- **Offline/PWA:** vite-plugin-pwa وService Worker مع Workbox.
 
-هذه الاختيارات معتمدة لنطاق MVP، مع بقاء مزود الفيديو النهائي بين Bunny Stream وCloudflare Stream. البدائل والمفاضلات موثقة في [08-RISKS-QUESTIONS.md](./08-RISKS-QUESTIONS.md)، والاعتمادات في [09-DECISIONS.md](./09-DECISIONS.md).
+هذه الاختيارات معتمدة لنطاق MVP. لا نستخدم Next.js أو YouTube في المسار الأساسي، ويُعاد تقييم Cloudflare Stream في v2. البدائل والمفاضلات موثقة في [08-RISKS-QUESTIONS.md](./08-RISKS-QUESTIONS.md)، والاعتمادات في [09-DECISIONS.md](./09-DECISIONS.md).
 
 ## مخطط تدفق البيانات
 
@@ -27,7 +28,7 @@ React + Tailwind (واجهة RTL)
        │
        ├── Cloudflare R2 ─── صور، أوراق عمل، ملفات H5P
        │
-       ├── Stream Provider ─ فيديو الدرس
+       ├── Cloudflare Stream ─ فيديو الدرس
        │
        └── H5P HTML ─────── نشاط تفاعلي مُصدّر من Lumi
               │
@@ -44,12 +45,11 @@ React + Tailwind (واجهة RTL)
 - ملفات H5P والصور وأوراق العمل في R2، والفيديو عبر مزود Stream معتمد.
 - Service Worker يتعامل مع الموارد المحددة مسبقًا فقط؛ لا يُفترض أن يجعل كل النظام Offline تلقائيًا.
 
-## قرارات تحتاج اعتمادًا
+## تفاصيل تنفيذية لاحقة
 
-- أي مزود فيديو نعتمد: Bunny Stream أم Cloudflare Stream؟
-- كيف نربط تقدم الضيف بملف طفل بعد تسجيل ولي الأمر؟
-- هل نستخدم بنية React بسيطة أم إطارًا مثل Vite/Next.js؟
+- تُنفذ موافقة نقل تقدم الضيف مع خيار «ابدأ من جديد» في طبقة الحساب والمزامنة.
+- تُراجع حدود API وتكلفة Cloudflare Stream عند التخطيط لـ v2، دون تغيير مزود MVP.
 
 ## ملاحظات الوكيل
 
-المكدس المعتمد يوزع المسؤوليات بوضوح، لكنه يزيد عدد الخدمات ونقاط التكامل. ينبغي اختبار RLS، ربط الضيف بحساب ولي الأمر، وحجم الأصول مبكرًا، وعدم اعتبار H5P متوافقًا مع Offline قبل تجربة ملف فعلي.
+المكدس المعتمد يوزع المسؤوليات بوضوح، لكنه يزيد عدد الخدمات ونقاط التكامل. أهم اختبار معماري مبكر هو حزمة درس أقل من 35MB مع RLS ونقل تقدم الضيف بموافقة صريحة، دون إدخال Next.js أو YouTube في المسار.
