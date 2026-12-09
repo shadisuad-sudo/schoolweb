@@ -4,7 +4,7 @@
   "title": "حزمة درس تعليمية",
   "type": "object",
   "additionalProperties": false,
-  "required": ["meta", "content", "media", "worksheet", "game", "assessment", "offline", "accessibility"],
+  "required": ["meta", "content", "media", "worksheet", "game", "assessment", "offline", "accessibility", "engagement", "story"],
   "properties": {
     "meta": {
       "type": "object",
@@ -118,12 +118,99 @@
         "questions": { "type": "array", "items": { "$ref": "question.schema.json" }, "minItems": 1 }
       }
     },
+    "engagement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feedbackMessages", "soundCues", "animationHints", "characterReactions", "rewardHooks", "breakPoints", "variation"],
+      "properties": {
+        "feedbackMessages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["questionId", "correct", "incorrect", "secondAttempt"],
+            "properties": {
+              "questionId": { "type": "string", "minLength": 1 },
+              "correct": { "type": "string", "minLength": 1 },
+              "incorrect": { "type": "string", "minLength": 1 },
+              "secondAttempt": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "soundCues": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["success", "error", "oliveComment"],
+          "properties": {
+            "success": { "type": "string", "minLength": 1 },
+            "error": { "type": "string", "minLength": 1 },
+            "oliveComment": { "type": "string", "minLength": 1 }
+          }
+        },
+        "animationHints": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["celebrationType", "durationMs", "transitionDurationMs"],
+          "properties": {
+            "celebrationType": { "type": "string", "minLength": 1 },
+            "durationMs": { "type": "integer", "minimum": 1000, "maximum": 2000 },
+            "transitionDurationMs": { "type": "integer", "minimum": 0, "maximum": 400 }
+          }
+        },
+        "characterReactions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["event", "state", "message"],
+            "properties": {
+              "event": { "type": "string", "minLength": 1 },
+              "state": { "type": "string", "minLength": 1 },
+              "message": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "rewardHooks": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "breakPoints": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "variation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["activityTypes", "surpriseProbability", "childChoices"],
+          "properties": {
+            "activityTypes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 2 },
+            "surpriseProbability": { "type": "number", "minimum": 0, "maximum": 1 },
+            "childChoices": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+          }
+        }
+      }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["season", "task", "reward", "unitCompletion"],
+      "properties": {
+        "season": { "type": "string", "enum": ["خريف", "شتاء", "ربيع", "صيف"] },
+        "task": { "type": "string", "enum": ["اسقِ", "احصد", "ازرع", "اعتنِ"] },
+        "reward": { "type": "string", "minLength": 1 },
+        "unitCompletion": { "type": "string", "minLength": 1 }
+      }
+    },
     "offline": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["totalSizeBytes", "includesVideo", "worksOffline"],
+      "required": ["totalSizeBytes", "maxSizeMB", "includesVideo", "worksOffline"],
       "properties": {
         "totalSizeBytes": { "type": "integer", "minimum": 0, "maximum": 36700160 },
+        "maxSizeMB": { "type": "number", "maximum": 35, "const": 35 },
         "includesVideo": { "type": "boolean" },
         "worksOffline": { "type": "boolean" }
       }

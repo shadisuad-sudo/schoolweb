@@ -103,8 +103,68 @@
       }
     ]
   },
+  "engagement": {
+    "feedbackMessages": [
+      {
+        "questionId": "assessment-number-five",
+        "correct": "أحسنت! وجدت الرقم خمسة.",
+        "incorrect": "لا بأس، زيتونة تفكر معك. عدّ النجوم مرة أخرى.",
+        "secondAttempt": "جرب مرة أخرى بصيغة أبسط: أي بطاقة فيها خمس نجوم؟"
+      },
+      {
+        "questionId": "assessment-compare-three-four",
+        "correct": "رائع! أربعة أكثر من ثلاثة.",
+        "incorrect": "لا بأس، انظر إلى المجموعتين وقارن عدد العناصر.",
+        "secondAttempt": "جرب مرة أخرى: أي مجموعة أطول؟"
+      }
+    ],
+    "soundCues": {
+      "success": "media/audio/success-star-01.mp3 — نغمة نجاح قصيرة ومشرقة",
+      "error": "media/audio/gentle-try-again.mp3 — نغمة هادئة تدعو للمحاولة",
+      "oliveComment": "media/audio/olive-encouragement-01.mp3 — تعليق زيتونة بالفصحى المبسطة بصوت أنثوي دافئ"
+    },
+    "animationHints": {
+      "celebrationType": "نجمة تلمع وابتسامة زيتونة",
+      "durationMs": 1400,
+      "transitionDurationMs": 180
+    },
+    "characterReactions": [
+      {
+        "event": "إجابة صحيحة",
+        "state": "ابتسامة زيتونة",
+        "message": "أحسنت! اقتربت شجرتك من أن تصبح أقوى."
+      },
+      {
+        "event": "إجابة خاطئة",
+        "state": "زيتونة تفكر",
+        "message": "لا بأس، جرب مرة أخرى."
+      },
+      {
+        "event": "إتمام الدرس",
+        "state": "زيتونة تلوّح",
+        "message": "رائع! أنجزت مهمة اليوم في البستان."
+      }
+    ],
+    "rewardHooks": [
+      "فتح ورقة جديدة على شجرة الزيتون",
+      "إضافة نجمة إتمام إلى سجل الدرس"
+    ],
+    "breakPoints": [5, 10],
+    "variation": {
+      "activityTypes": ["عد بصري", "سحب وإفلات", "اختيار صوتي"],
+      "surpriseProbability": 0.2,
+      "childChoices": ["اختر ترتيب النشاط", "اختر بين العد أو السحب"]
+    }
+  },
+  "story": {
+    "season": "خريف",
+    "task": "ازرع",
+    "reward": "تنمو أول ورقة على شجرة زيتونة الصغيرة بعد إتمام الدرس.",
+    "unitCompletion": "عند إتمام الوحدة يكتمل موسم الخريف وتظهر براعم جديدة في البستان."
+  },
   "offline": {
     "totalSizeBytes": 11200000,
+    "maxSizeMB": 35,
     "includesVideo": true,
     "worksOffline": true
   },
