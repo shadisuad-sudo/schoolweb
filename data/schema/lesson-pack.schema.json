@@ -4,7 +4,7 @@
   "title": "حزمة درس تعليمية",
   "type": "object",
   "additionalProperties": false,
-  "required": ["meta", "content", "media", "worksheet", "game", "assessment", "offline", "accessibility", "engagement", "story"],
+  "required": ["meta", "content", "media", "worksheet", "game", "assessment", "offline", "accessibility", "engagement", "story", "theme"],
   "properties": {
     "meta": {
       "type": "object",
@@ -202,6 +202,29 @@
         "task": { "type": "string", "enum": ["اسقِ", "احصد", "ازرع", "اعتنِ"] },
         "reward": { "type": "string", "minLength": 1 },
         "unitCompletion": { "type": "string", "minLength": 1 }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "palette", "character", "motionStyle", "soundscape", "backgroundAsset"],
+      "properties": {
+        "id": { "type": "string", "enum": ["garden", "space", "farm", "sea", "city"] },
+        "palette": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "secondary", "background", "accent"],
+          "properties": {
+            "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "background": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          }
+        },
+        "character": { "type": "string", "enum": ["zaqzoq", "nawara", "sabra", "abu-zeitoun", "new"] },
+        "motionStyle": { "type": "string", "enum": ["calm", "playful", "rhythmic"] },
+        "soundscape": { "type": "string", "enum": ["nature", "space", "farm", "sea", "city"] },
+        "backgroundAsset": { "type": "string", "minLength": 1 }
       }
     },
     "offline": {

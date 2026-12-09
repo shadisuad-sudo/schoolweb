@@ -162,6 +162,19 @@
     "reward": "تنمو أول ورقة على شجرة زيتونة الصغيرة بعد إتمام الدرس.",
     "unitCompletion": "عند إتمام الوحدة يكتمل موسم الخريف وتظهر براعم جديدة في البستان."
   },
+  "theme": {
+    "id": "garden",
+    "palette": {
+      "primary": "#6B8E23",
+      "secondary": "#A8C686",
+      "background": "#FFFDF7",
+      "accent": "#FFD700"
+    },
+    "character": "nawara",
+    "motionStyle": "calm",
+    "soundscape": "nature",
+    "backgroundAsset": "assets/themes/garden/background.svg"
+  },
   "offline": {
     "totalSizeBytes": 11200000,
     "maxSizeMB": 35,
