@@ -580,22 +580,30 @@
                   "title": "جمع عددين دون حمل ضمن 999",
                   "objectives": ["سنجمع أعداداً من ثلاث منازل دون حمل", "سنمثل جمع الثمار من شجرتين في مزرعة عم سامر"],
                   "video": {"title": "جمع عددين دون حمل ضمن 999"},
-                  "gameType": "farm_harvest",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "حصاد مزرعة عم سامر",
-                    "type": "farm_harvest",
-                    "prompt": "اجمع محصول شجرة الليمون وشجرة الرمان.",
-                    "leftItem": "🍋",
-                    "leftLabel": "ليمون",
-                    "leftValue": 32,
-                    "rightItem": "🍎",
-                    "rightLabel": "رمان",
-                    "rightValue": 30,
-                    "operator": "+",
-                    "target": "سلة المحصول",
-                    "options": ["52", "62", "72"],
-                    "correct": "62"
-                  },
+                      "title": "حصاد مزرعة عم سامر",
+                      "type": "drag-drop",
+                      "prompt": "اجمع محصول شجرة الليمون وشجرة الرمان.",
+                      "leftItem": "🍋",
+                      "leftLabel": "ليمون",
+                      "leftValue": 32,
+                      "rightItem": "🍎",
+                      "rightLabel": "رمان",
+                      "rightValue": 30,
+                      "operator": "+",
+                      "target": "سلة المحصول",
+                      "options": [
+                        "52",
+                        "62",
+                        "72"
+                      ],
+                      "correct": "62",
+                      "sourceType": "farm_harvest",
+                      "equation": "32 + 30 = ؟",
+                      "item": "🍋",
+                      "visualCount": 4
+                    },
                   "assessment": [{"question": "32 + 30 = ؟", "options": ["52", "62", "72"], "correct": "62"}],
                   "worksheet": {"title": "ورقة عمل: جمع عددين دون حمل ضمن 999", "printable": true},
                   "character": "sabra"
@@ -605,22 +613,30 @@
                   "title": "جمع عددين مع الحمل",
                   "objectives": ["سنجمع عددين من ثلاث منازل مع الحمل", "سنحسب عدد الطلبة المشاركين في رحلتي القدس وعكا"],
                   "video": {"title": "جمع عددين مع الحمل"},
-                  "gameType": "bus_loading",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "رحلتا القدس وعكا",
-                    "type": "bus_loading",
-                    "prompt": "اجمع طلبة باص عكا وباص القدس.",
-                    "leftLabel": "باص عكا",
-                    "leftValue": 215,
-                    "leftIcon": "🚌",
-                    "rightLabel": "باص القدس",
-                    "rightValue": 163,
-                    "rightIcon": "🚍",
-                    "operator": "+",
-                    "target": "محطة الرحلة",
-                    "options": ["368", "378", "388"],
-                    "correct": "378"
-                  },
+                      "title": "رحلتا القدس وعكا",
+                      "type": "drag-drop",
+                      "prompt": "اجمع طلبة باص عكا وباص القدس.",
+                      "leftLabel": "باص عكا",
+                      "leftValue": 215,
+                      "leftIcon": "🚌",
+                      "rightLabel": "باص القدس",
+                      "rightValue": 163,
+                      "rightIcon": "🚍",
+                      "operator": "+",
+                      "target": "محطة الرحلة",
+                      "options": [
+                        "368",
+                        "378",
+                        "388"
+                      ],
+                      "correct": "378",
+                      "sourceType": "bus_loading",
+                      "equation": "215 + 163 = ؟",
+                      "item": "🚌",
+                      "visualCount": 12
+                    },
                   "assessment": [{"question": "215 + 163 = ؟", "options": ["368", "378", "388"], "correct": "378"}],
                   "worksheet": {"title": "ورقة عمل: جمع عددين مع الحمل", "printable": true},
                   "character": "nawara"
@@ -630,23 +646,31 @@
                   "title": "طرح عددين دون استلاف ضمن 999",
                   "objectives": ["سنطرح عددين دون استلاف", "سنقارن كميات المطر بين المدن الفلسطينية"],
                   "video": {"title": "طرح عددين دون استلاف ضمن 999"},
-                  "gameType": "farm_harvest",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "سلة الفواكه",
-                    "type": "farm_harvest",
-                    "scene": "fruit-basket",
-                    "prompt": "في السلة 97 ثمرة، أُخذ منها 70. كم ثمرة بقيت؟",
-                    "leftItem": "🍎",
-                    "leftLabel": "في السلة",
-                    "leftValue": 97,
-                    "rightItem": "🧺",
-                    "rightLabel": "أُخذ منها",
-                    "rightValue": 70,
-                    "operator": "-",
-                    "target": "السلة المتبقية",
-                    "options": ["17", "27", "37"],
-                    "correct": "27"
-                  },
+                      "title": "سلة الفواكه",
+                      "type": "drag-drop",
+                      "scene": "fruit-basket",
+                      "prompt": "في السلة 97 ثمرة، أُخذ منها 70. كم ثمرة بقيت؟",
+                      "leftItem": "🍎",
+                      "leftLabel": "في السلة",
+                      "leftValue": 97,
+                      "rightItem": "🧺",
+                      "rightLabel": "أُخذ منها",
+                      "rightValue": 70,
+                      "operator": "-",
+                      "target": "السلة المتبقية",
+                      "options": [
+                        "17",
+                        "27",
+                        "37"
+                      ],
+                      "correct": "27",
+                      "sourceType": "farm_harvest",
+                      "equation": "97 - 70 = ؟",
+                      "item": "🍎",
+                      "visualCount": 9
+                    },
                   "assessment": [{"question": "97 - 70 = ؟", "options": ["17", "27", "37"], "correct": "27"}],
                   "worksheet": {"title": "ورقة عمل: طرح عددين دون استلاف ضمن 999", "printable": true},
                   "character": "sabra"
@@ -656,23 +680,31 @@
                   "title": "طرح عددين مع الاستلاف",
                   "objectives": ["سنطرح أعداداً من ثلاث منازل مع الاستلاف", "سنتدرب على إعادة التجميع في مخبز القرية"],
                   "video": {"title": "طرح عددين مع الاستلاف"},
-                  "gameType": "farm_harvest",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "طلبات مخبز القرية",
-                    "type": "farm_harvest",
-                    "scene": "village-bakery",
-                    "prompt": "خبز المخبز 574 رغيفاً وباع 238 رغيفاً. كم رغيفاً بقي؟",
-                    "leftItem": "🥖",
-                    "leftLabel": "أرغفة خبز",
-                    "leftValue": 574,
-                    "rightItem": "🛍️",
-                    "rightLabel": "مبيع",
-                    "rightValue": 238,
-                    "operator": "-",
-                    "target": "رف المخبز",
-                    "options": ["326", "336", "346"],
-                    "correct": "336"
-                  },
+                      "title": "طلبات مخبز القرية",
+                      "type": "drag-drop",
+                      "scene": "village-bakery",
+                      "prompt": "خبز المخبز 574 رغيفاً وباع 238 رغيفاً. كم رغيفاً بقي؟",
+                      "leftItem": "🥖",
+                      "leftLabel": "أرغفة خبز",
+                      "leftValue": 574,
+                      "rightItem": "🛍️",
+                      "rightLabel": "مبيع",
+                      "rightValue": 238,
+                      "operator": "-",
+                      "target": "رف المخبز",
+                      "options": [
+                        "326",
+                        "336",
+                        "346"
+                      ],
+                      "correct": "336",
+                      "sourceType": "farm_harvest",
+                      "equation": "574 - 238 = ؟",
+                      "item": "🥖",
+                      "visualCount": 12
+                    },
                   "assessment": [{"question": "574 - 238 = ؟", "options": ["326", "336", "346"], "correct": "336"}],
                   "worksheet": {"title": "ورقة عمل: طرح عددين مع الاستلاف", "printable": true},
                   "character": "nawara"
@@ -682,16 +714,22 @@
                   "title": "خواص عملية الجمع",
                   "objectives": ["سنتعرف إلى خاصية التبديل في الجمع", "سنلاحظ أن تغيير التجميع لا يغير مجموع الأعداد"],
                   "video": {"title": "خواص عملية الجمع"},
-                  "gameType": "addition_properties",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "بدّل واجمع",
-                    "type": "addition_properties",
-                    "prompt": "اختر العبارة التي تساوي 32 + 45.",
-                    "property": "commutative",
-                    "equation": "32 + 45",
-                    "options": ["45 + 32", "32 - 45", "32 + 54"],
-                    "correct": "45 + 32"
-                  },
+                      "title": "بدّل واجمع",
+                      "type": "drag-drop",
+                      "prompt": "اختر العبارة التي تساوي 32 + 45.",
+                      "property": "commutative",
+                      "equation": "32 + 45",
+                      "options": [
+                        "45 + 32",
+                        "32 - 45",
+                        "32 + 54"
+                      ],
+                      "correct": "45 + 32",
+                      "sourceType": "addition_properties",
+                      "target": "منطقة الإجابة"
+                    },
                   "assessment": [{"question": "أي عملية لها ناتج 24 + 15 نفسه؟", "options": ["15 + 24", "24 - 15", "24 + 51"], "correct": "15 + 24"}],
                   "worksheet": {"title": "ورقة عمل: خواص عملية الجمع", "printable": true},
                   "character": "sabra"
@@ -701,18 +739,59 @@
                   "title": "مراجعة الوحدة",
                   "objectives": ["سنراجع الجمع والطرح ضمن 999", "سنختار العملية المناسبة لمسائل الرحلات والمزرعة"],
                   "video": {"title": "مراجعة جمع وطرح الأعداد ضمن 999"},
-                  "gameType": "arithmetic_review",
+                  "gameType": "matching",
                   "game": {
-                    "title": "تحدي محطة الحصاد",
-                    "type": "arithmetic_review",
-                    "prompt": "أجب عن مسائل المحطة لتصل سلة المحصول.",
-                    "sceneIcon": "🚜",
-                    "questions": [
-                      {"equation": "32 + 30", "options": ["52", "62", "72"], "correct": "62"},
-                      {"equation": "97 - 70", "options": ["17", "27", "37"], "correct": "27"},
-                      {"equation": "215 + 163", "options": ["368", "378", "388"], "correct": "378"}
-                    ]
-                  },
+                      "title": "تحدي محطة الحصاد",
+                      "type": "matching",
+                      "prompt": "أجب عن مسائل المحطة لتصل سلة المحصول.",
+                      "sceneIcon": "🚜",
+                      "questions": [
+                        {
+                          "equation": "32 + 30",
+                          "options": [
+                            "52",
+                            "62",
+                            "72"
+                          ],
+                          "correct": "62"
+                        },
+                        {
+                          "equation": "97 - 70",
+                          "options": [
+                            "17",
+                            "27",
+                            "37"
+                          ],
+                          "correct": "27"
+                        },
+                        {
+                          "equation": "215 + 163",
+                          "options": [
+                            "368",
+                            "378",
+                            "388"
+                          ],
+                          "correct": "378"
+                        }
+                      ],
+                      "sourceType": "arithmetic_review",
+                      "pairs": [
+                        {
+                          "left": "32 + 30",
+                          "right": "62"
+                        },
+                        {
+                          "left": "97 - 70",
+                          "right": "27"
+                        },
+                        {
+                          "left": "215 + 163",
+                          "right": "378"
+                        }
+                      ],
+                      "leftLabel": "المسألة",
+                      "rightLabel": "الناتج"
+                    },
                   "assessment": [{"question": "215 + 163 = ؟", "options": ["368", "378", "388"], "correct": "378"}],
                   "worksheet": {"title": "ورقة عمل: مراجعة الوحدة", "printable": true},
                   "character": "nawara"
@@ -729,16 +808,30 @@
                   "title": "العدد القفزي",
                   "objectives": ["سنعد قفزياً بالاثنينات", "سنكمل نمط الأعداد على أوراق الضفدع"],
                   "video": {"title": "العدد القفزي"},
-                  "gameType": "frog_jump",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "الضفدع القافز",
-                    "type": "frog_jump",
-                    "prompt": "يقفز الضفدع بالاثنينات. ما العدد على الورقة التالية؟",
-                    "sequence": ["2", "4", "6", "8"],
-                    "options": ["9", "10", "12"],
-                    "correct": "10",
-                    "jumpBy": 2
-                  },
+                      "title": "الضفدع القافز",
+                      "type": "drag-drop",
+                      "prompt": "يقفز الضفدع بالاثنينات. ما العدد على الورقة التالية؟",
+                      "sequence": [
+                        "2",
+                        "4",
+                        "6",
+                        "8"
+                      ],
+                      "options": [
+                        "9",
+                        "10",
+                        "12"
+                      ],
+                      "correct": "10",
+                      "jumpBy": 2,
+                      "sourceType": "frog_jump",
+                      "target": "منطقة الإجابة",
+                      "equation": "2، 4، 6، 8، ؟",
+                      "item": "🐸",
+                      "visualCount": 4
+                    },
                   "assessment": [{"question": "أكمل العد بالاثنينات: 2، 4، 6، ؟", "options": ["7", "8", "10"], "correct": "8"}],
                   "worksheet": {"title": "ورقة عمل: العدد القفزي", "printable": true},
                   "character": "sabra"
@@ -748,19 +841,26 @@
                   "title": "مفهوم الضرب",
                   "objectives": ["سنتعرف إلى الضرب بوصفه جمعاً متكرراً", "سنمثل مجموعات متساوية ببيض في أعشاش"],
                   "video": {"title": "مفهوم الضرب"},
-                  "gameType": "multiplication_groups",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "بيض في الأعشاش",
-                    "type": "multiplication_groups",
-                    "prompt": "في كل عش بيضتان. كم بيضة في أربعة أعشاش؟",
-                    "groups": 4,
-                    "itemsPerGroup": 2,
-                    "item": "🥚",
-                    "groupLabel": "عش",
-                    "equation": "4 × 2",
-                    "options": ["6", "8", "10"],
-                    "correct": "8"
-                  },
+                      "title": "بيض في الأعشاش",
+                      "type": "drag-drop",
+                      "prompt": "في كل عش بيضتان. كم بيضة في أربعة أعشاش؟",
+                      "groups": 4,
+                      "itemsPerGroup": 2,
+                      "item": "🥚",
+                      "groupLabel": "عش",
+                      "equation": "4 × 2 = ؟",
+                      "options": [
+                        "6",
+                        "8",
+                        "10"
+                      ],
+                      "correct": "8",
+                      "sourceType": "multiplication_groups",
+                      "target": "منطقة الإجابة",
+                      "visualCount": 8
+                    },
                   "assessment": [{"question": "3 مجموعات، في كل مجموعة 2 بيضتان. كم بيضة؟", "options": ["5", "6", "8"], "correct": "6"}],
                   "worksheet": {"title": "ورقة عمل: مفهوم الضرب", "printable": true},
                   "character": "nawara"
@@ -770,19 +870,26 @@
                   "title": "حقائق الضرب للعدد 2",
                   "objectives": ["سنتدرب على حقائق الضرب للعدد 2", "سنمثل عجلات الدراجات بمجموعات متساوية"],
                   "video": {"title": "حقائق الضرب للعدد 2"},
-                  "gameType": "multiplication_groups",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "عجلات الدراجات",
-                    "type": "multiplication_groups",
-                    "prompt": "لكل دراجة عجلتان. كم عجلة لثلاث دراجات؟",
-                    "groups": 3,
-                    "itemsPerGroup": 2,
-                    "item": "🛞",
-                    "groupLabel": "دراجة",
-                    "equation": "3 × 2",
-                    "options": ["5", "6", "8"],
-                    "correct": "6"
-                  },
+                      "title": "عجلات الدراجات",
+                      "type": "drag-drop",
+                      "prompt": "لكل دراجة عجلتان. كم عجلة لثلاث دراجات؟",
+                      "groups": 3,
+                      "itemsPerGroup": 2,
+                      "item": "🛞",
+                      "groupLabel": "دراجة",
+                      "equation": "3 × 2 = ؟",
+                      "options": [
+                        "5",
+                        "6",
+                        "8"
+                      ],
+                      "correct": "6",
+                      "sourceType": "multiplication_groups",
+                      "target": "منطقة الإجابة",
+                      "visualCount": 6
+                    },
                   "assessment": [{"question": "5 × 2 = ؟", "options": ["7", "10", "12"], "correct": "10"}],
                   "worksheet": {"title": "ورقة عمل: حقائق الضرب للعدد 2", "printable": true},
                   "character": "sabra"
@@ -792,19 +899,26 @@
                   "title": "حقائق الضرب للعدد 3",
                   "objectives": ["سنتدرب على حقائق الضرب للعدد 3", "سنحسب أرجل مجموعة من الكراسي"],
                   "video": {"title": "حقائق الضرب للعدد 3"},
-                  "gameType": "multiplication_groups",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "أرجل الكراسي",
-                    "type": "multiplication_groups",
-                    "prompt": "لكل كرسي 3 أرجل. كم رجلاً لأربعة كراسٍ؟",
-                    "groups": 4,
-                    "itemsPerGroup": 3,
-                    "item": "🪑",
-                    "groupLabel": "كرسي",
-                    "equation": "4 × 3",
-                    "options": ["9", "12", "15"],
-                    "correct": "12"
-                  },
+                      "title": "أرجل الكراسي",
+                      "type": "drag-drop",
+                      "prompt": "لكل كرسي 3 أرجل. كم رجلاً لأربعة كراسٍ؟",
+                      "groups": 4,
+                      "itemsPerGroup": 3,
+                      "item": "🪑",
+                      "groupLabel": "كرسي",
+                      "equation": "4 × 3 = ؟",
+                      "options": [
+                        "9",
+                        "12",
+                        "15"
+                      ],
+                      "correct": "12",
+                      "sourceType": "multiplication_groups",
+                      "target": "منطقة الإجابة",
+                      "visualCount": 12
+                    },
                   "assessment": [{"question": "3 × 3 = ؟", "options": ["6", "9", "12"], "correct": "9"}],
                   "worksheet": {"title": "ورقة عمل: حقائق الضرب للعدد 3", "printable": true},
                   "character": "nawara"
@@ -814,19 +928,26 @@
                   "title": "حقائق الضرب للعدد 4",
                   "objectives": ["سنتدرب على حقائق الضرب للعدد 4", "سنمثل أرجل الطاولات في مجموعات متساوية"],
                   "video": {"title": "حقائق الضرب للعدد 4"},
-                  "gameType": "multiplication_groups",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "أرجل الطاولات",
-                    "type": "multiplication_groups",
-                    "prompt": "لكل طاولة 4 أرجل. كم رجلاً لثلاث طاولات؟",
-                    "groups": 3,
-                    "itemsPerGroup": 4,
-                    "item": "🪑",
-                    "groupLabel": "طاولة",
-                    "equation": "3 × 4",
-                    "options": ["7", "12", "16"],
-                    "correct": "12"
-                  },
+                      "title": "أرجل الطاولات",
+                      "type": "drag-drop",
+                      "prompt": "لكل طاولة 4 أرجل. كم رجلاً لثلاث طاولات؟",
+                      "groups": 3,
+                      "itemsPerGroup": 4,
+                      "item": "🪑",
+                      "groupLabel": "طاولة",
+                      "equation": "3 × 4 = ؟",
+                      "options": [
+                        "7",
+                        "12",
+                        "16"
+                      ],
+                      "correct": "12",
+                      "sourceType": "multiplication_groups",
+                      "target": "منطقة الإجابة",
+                      "visualCount": 12
+                    },
                   "assessment": [{"question": "4 × 4 = ؟", "options": ["12", "16", "20"], "correct": "16"}],
                   "worksheet": {"title": "ورقة عمل: حقائق الضرب للعدد 4", "printable": true},
                   "character": "sabra"
@@ -836,19 +957,26 @@
                   "title": "حقائق الضرب للعدد 5",
                   "objectives": ["سنتدرب على حقائق الضرب للعدد 5", "سنستخدم الأصابع لتمثيل مجموعات من خمسات"],
                   "video": {"title": "حقائق الضرب للعدد 5"},
-                  "gameType": "multiplication_groups",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "أصابع الأيدي",
-                    "type": "multiplication_groups",
-                    "prompt": "في كل يد خمسة أصابع. كم إصبعاً في ثلاث أيادٍ؟",
-                    "groups": 3,
-                    "itemsPerGroup": 5,
-                    "item": "☝️",
-                    "groupLabel": "يد",
-                    "equation": "3 × 5",
-                    "options": ["10", "15", "20"],
-                    "correct": "15"
-                  },
+                      "title": "أصابع الأيدي",
+                      "type": "drag-drop",
+                      "prompt": "في كل يد خمسة أصابع. كم إصبعاً في ثلاث أيادٍ؟",
+                      "groups": 3,
+                      "itemsPerGroup": 5,
+                      "item": "☝️",
+                      "groupLabel": "يد",
+                      "equation": "3 × 5 = ؟",
+                      "options": [
+                        "10",
+                        "15",
+                        "20"
+                      ],
+                      "correct": "15",
+                      "sourceType": "multiplication_groups",
+                      "target": "منطقة الإجابة",
+                      "visualCount": 15
+                    },
                   "assessment": [{"question": "4 × 5 = ؟", "options": ["15", "20", "25"], "correct": "20"}],
                   "worksheet": {"title": "ورقة عمل: حقائق الضرب للعدد 5", "printable": true},
                   "character": "nawara"
@@ -858,19 +986,26 @@
                   "title": "حقائق الضرب للعدد 10",
                   "objectives": ["سنتدرب على حقائق الضرب للعدد 10", "سنعد مجموعات من عشرة أصابع"],
                   "video": {"title": "حقائق الضرب للعدد 10"},
-                  "gameType": "multiplication_groups",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "عشرات الأصابع",
-                    "type": "multiplication_groups",
-                    "prompt": "لكل طفل عشرة أصابع. كم إصبعاً لأربعة أطفال؟",
-                    "groups": 4,
-                    "itemsPerGroup": 10,
-                    "item": "🖐️",
-                    "groupLabel": "طفل",
-                    "equation": "4 × 10",
-                    "options": ["14", "40", "400"],
-                    "correct": "40"
-                  },
+                      "title": "عشرات الأصابع",
+                      "type": "drag-drop",
+                      "prompt": "لكل طفل عشرة أصابع. كم إصبعاً لأربعة أطفال؟",
+                      "groups": 4,
+                      "itemsPerGroup": 10,
+                      "item": "🖐️",
+                      "groupLabel": "طفل",
+                      "equation": "4 × 10 = ؟",
+                      "options": [
+                        "14",
+                        "40",
+                        "400"
+                      ],
+                      "correct": "40",
+                      "sourceType": "multiplication_groups",
+                      "target": "منطقة الإجابة",
+                      "visualCount": 40
+                    },
                   "assessment": [{"question": "6 × 10 = ؟", "options": ["16", "60", "600"], "correct": "60"}],
                   "worksheet": {"title": "ورقة عمل: حقائق الضرب للعدد 10", "printable": true},
                   "character": "sabra"
@@ -880,15 +1015,23 @@
                   "title": "مراجعة الوحدة",
                   "objectives": ["سنراجع العد القفزي ومفهوم الضرب", "سنحل مسائل عن مجموعات متساوية"],
                   "video": {"title": "مراجعة وحدة الضرب"},
-                  "gameType": "multiplication_review",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "تحدي حقائق الضرب",
-                    "type": "multiplication_review",
-                    "prompt": "اختر ناتج العملية لتكمل التحدي.",
-                    "equation": "6 × 5",
-                    "options": ["11", "30", "35"],
-                    "correct": "30"
-                  },
+                      "title": "تحدي حقائق الضرب",
+                      "type": "drag-drop",
+                      "prompt": "اختر ناتج العملية لتكمل التحدي.",
+                      "equation": "6 × 5 = ؟",
+                      "options": [
+                        "11",
+                        "30",
+                        "35"
+                      ],
+                      "correct": "30",
+                      "sourceType": "multiplication_review",
+                      "target": "منطقة الإجابة",
+                      "item": "✖️",
+                      "visualCount": 2
+                    },
                   "assessment": [{"question": "8 × 10 = ؟", "options": ["18", "80", "800"], "correct": "80"}],
                   "worksheet": {"title": "ورقة عمل: مراجعة الوحدة", "printable": true},
                   "character": "nawara"
@@ -905,18 +1048,27 @@
                   "title": "مفهوم القسمة",
                   "objectives": ["سنتعرف إلى القسمة بوصفها توزيعاً متساوياً", "سنوزع التفاح بالتساوي على الأطباق"],
                   "video": {"title": "مفهوم القسمة"},
-                  "gameType": "share_plates",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "وزع التفاح على الأطباق",
-                    "type": "share_plates",
-                    "prompt": "وزع 6 تفاحات بالتساوي على 3 أطباق.",
-                    "total": 6,
-                    "groups": 3,
-                    "item": "🍎",
-                    "groupLabel": "طبق",
-                    "equation": "6 ÷ 3",
-                    "correctPerGroup": 2
-                  },
+                      "title": "وزع التفاح على الأطباق",
+                      "type": "drag-drop",
+                      "prompt": "وزع 6 تفاحات بالتساوي على 3 أطباق.",
+                      "total": 6,
+                      "groups": 3,
+                      "item": "🍎",
+                      "groupLabel": "طبق",
+                      "equation": "6 ÷ 3 = ؟",
+                      "correctPerGroup": 2,
+                      "sourceType": "share_plates",
+                      "target": "منطقة الإجابة",
+                      "correct": "2",
+                      "options": [
+                        "1",
+                        "2",
+                        "3"
+                      ],
+                      "visualCount": 6
+                    },
                   "assessment": [{"question": "وزعنا 6 تفاحات على 3 أطباق بالتساوي. كم تفاحة في كل طبق؟", "options": ["1", "2", "3"], "correct": "2"}],
                   "worksheet": {"title": "ورقة عمل: مفهوم القسمة", "printable": true},
                   "character": "sabra"
@@ -926,18 +1078,27 @@
                   "title": "القسمة (1)",
                   "objectives": ["سنتعلم قسمة عدد إلى مجموعات متساوية", "سنوزع الأقلام بالتساوي على الطلاب"],
                   "video": {"title": "القسمة (1)"},
-                  "gameType": "share_plates",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "وزع الأقلام على الطلاب",
-                    "type": "share_plates",
-                    "prompt": "وزع 20 قلماً بالتساوي على 4 طلاب.",
-                    "total": 20,
-                    "groups": 4,
-                    "item": "✏️",
-                    "groupLabel": "طالب",
-                    "equation": "20 ÷ 4",
-                    "correctPerGroup": 5
-                  },
+                      "title": "وزع الأقلام على الطلاب",
+                      "type": "drag-drop",
+                      "prompt": "وزع 20 قلماً بالتساوي على 4 طلاب.",
+                      "total": 20,
+                      "groups": 4,
+                      "item": "✏️",
+                      "groupLabel": "طالب",
+                      "equation": "20 ÷ 4 = ؟",
+                      "correctPerGroup": 5,
+                      "sourceType": "share_plates",
+                      "target": "منطقة الإجابة",
+                      "correct": "5",
+                      "options": [
+                        "4",
+                        "5",
+                        "6"
+                      ],
+                      "visualCount": 16
+                    },
                   "assessment": [{"question": "20 ÷ 4 = ؟", "options": ["4", "5", "6"], "correct": "5"}],
                   "worksheet": {"title": "ورقة عمل: القسمة (1)", "printable": true},
                   "character": "nawara"
@@ -947,18 +1108,27 @@
                   "title": "القسمة (2)",
                   "objectives": ["سنمثل القسمة بمجموعات متساوية", "سنتحقق من ناتج القسمة باستخدام الضرب"],
                   "video": {"title": "القسمة (2)"},
-                  "gameType": "share_plates",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "شارك الحلوى بالتساوي",
-                    "type": "share_plates",
-                    "prompt": "وزع 12 قطعة حلوى بالتساوي على 3 أطفال.",
-                    "total": 12,
-                    "groups": 3,
-                    "item": "🍬",
-                    "groupLabel": "طفل",
-                    "equation": "12 ÷ 3",
-                    "correctPerGroup": 4
-                  },
+                      "title": "شارك الحلوى بالتساوي",
+                      "type": "drag-drop",
+                      "prompt": "وزع 12 قطعة حلوى بالتساوي على 3 أطفال.",
+                      "total": 12,
+                      "groups": 3,
+                      "item": "🍬",
+                      "groupLabel": "طفل",
+                      "equation": "12 ÷ 3 = ؟",
+                      "correctPerGroup": 4,
+                      "sourceType": "share_plates",
+                      "target": "منطقة الإجابة",
+                      "correct": "4",
+                      "options": [
+                        "3",
+                        "4",
+                        "5"
+                      ],
+                      "visualCount": 12
+                    },
                   "assessment": [{"question": "12 ÷ 3 = ؟", "options": ["3", "4", "6"], "correct": "4"}],
                   "worksheet": {"title": "ورقة عمل: القسمة (2)", "printable": true},
                   "character": "sabra"
@@ -968,18 +1138,27 @@
                   "title": "مراجعة الوحدة",
                   "objectives": ["سنراجع معنى القسمة والتوزيع المتساوي", "سنربط بين جملتي الضرب والقسمة"],
                   "video": {"title": "مراجعة وحدة القسمة"},
-                  "gameType": "share_plates",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "جهز سلال الرحلة",
-                    "type": "share_plates",
-                    "prompt": "وزع 15 كرة بالتساوي على 5 سلال.",
-                    "total": 15,
-                    "groups": 5,
-                    "item": "⚽",
-                    "groupLabel": "سلة",
-                    "equation": "15 ÷ 5",
-                    "correctPerGroup": 3
-                  },
+                      "title": "جهز سلال الرحلة",
+                      "type": "drag-drop",
+                      "prompt": "وزع 15 كرة بالتساوي على 5 سلال.",
+                      "total": 15,
+                      "groups": 5,
+                      "item": "⚽",
+                      "groupLabel": "سلة",
+                      "equation": "15 ÷ 5 = ؟",
+                      "correctPerGroup": 3,
+                      "sourceType": "share_plates",
+                      "target": "منطقة الإجابة",
+                      "correct": "3",
+                      "options": [
+                        "2",
+                        "3",
+                        "4"
+                      ],
+                      "visualCount": 15
+                    },
                   "assessment": [{"question": "15 ÷ 5 = ؟", "options": ["2", "3", "5"], "correct": "3"}],
                   "worksheet": {"title": "ورقة عمل: مراجعة الوحدة", "printable": true},
                   "character": "nawara"
@@ -996,17 +1175,26 @@
                   "title": "الكسور (1/2، 1/3، 1/4)",
                   "objectives": ["سنتعرف إلى النصف والثلث والربع", "سنمثل أجزاء متساوية من فطيرة أو بيتزا"],
                   "video": {"title": "الكسور (1/2، 1/3، 1/4)"},
-                  "gameType": "pizza_fraction",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "اقسم الفطيرة",
-                    "type": "pizza_fraction",
-                    "prompt": "اختَر الكسر الذي يمثل قطعة واحدة من فطيرة مقسومة إلى نصفين.",
-                    "food": "🥧",
-                    "denominator": 2,
-                    "targetFraction": "1/2",
-                    "options": ["1/2", "1/3", "1/4"],
-                    "correct": "1/2"
-                  },
+                      "title": "اقسم الفطيرة",
+                      "type": "drag-drop",
+                      "prompt": "اختَر الكسر الذي يمثل قطعة واحدة من فطيرة مقسومة إلى نصفين.",
+                      "food": "🥧",
+                      "denominator": 2,
+                      "targetFraction": "1/2",
+                      "options": [
+                        "1/2",
+                        "1/3",
+                        "1/4"
+                      ],
+                      "correct": "1/2",
+                      "sourceType": "pizza_fraction",
+                      "target": "منطقة الإجابة",
+                      "equation": "🥧: 2 أجزاء متساوية؛ ما الكسر المطلوب؟",
+                      "item": "🥧",
+                      "visualCount": 2
+                    },
                   "assessment": [{"question": "قطعة واحدة من شكل مقسوم إلى 4 أجزاء متساوية تمثل:", "options": ["1/2", "1/3", "1/4"], "correct": "1/4"}],
                   "worksheet": {"title": "ورقة عمل: الكسور (1/2، 1/3، 1/4)", "printable": true},
                   "character": "sabra"
@@ -1016,17 +1204,26 @@
                   "title": "الكسور (1/5، 1/8)",
                   "objectives": ["سنتعرف إلى الخمس والثمن كما في تمثيلات الكتاب", "سنكتب الكسر الذي يمثل جزءاً واحداً من أجزاء متساوية"],
                   "video": {"title": "الكسور (1/5، 1/8)"},
-                  "gameType": "pizza_fraction",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "اقسم رغيف الخبز",
-                    "type": "pizza_fraction",
-                    "prompt": "اختَر الكسر الذي يمثل قطعة واحدة من رغيف مقسوم إلى 8 أجزاء متساوية.",
-                    "food": "🫓",
-                    "denominator": 8,
-                    "targetFraction": "1/8",
-                    "options": ["1/5", "1/8", "1/6"],
-                    "correct": "1/8"
-                  },
+                      "title": "اقسم رغيف الخبز",
+                      "type": "drag-drop",
+                      "prompt": "اختَر الكسر الذي يمثل قطعة واحدة من رغيف مقسوم إلى 8 أجزاء متساوية.",
+                      "food": "🫓",
+                      "denominator": 8,
+                      "targetFraction": "1/8",
+                      "options": [
+                        "1/5",
+                        "1/8",
+                        "1/6"
+                      ],
+                      "correct": "1/8",
+                      "sourceType": "pizza_fraction",
+                      "target": "منطقة الإجابة",
+                      "equation": "🫓: 8 أجزاء متساوية؛ ما الكسر المطلوب؟",
+                      "item": "🫓",
+                      "visualCount": 8
+                    },
                   "assessment": [{"question": "قطعة واحدة من رغيف مقسوم إلى 8 أجزاء متساوية تمثل:", "options": ["1/5", "1/8", "1/6"], "correct": "1/8"}],
                   "worksheet": {"title": "ورقة عمل: الكسور (1/5، 1/8)", "printable": true},
                   "character": "nawara"
@@ -1036,17 +1233,26 @@
                   "title": "مراجعة الوحدة",
                   "objectives": ["سنراجع قراءة الكسور وكتابتها", "سنربط الكسر بعدد الأجزاء المتساوية"],
                   "video": {"title": "مراجعة وحدة الكسور"},
-                  "gameType": "fraction_review",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "اختَر قطعة الفطيرة",
-                    "type": "fraction_review",
-                    "prompt": "الفطيرة مقسمة إلى 3 أجزاء متساوية. ما الكسر الذي يمثل جزءاً واحداً؟",
-                    "food": "🍕",
-                    "denominator": 3,
-                    "targetFraction": "1/3",
-                    "options": ["1/2", "1/3", "1/4"],
-                    "correct": "1/3"
-                  },
+                      "title": "اختَر قطعة الفطيرة",
+                      "type": "drag-drop",
+                      "prompt": "الفطيرة مقسمة إلى 3 أجزاء متساوية. ما الكسر الذي يمثل جزءاً واحداً؟",
+                      "food": "🍕",
+                      "denominator": 3,
+                      "targetFraction": "1/3",
+                      "options": [
+                        "1/2",
+                        "1/3",
+                        "1/4"
+                      ],
+                      "correct": "1/3",
+                      "sourceType": "fraction_review",
+                      "target": "منطقة الإجابة",
+                      "equation": "🍕: 3 أجزاء متساوية؛ ما الكسر المطلوب؟",
+                      "item": "🍕",
+                      "visualCount": 3
+                    },
                   "assessment": [{"question": "ماذا نسمي جزءاً واحداً من 5 أجزاء متساوية؟", "options": ["الخمس", "الثلث", "الربع"], "correct": "الخمس"}],
                   "worksheet": {"title": "ورقة عمل: مراجعة الوحدة", "printable": true},
                   "character": "sabra"
@@ -1063,18 +1269,27 @@
                   "title": "وحدات الطول",
                   "objectives": ["سنتعرف إلى السنتيمتر والمتر", "سنختار وحدة مناسبة لقياس الأشياء القصيرة والطويلة"],
                   "video": {"title": "وحدات الطول"},
-                  "gameType": "length_measure",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "قِس أدوات الصف",
-                    "type": "length_measure",
-                    "prompt": "قلم طوله 15 سم. اختر الوحدة المناسبة لقياسه.",
-                    "object": "✏️",
-                    "objectLabel": "قلم",
-                    "length": 15,
-                    "unit": "سم",
-                    "options": ["سم", "م", "دقيقة"],
-                    "correct": "سم"
-                  },
+                      "title": "قِس أدوات الصف",
+                      "type": "drag-drop",
+                      "prompt": "قلم طوله 15 سم. اختر الوحدة المناسبة لقياسه.",
+                      "object": "✏️",
+                      "objectLabel": "قلم",
+                      "length": 15,
+                      "unit": "سم",
+                      "options": [
+                        "سم",
+                        "م",
+                        "دقيقة"
+                      ],
+                      "correct": "سم",
+                      "sourceType": "length_measure",
+                      "target": "منطقة الإجابة",
+                      "equation": "قلم طوله 15 سم",
+                      "item": "✏️",
+                      "visualCount": 1
+                    },
                   "assessment": [{"question": "أي وحدة تناسب قياس طول طاولة الصف؟", "options": ["سم", "م", "ساعة"], "correct": "م"}],
                   "worksheet": {"title": "ورقة عمل: وحدات الطول", "printable": true},
                   "character": "nawara"
@@ -1084,17 +1299,34 @@
                   "title": "قراءة الساعة",
                   "objectives": ["سنتعرف إلى عقرب الساعات وعقرب الدقائق", "سنضبط الساعة لتعرض الوقت المطلوب"],
                   "video": {"title": "قراءة الساعة"},
-                  "gameType": "clock_set",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "اضبط ساعة الرحلة",
-                    "type": "clock_set",
-                    "prompt": "تستعد الأسرة للرحلة عند الساعة الثالثة تماماً. اضبط العقارب.",
-                    "targetHour": 3,
-                    "targetMinute": 0,
-                    "initialHour": 1,
-                    "initialMinute": 30,
-                    "minuteChoices": [0, 15, 30, 45]
-                  },
+                      "title": "اضبط ساعة الرحلة",
+                      "type": "drag-drop",
+                      "prompt": "تستعد الأسرة للرحلة عند الساعة الثالثة تماماً. اضبط العقارب.",
+                      "targetHour": 3,
+                      "targetMinute": 0,
+                      "initialHour": 1,
+                      "initialMinute": 30,
+                      "minuteChoices": [
+                        0,
+                        15,
+                        30,
+                        45
+                      ],
+                      "sourceType": "clock_set",
+                      "target": "منطقة الإجابة",
+                      "options": [
+                        "3:00",
+                        "3:15",
+                        "3:30",
+                        "3:45"
+                      ],
+                      "correct": "3:00",
+                      "equation": "اضبط الساعة على الوقت المطلوب:",
+                      "item": "🕒",
+                      "visualCount": 1
+                    },
                   "assessment": [{"question": "ماذا يشير الوقت 3:00؟", "options": ["الثالثة تماماً", "الثالثة والربع", "الرابعة تماماً"], "correct": "الثالثة تماماً"}],
                   "worksheet": {"title": "ورقة عمل: قراءة الساعة", "printable": true},
                   "character": "sabra"
@@ -1104,18 +1336,37 @@
                   "title": "مجسمات",
                   "objectives": ["سنتعرف إلى المكعب والكرة والأسطوانة", "سنربط المجسم بأشياء نراها في البيت والصف"],
                   "video": {"title": "مجسمات"},
-                  "gameType": "solid_match",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "اختر المجسم المناسب",
-                    "type": "solid_match",
-                    "prompt": "أي مجسم له ستة أوجه مربعة متساوية؟",
-                    "choices": [
-                      {"label": "المكعب", "icon": "🧊"},
-                      {"label": "الكرة", "icon": "⚽"},
-                      {"label": "الأسطوانة", "icon": "🥫"}
-                    ],
-                    "correct": "المكعب"
-                  },
+                      "title": "اختر المجسم المناسب",
+                      "type": "drag-drop",
+                      "prompt": "أي مجسم له ستة أوجه مربعة متساوية؟",
+                      "choices": [
+                        {
+                          "label": "المكعب",
+                          "icon": "🧊"
+                        },
+                        {
+                          "label": "الكرة",
+                          "icon": "⚽"
+                        },
+                        {
+                          "label": "الأسطوانة",
+                          "icon": "🥫"
+                        }
+                      ],
+                      "correct": "المكعب",
+                      "sourceType": "solid_match",
+                      "target": "منطقة الإجابة",
+                      "options": [
+                        "المكعب",
+                        "الكرة",
+                        "الأسطوانة"
+                      ],
+                      "item": "🧊",
+                      "equation": "أي مجسم له ستة أوجه مربعة متساوية؟",
+                      "visualCount": 1
+                    },
                   "assessment": [{"question": "أي مجسم يشبه كرة اللعب؟", "options": ["المكعب", "الكرة", "الأسطوانة"], "correct": "الكرة"}],
                   "worksheet": {"title": "ورقة عمل: مجسمات", "printable": true},
                   "character": "nawara"
@@ -1125,14 +1376,20 @@
                   "title": "مراجعة الوحدة",
                   "objectives": ["سنراجع وحدات الطول وقراءة الساعة", "سنميز المكعب والكرة والأسطوانة"],
                   "video": {"title": "مراجعة الهندسة والقياس (2)"},
-                  "gameType": "measure_review",
+                  "gameType": "drag-drop",
                   "game": {
-                    "title": "حقيبة القياس",
-                    "type": "measure_review",
-                    "prompt": "أي وحدة نستخدم لقياس طول نافذة الصف؟",
-                    "options": ["متر", "دقيقة", "ساعة"],
-                    "correct": "متر"
-                  },
+                      "title": "حقيبة القياس",
+                      "type": "drag-drop",
+                      "prompt": "أي وحدة نستخدم لقياس طول نافذة الصف؟",
+                      "options": [
+                        "متر",
+                        "دقيقة",
+                        "ساعة"
+                      ],
+                      "correct": "متر",
+                      "sourceType": "measure_review",
+                      "target": "منطقة الإجابة"
+                    },
                   "assessment": [{"question": "كم سنتيمتراً في المتر الواحد؟", "options": ["10", "100", "1000"], "correct": "100"}],
                   "worksheet": {"title": "ورقة عمل: مراجعة الوحدة", "printable": true},
                   "character": "sabra"
@@ -1149,21 +1406,62 @@
                   "title": "جمع البيانات البسيطة",
                   "objectives": ["سنجمع بيانات بسيطة وننظمها في جدول", "سنعد إجابات الطلبة عن بلداتهم أو قراهم"],
                   "video": {"title": "جمع البيانات البسيطة"},
-                  "gameType": "chart_reading",
+                  "gameType": "matching",
                   "game": {
-                    "title": "استبيان بلدات الصف",
-                    "type": "chart_reading",
-                    "prompt": "سأل المعلم عن البلدة الأصلية. كم طالباً من يافا؟",
-                    "chartTitle": "إجابات طلبة الصف",
-                    "data": [
-                      {"label": "بئر السبع", "value": 12, "icon": "🏘️"},
-                      {"label": "يافا", "value": 7, "icon": "🏘️"},
-                      {"label": "المجدل", "value": 8, "icon": "🏘️"},
-                      {"label": "صفد", "value": 5, "icon": "🏘️"}
-                    ],
-                    "options": ["5", "7", "12"],
-                    "correct": "7"
-                  },
+                      "title": "استبيان بلدات الصف",
+                      "type": "matching",
+                      "prompt": "طابق كل فئة في البيانات مع قيمتها.",
+                      "chartTitle": "إجابات طلبة الصف",
+                      "data": [
+                        {
+                          "label": "بئر السبع",
+                          "value": 12,
+                          "icon": "🏘️"
+                        },
+                        {
+                          "label": "يافا",
+                          "value": 7,
+                          "icon": "🏘️"
+                        },
+                        {
+                          "label": "المجدل",
+                          "value": 8,
+                          "icon": "🏘️"
+                        },
+                        {
+                          "label": "صفد",
+                          "value": 5,
+                          "icon": "🏘️"
+                        }
+                      ],
+                      "options": [
+                        "5",
+                        "7",
+                        "12"
+                      ],
+                      "correct": "7",
+                      "sourceType": "chart_reading",
+                      "pairs": [
+                        {
+                          "left": "بئر السبع",
+                          "right": "12"
+                        },
+                        {
+                          "left": "يافا",
+                          "right": "7"
+                        },
+                        {
+                          "left": "المجدل",
+                          "right": "8"
+                        },
+                        {
+                          "left": "صفد",
+                          "right": "5"
+                        }
+                      ],
+                      "leftLabel": "إجابات طلبة الصف",
+                      "rightLabel": "العدد"
+                    },
                   "assessment": [{"question": "في الصف 12 طالباً من بئر السبع و7 من يافا. كم طالباً من يافا؟", "options": ["5", "7", "12"], "correct": "7"}],
                   "worksheet": {"title": "ورقة عمل: جمع البيانات البسيطة", "printable": true},
                   "character": "nawara"
@@ -1173,19 +1471,44 @@
                   "title": "التمثيلات البيانية",
                   "objectives": ["سنتعلم قراءة الرسم البياني بالأعمدة", "سنقارن أعداد الفواكه في الرسم"],
                   "video": {"title": "التمثيلات البيانية"},
-                  "gameType": "chart_reading",
+                  "gameType": "matching",
                   "game": {
-                    "title": "اقرأ أعمدة الفواكه",
-                    "type": "chart_reading",
-                    "prompt": "يوضح الرسم عدد الفواكه. كم تفاحة في العمود؟",
-                    "chartTitle": "ثمار السلة",
-                    "data": [
-                      {"label": "تفاح", "value": 3, "icon": "🍎"},
-                      {"label": "برتقال", "value": 5, "icon": "🍊"}
-                    ],
-                    "options": ["2", "3", "5"],
-                    "correct": "3"
-                  },
+                      "title": "اقرأ أعمدة الفواكه",
+                      "type": "matching",
+                      "prompt": "طابق كل فئة في البيانات مع قيمتها.",
+                      "chartTitle": "ثمار السلة",
+                      "data": [
+                        {
+                          "label": "تفاح",
+                          "value": 3,
+                          "icon": "🍎"
+                        },
+                        {
+                          "label": "برتقال",
+                          "value": 5,
+                          "icon": "🍊"
+                        }
+                      ],
+                      "options": [
+                        "2",
+                        "3",
+                        "5"
+                      ],
+                      "correct": "3",
+                      "sourceType": "chart_reading",
+                      "pairs": [
+                        {
+                          "left": "تفاح",
+                          "right": "3"
+                        },
+                        {
+                          "left": "برتقال",
+                          "right": "5"
+                        }
+                      ],
+                      "leftLabel": "ثمار السلة",
+                      "rightLabel": "العدد"
+                    },
                   "assessment": [{"question": "إذا كان عمود البرتقال 5 وعمود التفاح 3، فكم برتقالة؟", "options": ["3", "5", "8"], "correct": "5"}],
                   "worksheet": {"title": "ورقة عمل: التمثيلات البيانية", "printable": true},
                   "character": "sabra"
@@ -1195,20 +1518,53 @@
                   "title": "مراجعة الوحدة",
                   "objectives": ["سنراجع جمع البيانات وتمثيلها في جدول أو رسم", "سنقرأ القيم ونقارن بينها"],
                   "video": {"title": "مراجعة البيانات (2)"},
-                  "gameType": "chart_reading",
+                  "gameType": "matching",
                   "game": {
-                    "title": "نتائج انتخاب اللجنة الصفية",
-                    "type": "chart_reading",
-                    "prompt": "اقرأ الأعمدة واختر عدد الأصوات التي حصل عليها موسى.",
-                    "chartTitle": "أصوات المرشحين",
-                    "data": [
-                      {"label": "رولا", "value": 4, "icon": "🗳️"},
-                      {"label": "موسى", "value": 6, "icon": "🗳️"},
-                      {"label": "إيمان", "value": 3, "icon": "🗳️"}
-                    ],
-                    "options": ["3", "4", "6"],
-                    "correct": "6"
-                  },
+                      "title": "نتائج انتخاب اللجنة الصفية",
+                      "type": "matching",
+                      "prompt": "طابق كل فئة في البيانات مع قيمتها.",
+                      "chartTitle": "أصوات المرشحين",
+                      "data": [
+                        {
+                          "label": "رولا",
+                          "value": 4,
+                          "icon": "🗳️"
+                        },
+                        {
+                          "label": "موسى",
+                          "value": 6,
+                          "icon": "🗳️"
+                        },
+                        {
+                          "label": "إيمان",
+                          "value": 3,
+                          "icon": "🗳️"
+                        }
+                      ],
+                      "options": [
+                        "3",
+                        "4",
+                        "6"
+                      ],
+                      "correct": "6",
+                      "sourceType": "chart_reading",
+                      "pairs": [
+                        {
+                          "left": "رولا",
+                          "right": "4"
+                        },
+                        {
+                          "left": "موسى",
+                          "right": "6"
+                        },
+                        {
+                          "left": "إيمان",
+                          "right": "3"
+                        }
+                      ],
+                      "leftLabel": "أصوات المرشحين",
+                      "rightLabel": "العدد"
+                    },
                   "assessment": [{"question": "أي مرشح حصل على أكبر عدد من الأصوات: 4 أم 6 أم 3؟", "options": ["رولا", "موسى", "إيمان"], "correct": "موسى"}],
                   "worksheet": {"title": "ورقة عمل: مراجعة الوحدة", "printable": true},
                   "character": "nawara"

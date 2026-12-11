@@ -2,9 +2,18 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import gradeOneCurriculum from "../../../data/curriculum/g1-math.json";
+import gradeTwoCurriculum from "../../../data/curriculum/g2-math.json";
 import gradeThreeCurriculum from "../../../data/curriculum/g3-math.json";
+import gradeFourCurriculum from "../../../data/curriculum/g4-math.json";
 import GameEngine from "./GameEngine.jsx";
 
+const curricula = {
+  1: gradeOneCurriculum,
+  2: gradeTwoCurriculum,
+  3: gradeThreeCurriculum,
+  4: gradeFourCurriculum,
+};
+const gradeNames = ["", "الأول", "الثاني", "الثالث", "الرابع"];
 const sections = [
   { id: "objectives", label: "الأهداف", icon: "🎯" },
   { id: "video", label: "التهيئة", icon: "🎬" },
@@ -14,6 +23,16 @@ const sections = [
 ];
 const arabicDigits = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
 const normalize = (value) => String(value ?? "").replace(/[٠-٩]/g, (digit) => arabicDigits[digit]).trim();
+
+function getUnits(curriculum) {
+  return curriculum.semesters?.flatMap((semester) => semester.units) ?? curriculum.units ?? [];
+}
+
+function getLessons(curriculum) {
+  return getUnits(curriculum).flatMap((unit) =>
+    unit.lessons.map((lesson) => ({ ...lesson, unitTitle: unit.title, unitId: unit.id })),
+  );
+}
 
 function AssessmentSection({ questions = [] }) {
   const [answers, setAnswers] = useState({});
@@ -109,24 +128,31 @@ export default function LessonViewer() {
   const { lessonId = "u1-l1" } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const grade = searchParams.get("grade") === "3" ? "3" : "1";
-  const curriculum = grade === "3" ? gradeThreeCurriculum : gradeOneCurriculum;
+  const gradeParam = Number(searchParams.get("grade") || "1");
+  const grade = Object.hasOwn(curricula, gradeParam) ? gradeParam : 1;
+  const curriculum = curricula[grade];
   const [sectionState, setSectionState] = useState({ lessonId: "u1-l1", section: "game" });
-  const allLessons = useMemo(() => curriculum.units.flatMap((unit) => unit.lessons.map((lesson) => ({ ...lesson, unitTitle: unit.title, unitId: unit.id }))), [curriculum]);
+  const units = useMemo(() => getUnits(curriculum), [curriculum]);
+  const allLessons = useMemo(() => getLessons(curriculum), [curriculum]);
   const currentIndex = allLessons.findIndex((lesson) => lesson.id === lessonId);
   const lesson = allLessons[currentIndex >= 0 ? currentIndex : 0];
-  const unit = curriculum.units.find((item) => item.id === lesson.unitId);
+  const unit = units.find((item) => item.id === lesson.unitId);
   const activeSection = sectionState.lessonId === lesson.id ? sectionState.section : "game";
   const setActiveSection = (section) => setSectionState({ lessonId: lesson.id, section });
-  const lessonPath = (id, selectedGrade = grade) => `/lesson/${id}${selectedGrade === "3" ? "?grade=3" : ""}`;
+  const lessonPath = (id, selectedGrade = grade) => `/lesson/${id}?grade=${selectedGrade}`;
+  const changeGrade = (event) => {
+    const selectedGrade = Number(event.target.value);
+    const firstLesson = getLessons(curricula[selectedGrade])[0];
+    if (firstLesson) navigate(lessonPath(firstLesson.id, selectedGrade));
+  };
 
   useEffect(() => {
-    document.title = `رياضيات الصف ${grade === "3" ? "الثالث" : "الأول"} | رحلة التعلّم`;
+    document.title = `رياضيات الصف ${gradeNames[grade]} | رحلة التعلّم`;
   }, [grade]);
 
   useEffect(() => {
     if (lessonId !== lesson.id) {
-      navigate(`/lesson/${lesson.id}${grade === "3" ? "?grade=3" : ""}`, { replace: true });
+      navigate(lessonPath(lesson.id), { replace: true });
     }
   }, [grade, lesson.id, lessonId, navigate]);
 
@@ -139,18 +165,16 @@ export default function LessonViewer() {
   return (
     <main className="app-shell" dir="rtl">
       <header className="topbar">
-        <Link className="brand-mark" to={lessonPath("u1-l1")} aria-label="العودة لأول درس في الصف">🌱</Link>
+        <Link className="brand-mark" to={lessonPath(allLessons[0]?.id || lesson.id)} aria-label="العودة لأول درس في الصف">🌱</Link>
         <div className="brand-copy">
           <span>رحلة التعلّم</span>
-          <strong>رياضيات الصف {grade === "3" ? "الثالث" : "الأول"}</strong>
+          <strong>رياضيات الصف {gradeNames[grade]}</strong>
         </div>
-        <Link
-          className="grade-pill"
-          to={lessonPath("u1-l1", grade === "3" ? "1" : "3")}
-          aria-label={`التبديل إلى الصف ${grade === "3" ? "الأول" : "الثالث"}`}
-        >
-          الصف {grade === "3" ? "٣" : "١"} ↔
-        </Link>
+        <select className="grade-pill grade-selector" aria-label="اختر الصف" value={grade} onChange={changeGrade}>
+          {[1, 2, 3, 4].map((gradeOption) => (
+            <option key={gradeOption} value={gradeOption}>الصف {gradeOption}</option>
+          ))}
+        </select>
       </header>
 
       <div className="lesson-progress" aria-label={`الدرس ${currentIndex + 1} من ${allLessons.length}`}>
@@ -161,7 +185,7 @@ export default function LessonViewer() {
         <div className="lesson-heading-top">
           <span className="unit-tag">{unit?.title || "رياضيات"} · {currentIndex + 1}/{allLessons.length}</span>
           <select aria-label="اختر درساً" value={lesson.id} onChange={changeLesson}>
-            {curriculum.units.map((unitOption) => (
+            {units.map((unitOption) => (
               <optgroup key={unitOption.id} label={unitOption.title}>
                 {unitOption.lessons.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
               </optgroup>

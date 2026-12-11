@@ -28,6 +28,7 @@
 .brand-copy span,.eyebrow { color: var(--muted); font-size: 12px; font-weight: 700; }
 .brand-copy strong { font-size: 15px; }
 .grade-pill { padding: 7px 12px; border-radius: 999px; background: #fff1d2; color: #80621f; font-size: 12px; font-weight: 800; }
+.grade-selector { border: 0; cursor: pointer; font-family: inherit; }
 
 .lesson-progress { height: 7px; margin: 12px 0 18px; overflow: hidden; border-radius: 99px; background: #e2e8dd; }
 .lesson-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #96bd6b, #5f8c39); transition: width 350ms ease; }

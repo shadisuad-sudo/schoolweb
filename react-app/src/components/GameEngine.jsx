@@ -187,6 +187,7 @@ export function CountingGame({ lesson }) {
 export function DragDropGame({ lesson }) {
   const game = lesson.game;
   const options = (game.options || [game.correct]).map(String);
+  const objectCount = Number(game.visualCount ?? Number(game.leftCount || 0) + Number(game.rightCount || 0));
   const [answer, setAnswer] = useState(null);
   const [message, setMessage] = useState("اسحب الإجابة المناسبة إلى منطقة الحل.");
   const [success, setSuccess] = useState(false);
@@ -206,7 +207,7 @@ export function DragDropGame({ lesson }) {
           <div className="equation-board">
             <span>{game.equation || `${game.leftCount ?? ""} ${game.operator || "+"} ${game.rightCount ?? ""} = ؟`}</span>
             <div className="equation-objects" aria-label="عناصر العملية">
-              {Array.from({ length: Math.min(Number(game.leftCount || 0) + Number(game.rightCount || 0), 16) }, (_, index) => (
+              {Array.from({ length: Math.min(objectCount, 16) }, (_, index) => (
                 <span key={index}>{game.item || "🔵"}</span>
               ))}
             </div>
