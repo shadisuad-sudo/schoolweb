@@ -10,218 +10,6 @@
       "semester": "first",
       "lessons": [
         {
-          "id": "u1-arabic-l1",
-          "title": "حرف الراء",
-          "objectives": [
-            "أتعرف شكل حرف ر وصوته.",
-            "أميز حرف ر في بداية الكلمات.",
-            "أقرأ كلمة «ريشة» قراءة صحيحة."
-          ],
-          "video": {
-            "title": "حرف الراء",
-            "type": "placeholder"
-          },
-          "gameType": "interactive_story",
-          "game": {
-            "title": "رحلة حرف ر",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف ر وقراءة كلمات تبدأ به.",
-            "startSceneId": "start",
-            "scenes": [
-              {
-                "id": "start",
-                "title": "بطاقة ريشة",
-                "illustration": "🪶🐦🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة ريشة",
-                "text": "في حديقة المدرسة، وجد الأصدقاء بطاقة عليها كلمة «ريشة». أرادوا مساعدة عصفور صغير على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف ر؟",
-                "choices": [
-                  {
-                    "id": "find-letter",
-                    "label": "ريشة",
-                    "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «ريشة» بحرف ر."
-                  },
-                  {
-                    "id": "look-again",
-                    "label": "تفاحة",
-                    "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ر."
-                  }
-                ]
-              },
-              {
-                "id": "discover",
-                "title": "صوت ر",
-                "illustration": "🪶🐦✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة ريشة",
-                "text": "قرأ الأصدقاء كلمة «ريشة» بصوت واضح، ولاحظوا حرف ر في بدايتها. فرح عصفور صغير بمساعدتهم.",
-                "question": "كيف يواصل الأصدقاء؟",
-                "choices": [
-                  {
-                    "id": "say-word",
-                    "label": "يرددون كلمة «ريشة»",
-                    "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ر."
-                  },
-                  {
-                    "id": "spot-letter",
-                    "label": "يبحثون عن حرف ر في البطاقة",
-                    "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف ر في أول الكلمة."
-                  }
-                ]
-              },
-              {
-                "id": "clue",
-                "title": "نبحث معاً",
-                "illustration": "🪶🐦💡",
-                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «ريشة» و«تفاحة» ببطء، ثم سمعوا صوت ر في بداية كلمة «ريشة».",
-                "question": "ما الحرف الأول في كلمة «ريشة»؟",
-                "choices": [
-                  {
-                    "id": "choose-letter",
-                    "label": "ر",
-                    "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «ريشة» بحرف ر."
-                  },
-                  {
-                    "id": "try-sound",
-                    "label": "حرف آخر",
-                    "nextSceneId": "ending",
-                    "feedback": "تذكر صوت ر في بداية كلمة «ريشة»."
-                  }
-                ]
-              },
-              {
-                "id": "ending",
-                "title": "حرف ر في كلمة",
-                "illustration": "🪶🐦⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ر",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ر يبدأ كلمة «ريشة».",
-                "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف ر."
-              }
-            ]
-          },
-          "assessment": [
-            {
-              "question": "ما الكلمة التي تبدأ بحرف ر؟",
-              "correct": "ريشة"
-            }
-          ],
-          "worksheet": {
-            "title": "اكتب حرف ر وارسم كلمة «ريشة».",
-            "printable": true
-          }
-        },
-        {
-          "id": "u1-arabic-l2",
-          "title": "حرف الدال",
-          "objectives": [
-            "أتعرف شكل حرف د وصوته.",
-            "أميز حرف د في بداية الكلمات.",
-            "أقرأ كلمة «دمية» قراءة صحيحة."
-          ],
-          "video": {
-            "title": "حرف الدال",
-            "type": "placeholder"
-          },
-          "gameType": "interactive_story",
-          "game": {
-            "title": "رحلة حرف د",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف د وقراءة كلمات تبدأ به.",
-            "startSceneId": "start",
-            "scenes": [
-              {
-                "id": "start",
-                "title": "بطاقة دمية",
-                "illustration": "🧸🪁🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة دمية",
-                "text": "في غرفة الألعاب، وجد الأصدقاء بطاقة عليها كلمة «دمية». أرادوا مساعدة طفلة تحب اللعب على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف د؟",
-                "choices": [
-                  {
-                    "id": "find-letter",
-                    "label": "دمية",
-                    "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «دمية» بحرف د."
-                  },
-                  {
-                    "id": "look-again",
-                    "label": "كتاب",
-                    "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف د."
-                  }
-                ]
-              },
-              {
-                "id": "discover",
-                "title": "صوت د",
-                "illustration": "🧸🪁✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة دمية",
-                "text": "قرأ الأصدقاء كلمة «دمية» بصوت واضح، ولاحظوا حرف د في بدايتها. فرح طفلة تحب اللعب بمساعدتهم.",
-                "question": "كيف يواصل الأصدقاء؟",
-                "choices": [
-                  {
-                    "id": "say-word",
-                    "label": "يرددون كلمة «دمية»",
-                    "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف د."
-                  },
-                  {
-                    "id": "spot-letter",
-                    "label": "يبحثون عن حرف د في البطاقة",
-                    "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف د في أول الكلمة."
-                  }
-                ]
-              },
-              {
-                "id": "clue",
-                "title": "نبحث معاً",
-                "illustration": "🧸🪁💡",
-                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «دمية» و«كتاب» ببطء، ثم سمعوا صوت د في بداية كلمة «دمية».",
-                "question": "ما الحرف الأول في كلمة «دمية»؟",
-                "choices": [
-                  {
-                    "id": "choose-letter",
-                    "label": "د",
-                    "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «دمية» بحرف د."
-                  },
-                  {
-                    "id": "try-sound",
-                    "label": "حرف آخر",
-                    "nextSceneId": "ending",
-                    "feedback": "تذكر صوت د في بداية كلمة «دمية»."
-                  }
-                ]
-              },
-              {
-                "id": "ending",
-                "title": "حرف د في كلمة",
-                "illustration": "🧸🪁⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف د",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف د يبدأ كلمة «دمية».",
-                "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف د."
-              }
-            ]
-          },
-          "assessment": [
-            {
-              "question": "ما الكلمة التي تبدأ بحرف د؟",
-              "correct": "دمية"
-            }
-          ],
-          "worksheet": {
-            "title": "اكتب حرف د وارسم كلمة «دمية».",
-            "printable": true
-          }
-        },
-        {
           "id": "u1-arabic-l3",
           "title": "حرف الباء",
           "objectives": [
@@ -324,642 +112,6 @@
           ],
           "worksheet": {
             "title": "اكتب حرف ب وارسم كلمة «بطة».",
-            "printable": true
-          }
-        },
-        {
-          "id": "u1-arabic-l4",
-          "title": "حرف الميم",
-          "objectives": [
-            "أتعرف شكل حرف م وصوته.",
-            "أميز حرف م في بداية الكلمات.",
-            "أقرأ كلمة «موز» قراءة صحيحة."
-          ],
-          "video": {
-            "title": "حرف الميم",
-            "type": "placeholder"
-          },
-          "gameType": "interactive_story",
-          "game": {
-            "title": "رحلة حرف م",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف م وقراءة كلمات تبدأ به.",
-            "startSceneId": "start",
-            "scenes": [
-              {
-                "id": "start",
-                "title": "بطاقة موز",
-                "illustration": "🍌🐒🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة موز",
-                "text": "في سوق الخضار، وجد الأصدقاء بطاقة عليها كلمة «موز». أرادوا مساعدة قرد جائع على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف م؟",
-                "choices": [
-                  {
-                    "id": "find-letter",
-                    "label": "موز",
-                    "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «موز» بحرف م."
-                  },
-                  {
-                    "id": "look-again",
-                    "label": "تفاح",
-                    "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف م."
-                  }
-                ]
-              },
-              {
-                "id": "discover",
-                "title": "صوت م",
-                "illustration": "🍌🐒✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة موز",
-                "text": "قرأ الأصدقاء كلمة «موز» بصوت واضح، ولاحظوا حرف م في بدايتها. فرح قرد جائع بمساعدتهم.",
-                "question": "كيف يواصل الأصدقاء؟",
-                "choices": [
-                  {
-                    "id": "say-word",
-                    "label": "يرددون كلمة «موز»",
-                    "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف م."
-                  },
-                  {
-                    "id": "spot-letter",
-                    "label": "يبحثون عن حرف م في البطاقة",
-                    "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف م في أول الكلمة."
-                  }
-                ]
-              },
-              {
-                "id": "clue",
-                "title": "نبحث معاً",
-                "illustration": "🍌🐒💡",
-                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «موز» و«تفاح» ببطء، ثم سمعوا صوت م في بداية كلمة «موز».",
-                "question": "ما الحرف الأول في كلمة «موز»؟",
-                "choices": [
-                  {
-                    "id": "choose-letter",
-                    "label": "م",
-                    "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «موز» بحرف م."
-                  },
-                  {
-                    "id": "try-sound",
-                    "label": "حرف آخر",
-                    "nextSceneId": "ending",
-                    "feedback": "تذكر صوت م في بداية كلمة «موز»."
-                  }
-                ]
-              },
-              {
-                "id": "ending",
-                "title": "حرف م في كلمة",
-                "illustration": "🍌🐒⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف م",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف م يبدأ كلمة «موز».",
-                "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف م."
-              }
-            ]
-          },
-          "assessment": [
-            {
-              "question": "ما الكلمة التي تبدأ بحرف م؟",
-              "correct": "موز"
-            }
-          ],
-          "worksheet": {
-            "title": "اكتب حرف م وارسم كلمة «موز».",
-            "printable": true
-          }
-        },
-        {
-          "id": "u1-arabic-l5",
-          "title": "حرف النون",
-          "objectives": [
-            "أتعرف شكل حرف ن وصوته.",
-            "أميز حرف ن في بداية الكلمات.",
-            "أقرأ كلمة «نجمة» قراءة صحيحة."
-          ],
-          "video": {
-            "title": "حرف النون",
-            "type": "placeholder"
-          },
-          "gameType": "interactive_story",
-          "game": {
-            "title": "رحلة حرف ن",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف ن وقراءة كلمات تبدأ به.",
-            "startSceneId": "start",
-            "scenes": [
-              {
-                "id": "start",
-                "title": "بطاقة نجمة",
-                "illustration": "⭐🌙🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة نجمة",
-                "text": "في شرفة البيت، وجد الأصدقاء بطاقة عليها كلمة «نجمة». أرادوا مساعدة طفل يحب السماء على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف ن؟",
-                "choices": [
-                  {
-                    "id": "find-letter",
-                    "label": "نجمة",
-                    "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «نجمة» بحرف ن."
-                  },
-                  {
-                    "id": "look-again",
-                    "label": "شمس",
-                    "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ن."
-                  }
-                ]
-              },
-              {
-                "id": "discover",
-                "title": "صوت ن",
-                "illustration": "⭐🌙✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة نجمة",
-                "text": "قرأ الأصدقاء كلمة «نجمة» بصوت واضح، ولاحظوا حرف ن في بدايتها. فرح طفل يحب السماء بمساعدتهم.",
-                "question": "كيف يواصل الأصدقاء؟",
-                "choices": [
-                  {
-                    "id": "say-word",
-                    "label": "يرددون كلمة «نجمة»",
-                    "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ن."
-                  },
-                  {
-                    "id": "spot-letter",
-                    "label": "يبحثون عن حرف ن في البطاقة",
-                    "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف ن في أول الكلمة."
-                  }
-                ]
-              },
-              {
-                "id": "clue",
-                "title": "نبحث معاً",
-                "illustration": "⭐🌙💡",
-                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «نجمة» و«شمس» ببطء، ثم سمعوا صوت ن في بداية كلمة «نجمة».",
-                "question": "ما الحرف الأول في كلمة «نجمة»؟",
-                "choices": [
-                  {
-                    "id": "choose-letter",
-                    "label": "ن",
-                    "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «نجمة» بحرف ن."
-                  },
-                  {
-                    "id": "try-sound",
-                    "label": "حرف آخر",
-                    "nextSceneId": "ending",
-                    "feedback": "تذكر صوت ن في بداية كلمة «نجمة»."
-                  }
-                ]
-              },
-              {
-                "id": "ending",
-                "title": "حرف ن في كلمة",
-                "illustration": "⭐🌙⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ن",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ن يبدأ كلمة «نجمة».",
-                "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف ن."
-              }
-            ]
-          },
-          "assessment": [
-            {
-              "question": "ما الكلمة التي تبدأ بحرف ن؟",
-              "correct": "نجمة"
-            }
-          ],
-          "worksheet": {
-            "title": "اكتب حرف ن وارسم كلمة «نجمة».",
-            "printable": true
-          }
-        },
-        {
-          "id": "u1-arabic-l6",
-          "title": "حرف السين",
-          "objectives": [
-            "أتعرف شكل حرف س وصوته.",
-            "أميز حرف س في بداية الكلمات.",
-            "أقرأ كلمة «سمكة» قراءة صحيحة."
-          ],
-          "video": {
-            "title": "حرف السين",
-            "type": "placeholder"
-          },
-          "gameType": "interactive_story",
-          "game": {
-            "title": "رحلة حرف س",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف س وقراءة كلمات تبدأ به.",
-            "startSceneId": "start",
-            "scenes": [
-              {
-                "id": "start",
-                "title": "بطاقة سمكة",
-                "illustration": "🐟🌊🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة سمكة",
-                "text": "في شاطئ البحر، وجد الأصدقاء بطاقة عليها كلمة «سمكة». أرادوا مساعدة صياد صغير على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف س؟",
-                "choices": [
-                  {
-                    "id": "find-letter",
-                    "label": "سمكة",
-                    "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «سمكة» بحرف س."
-                  },
-                  {
-                    "id": "look-again",
-                    "label": "أرنب",
-                    "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف س."
-                  }
-                ]
-              },
-              {
-                "id": "discover",
-                "title": "صوت س",
-                "illustration": "🐟🌊✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة سمكة",
-                "text": "قرأ الأصدقاء كلمة «سمكة» بصوت واضح، ولاحظوا حرف س في بدايتها. فرح صياد صغير بمساعدتهم.",
-                "question": "كيف يواصل الأصدقاء؟",
-                "choices": [
-                  {
-                    "id": "say-word",
-                    "label": "يرددون كلمة «سمكة»",
-                    "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف س."
-                  },
-                  {
-                    "id": "spot-letter",
-                    "label": "يبحثون عن حرف س في البطاقة",
-                    "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف س في أول الكلمة."
-                  }
-                ]
-              },
-              {
-                "id": "clue",
-                "title": "نبحث معاً",
-                "illustration": "🐟🌊💡",
-                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «سمكة» و«أرنب» ببطء، ثم سمعوا صوت س في بداية كلمة «سمكة».",
-                "question": "ما الحرف الأول في كلمة «سمكة»؟",
-                "choices": [
-                  {
-                    "id": "choose-letter",
-                    "label": "س",
-                    "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «سمكة» بحرف س."
-                  },
-                  {
-                    "id": "try-sound",
-                    "label": "حرف آخر",
-                    "nextSceneId": "ending",
-                    "feedback": "تذكر صوت س في بداية كلمة «سمكة»."
-                  }
-                ]
-              },
-              {
-                "id": "ending",
-                "title": "حرف س في كلمة",
-                "illustration": "🐟🌊⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف س",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف س يبدأ كلمة «سمكة».",
-                "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف س."
-              }
-            ]
-          },
-          "assessment": [
-            {
-              "question": "ما الكلمة التي تبدأ بحرف س؟",
-              "correct": "سمكة"
-            }
-          ],
-          "worksheet": {
-            "title": "اكتب حرف س وارسم كلمة «سمكة».",
-            "printable": true
-          }
-        },
-        {
-          "id": "u1-arabic-l7",
-          "title": "حرف الزاي",
-          "objectives": [
-            "أتعرف شكل حرف ز وصوته.",
-            "أميز حرف ز في بداية الكلمات.",
-            "أقرأ كلمة «زهرة» قراءة صحيحة."
-          ],
-          "video": {
-            "title": "حرف الزاي",
-            "type": "placeholder"
-          },
-          "gameType": "interactive_story",
-          "game": {
-            "title": "رحلة حرف ز",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف ز وقراءة كلمات تبدأ به.",
-            "startSceneId": "start",
-            "scenes": [
-              {
-                "id": "start",
-                "title": "بطاقة زهرة",
-                "illustration": "🌼🐝🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة زهرة",
-                "text": "في حديقة عامة، وجد الأصدقاء بطاقة عليها كلمة «زهرة». أرادوا مساعدة نحلة تبحث عن زهرة على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف ز؟",
-                "choices": [
-                  {
-                    "id": "find-letter",
-                    "label": "زهرة",
-                    "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «زهرة» بحرف ز."
-                  },
-                  {
-                    "id": "look-again",
-                    "label": "شجرة",
-                    "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ز."
-                  }
-                ]
-              },
-              {
-                "id": "discover",
-                "title": "صوت ز",
-                "illustration": "🌼🐝✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة زهرة",
-                "text": "قرأ الأصدقاء كلمة «زهرة» بصوت واضح، ولاحظوا حرف ز في بدايتها. فرح نحلة تبحث عن زهرة بمساعدتهم.",
-                "question": "كيف يواصل الأصدقاء؟",
-                "choices": [
-                  {
-                    "id": "say-word",
-                    "label": "يرددون كلمة «زهرة»",
-                    "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ز."
-                  },
-                  {
-                    "id": "spot-letter",
-                    "label": "يبحثون عن حرف ز في البطاقة",
-                    "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف ز في أول الكلمة."
-                  }
-                ]
-              },
-              {
-                "id": "clue",
-                "title": "نبحث معاً",
-                "illustration": "🌼🐝💡",
-                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «زهرة» و«شجرة» ببطء، ثم سمعوا صوت ز في بداية كلمة «زهرة».",
-                "question": "ما الحرف الأول في كلمة «زهرة»؟",
-                "choices": [
-                  {
-                    "id": "choose-letter",
-                    "label": "ز",
-                    "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «زهرة» بحرف ز."
-                  },
-                  {
-                    "id": "try-sound",
-                    "label": "حرف آخر",
-                    "nextSceneId": "ending",
-                    "feedback": "تذكر صوت ز في بداية كلمة «زهرة»."
-                  }
-                ]
-              },
-              {
-                "id": "ending",
-                "title": "حرف ز في كلمة",
-                "illustration": "🌼🐝⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ز",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ز يبدأ كلمة «زهرة».",
-                "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف ز."
-              }
-            ]
-          },
-          "assessment": [
-            {
-              "question": "ما الكلمة التي تبدأ بحرف ز؟",
-              "correct": "زهرة"
-            }
-          ],
-          "worksheet": {
-            "title": "اكتب حرف ز وارسم كلمة «زهرة».",
-            "printable": true
-          }
-        },
-        {
-          "id": "u1-arabic-l8",
-          "title": "حرف الحاء",
-          "objectives": [
-            "أتعرف شكل حرف ح وصوته.",
-            "أميز حرف ح في بداية الكلمات.",
-            "أقرأ كلمة «حصان» قراءة صحيحة."
-          ],
-          "video": {
-            "title": "حرف الحاء",
-            "type": "placeholder"
-          },
-          "gameType": "interactive_story",
-          "game": {
-            "title": "رحلة حرف ح",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف ح وقراءة كلمات تبدأ به.",
-            "startSceneId": "start",
-            "scenes": [
-              {
-                "id": "start",
-                "title": "بطاقة حصان",
-                "illustration": "🐴🌾🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة حصان",
-                "text": "في مزرعة قريبة، وجد الأصدقاء بطاقة عليها كلمة «حصان». أرادوا مساعدة مهر صغير على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف ح؟",
-                "choices": [
-                  {
-                    "id": "find-letter",
-                    "label": "حصان",
-                    "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «حصان» بحرف ح."
-                  },
-                  {
-                    "id": "look-again",
-                    "label": "جمل",
-                    "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ح."
-                  }
-                ]
-              },
-              {
-                "id": "discover",
-                "title": "صوت ح",
-                "illustration": "🐴🌾✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة حصان",
-                "text": "قرأ الأصدقاء كلمة «حصان» بصوت واضح، ولاحظوا حرف ح في بدايتها. فرح مهر صغير بمساعدتهم.",
-                "question": "كيف يواصل الأصدقاء؟",
-                "choices": [
-                  {
-                    "id": "say-word",
-                    "label": "يرددون كلمة «حصان»",
-                    "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ح."
-                  },
-                  {
-                    "id": "spot-letter",
-                    "label": "يبحثون عن حرف ح في البطاقة",
-                    "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف ح في أول الكلمة."
-                  }
-                ]
-              },
-              {
-                "id": "clue",
-                "title": "نبحث معاً",
-                "illustration": "🐴🌾💡",
-                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «حصان» و«جمل» ببطء، ثم سمعوا صوت ح في بداية كلمة «حصان».",
-                "question": "ما الحرف الأول في كلمة «حصان»؟",
-                "choices": [
-                  {
-                    "id": "choose-letter",
-                    "label": "ح",
-                    "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «حصان» بحرف ح."
-                  },
-                  {
-                    "id": "try-sound",
-                    "label": "حرف آخر",
-                    "nextSceneId": "ending",
-                    "feedback": "تذكر صوت ح في بداية كلمة «حصان»."
-                  }
-                ]
-              },
-              {
-                "id": "ending",
-                "title": "حرف ح في كلمة",
-                "illustration": "🐴🌾⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ح",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ح يبدأ كلمة «حصان».",
-                "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف ح."
-              }
-            ]
-          },
-          "assessment": [
-            {
-              "question": "ما الكلمة التي تبدأ بحرف ح؟",
-              "correct": "حصان"
-            }
-          ],
-          "worksheet": {
-            "title": "اكتب حرف ح وارسم كلمة «حصان».",
-            "printable": true
-          }
-        },
-        {
-          "id": "u1-arabic-l9",
-          "title": "حرف اللام",
-          "objectives": [
-            "أتعرف شكل حرف ل وصوته.",
-            "أميز حرف ل في بداية الكلمات.",
-            "أقرأ كلمة «ليمونة» قراءة صحيحة."
-          ],
-          "video": {
-            "title": "حرف اللام",
-            "type": "placeholder"
-          },
-          "gameType": "interactive_story",
-          "game": {
-            "title": "رحلة حرف ل",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف ل وقراءة كلمات تبدأ به.",
-            "startSceneId": "start",
-            "scenes": [
-              {
-                "id": "start",
-                "title": "بطاقة ليمونة",
-                "illustration": "🍋🌳🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة ليمونة",
-                "text": "في بستان الليمون، وجد الأصدقاء بطاقة عليها كلمة «ليمونة». أرادوا مساعدة بستاني نشيط على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف ل؟",
-                "choices": [
-                  {
-                    "id": "find-letter",
-                    "label": "ليمونة",
-                    "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «ليمونة» بحرف ل."
-                  },
-                  {
-                    "id": "look-again",
-                    "label": "تفاحة",
-                    "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ل."
-                  }
-                ]
-              },
-              {
-                "id": "discover",
-                "title": "صوت ل",
-                "illustration": "🍋🌳✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة ليمونة",
-                "text": "قرأ الأصدقاء كلمة «ليمونة» بصوت واضح، ولاحظوا حرف ل في بدايتها. فرح بستاني نشيط بمساعدتهم.",
-                "question": "كيف يواصل الأصدقاء؟",
-                "choices": [
-                  {
-                    "id": "say-word",
-                    "label": "يرددون كلمة «ليمونة»",
-                    "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ل."
-                  },
-                  {
-                    "id": "spot-letter",
-                    "label": "يبحثون عن حرف ل في البطاقة",
-                    "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف ل في أول الكلمة."
-                  }
-                ]
-              },
-              {
-                "id": "clue",
-                "title": "نبحث معاً",
-                "illustration": "🍋🌳💡",
-                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «ليمونة» و«تفاحة» ببطء، ثم سمعوا صوت ل في بداية كلمة «ليمونة».",
-                "question": "ما الحرف الأول في كلمة «ليمونة»؟",
-                "choices": [
-                  {
-                    "id": "choose-letter",
-                    "label": "ل",
-                    "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «ليمونة» بحرف ل."
-                  },
-                  {
-                    "id": "try-sound",
-                    "label": "حرف آخر",
-                    "nextSceneId": "ending",
-                    "feedback": "تذكر صوت ل في بداية كلمة «ليمونة»."
-                  }
-                ]
-              },
-              {
-                "id": "ending",
-                "title": "حرف ل في كلمة",
-                "illustration": "🍋🌳⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ل",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ل يبدأ كلمة «ليمونة».",
-                "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف ل."
-              }
-            ]
-          },
-          "assessment": [
-            {
-              "question": "ما الكلمة التي تبدأ بحرف ل؟",
-              "correct": "ليمونة"
-            }
-          ],
-          "worksheet": {
-            "title": "اكتب حرف ل وارسم كلمة «ليمونة».",
             "printable": true
           }
         },
@@ -1070,6 +222,112 @@
           }
         },
         {
+          "id": "u1-arabic-l17",
+          "title": "حرف الثاء",
+          "objectives": [
+            "أتعرف شكل حرف ث وصوته.",
+            "أميز حرف ث في بداية الكلمات.",
+            "أقرأ كلمة «ثعلب» قراءة صحيحة."
+          ],
+          "video": {
+            "title": "حرف الثاء",
+            "type": "placeholder"
+          },
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة حرف ث",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف ث وقراءة كلمات تبدأ به.",
+            "startSceneId": "start",
+            "scenes": [
+              {
+                "id": "start",
+                "title": "بطاقة ثعلب",
+                "illustration": "🦊🌳🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة ثعلب",
+                "text": "في طرف الغابة، وجد الأصدقاء بطاقة عليها كلمة «ثعلب». أرادوا مساعدة ثعلب صغير على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف ث؟",
+                "choices": [
+                  {
+                    "id": "find-letter",
+                    "label": "ثعلب",
+                    "nextSceneId": "discover",
+                    "feedback": "أحسنت! تبدأ كلمة «ثعلب» بحرف ث."
+                  },
+                  {
+                    "id": "look-again",
+                    "label": "أرنب",
+                    "nextSceneId": "clue",
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ث."
+                  }
+                ]
+              },
+              {
+                "id": "discover",
+                "title": "صوت ث",
+                "illustration": "🦊🌳✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة ثعلب",
+                "text": "قرأ الأصدقاء كلمة «ثعلب» بصوت واضح، ولاحظوا حرف ث في بدايتها. فرح ثعلب صغير بمساعدتهم.",
+                "question": "كيف يواصل الأصدقاء؟",
+                "choices": [
+                  {
+                    "id": "say-word",
+                    "label": "يرددون كلمة «ثعلب»",
+                    "nextSceneId": "ending",
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ث."
+                  },
+                  {
+                    "id": "spot-letter",
+                    "label": "يبحثون عن حرف ث في البطاقة",
+                    "nextSceneId": "ending",
+                    "feedback": "أحسنت! وجدت حرف ث في أول الكلمة."
+                  }
+                ]
+              },
+              {
+                "id": "clue",
+                "title": "نبحث معاً",
+                "illustration": "🦊🌳💡",
+                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
+                "text": "نطق الأصدقاء «ثعلب» و«أرنب» ببطء، ثم سمعوا صوت ث في بداية كلمة «ثعلب».",
+                "question": "ما الحرف الأول في كلمة «ثعلب»؟",
+                "choices": [
+                  {
+                    "id": "choose-letter",
+                    "label": "ث",
+                    "nextSceneId": "ending",
+                    "feedback": "صحيح! تبدأ كلمة «ثعلب» بحرف ث."
+                  },
+                  {
+                    "id": "try-sound",
+                    "label": "حرف آخر",
+                    "nextSceneId": "ending",
+                    "feedback": "تذكر صوت ث في بداية كلمة «ثعلب»."
+                  }
+                ]
+              },
+              {
+                "id": "ending",
+                "title": "حرف ث في كلمة",
+                "illustration": "🦊🌳⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ث",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ث يبدأ كلمة «ثعلب».",
+                "isEnding": true,
+                "reward": "أحسنت! تعرفت إلى حرف ث."
+              }
+            ]
+          },
+          "assessment": [
+            {
+              "question": "ما الكلمة التي تبدأ بحرف ث؟",
+              "correct": "ثعلب"
+            }
+          ],
+          "worksheet": {
+            "title": "اكتب حرف ث وارسم كلمة «ثعلب».",
+            "printable": true
+          }
+        },
+        {
           "id": "u1-arabic-l11",
           "title": "حرف الجيم",
           "objectives": [
@@ -1176,214 +434,638 @@
           }
         },
         {
-          "id": "u1-arabic-l12",
-          "title": "حرف الفاء",
+          "id": "u1-arabic-l8",
+          "title": "حرف الحاء",
           "objectives": [
-            "أتعرف شكل حرف ف وصوته.",
-            "أميز حرف ف في بداية الكلمات.",
-            "أقرأ كلمة «فراشة» قراءة صحيحة."
+            "أتعرف شكل حرف ح وصوته.",
+            "أميز حرف ح في بداية الكلمات.",
+            "أقرأ كلمة «حصان» قراءة صحيحة."
           ],
           "video": {
-            "title": "حرف الفاء",
+            "title": "حرف الحاء",
             "type": "placeholder"
           },
           "gameType": "interactive_story",
           "game": {
-            "title": "رحلة حرف ف",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف ف وقراءة كلمات تبدأ به.",
+            "title": "رحلة حرف ح",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف ح وقراءة كلمات تبدأ به.",
             "startSceneId": "start",
             "scenes": [
               {
                 "id": "start",
-                "title": "بطاقة فراشة",
-                "illustration": "🦋🌷🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة فراشة",
-                "text": "في حقل الأزهار، وجد الأصدقاء بطاقة عليها كلمة «فراشة». أرادوا مساعدة فراشة ملونة على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف ف؟",
+                "title": "بطاقة حصان",
+                "illustration": "🐴🌾🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة حصان",
+                "text": "في مزرعة قريبة، وجد الأصدقاء بطاقة عليها كلمة «حصان». أرادوا مساعدة مهر صغير على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف ح؟",
                 "choices": [
                   {
                     "id": "find-letter",
-                    "label": "فراشة",
+                    "label": "حصان",
                     "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «فراشة» بحرف ف."
+                    "feedback": "أحسنت! تبدأ كلمة «حصان» بحرف ح."
                   },
                   {
                     "id": "look-again",
-                    "label": "عصفور",
+                    "label": "جمل",
                     "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ف."
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ح."
                   }
                 ]
               },
               {
                 "id": "discover",
-                "title": "صوت ف",
-                "illustration": "🦋🌷✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة فراشة",
-                "text": "قرأ الأصدقاء كلمة «فراشة» بصوت واضح، ولاحظوا حرف ف في بدايتها. فرح فراشة ملونة بمساعدتهم.",
+                "title": "صوت ح",
+                "illustration": "🐴🌾✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة حصان",
+                "text": "قرأ الأصدقاء كلمة «حصان» بصوت واضح، ولاحظوا حرف ح في بدايتها. فرح مهر صغير بمساعدتهم.",
                 "question": "كيف يواصل الأصدقاء؟",
                 "choices": [
                   {
                     "id": "say-word",
-                    "label": "يرددون كلمة «فراشة»",
+                    "label": "يرددون كلمة «حصان»",
                     "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ف."
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ح."
                   },
                   {
                     "id": "spot-letter",
-                    "label": "يبحثون عن حرف ف في البطاقة",
+                    "label": "يبحثون عن حرف ح في البطاقة",
                     "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف ف في أول الكلمة."
+                    "feedback": "أحسنت! وجدت حرف ح في أول الكلمة."
                   }
                 ]
               },
               {
                 "id": "clue",
                 "title": "نبحث معاً",
-                "illustration": "🦋🌷💡",
+                "illustration": "🐴🌾💡",
                 "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «فراشة» و«عصفور» ببطء، ثم سمعوا صوت ف في بداية كلمة «فراشة».",
-                "question": "ما الحرف الأول في كلمة «فراشة»؟",
+                "text": "نطق الأصدقاء «حصان» و«جمل» ببطء، ثم سمعوا صوت ح في بداية كلمة «حصان».",
+                "question": "ما الحرف الأول في كلمة «حصان»؟",
                 "choices": [
                   {
                     "id": "choose-letter",
-                    "label": "ف",
+                    "label": "ح",
                     "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «فراشة» بحرف ف."
+                    "feedback": "صحيح! تبدأ كلمة «حصان» بحرف ح."
                   },
                   {
                     "id": "try-sound",
                     "label": "حرف آخر",
                     "nextSceneId": "ending",
-                    "feedback": "تذكر صوت ف في بداية كلمة «فراشة»."
+                    "feedback": "تذكر صوت ح في بداية كلمة «حصان»."
                   }
                 ]
               },
               {
                 "id": "ending",
-                "title": "حرف ف في كلمة",
-                "illustration": "🦋🌷⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ف",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ف يبدأ كلمة «فراشة».",
+                "title": "حرف ح في كلمة",
+                "illustration": "🐴🌾⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ح",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ح يبدأ كلمة «حصان».",
                 "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف ف."
+                "reward": "أحسنت! تعرفت إلى حرف ح."
               }
             ]
           },
           "assessment": [
             {
-              "question": "ما الكلمة التي تبدأ بحرف ف؟",
-              "correct": "فراشة"
+              "question": "ما الكلمة التي تبدأ بحرف ح؟",
+              "correct": "حصان"
             }
           ],
           "worksheet": {
-            "title": "اكتب حرف ف وارسم كلمة «فراشة».",
+            "title": "اكتب حرف ح وارسم كلمة «حصان».",
             "printable": true
           }
         },
         {
-          "id": "u1-arabic-l13",
-          "title": "حرف العين",
+          "id": "u1-arabic-l18",
+          "title": "حرف الخاء",
           "objectives": [
-            "أتعرف شكل حرف ع وصوته.",
-            "أميز حرف ع في بداية الكلمات.",
-            "أقرأ كلمة «عنب» قراءة صحيحة."
+            "أتعرف شكل حرف خ وصوته.",
+            "أميز حرف خ في بداية الكلمات.",
+            "أقرأ كلمة «خبز» قراءة صحيحة."
           ],
           "video": {
-            "title": "حرف العين",
+            "title": "حرف الخاء",
             "type": "placeholder"
           },
           "gameType": "interactive_story",
           "game": {
-            "title": "رحلة حرف ع",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف ع وقراءة كلمات تبدأ به.",
+            "title": "رحلة حرف خ",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف خ وقراءة كلمات تبدأ به.",
             "startSceneId": "start",
             "scenes": [
               {
                 "id": "start",
-                "title": "بطاقة عنب",
-                "illustration": "🍇🍃🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة عنب",
-                "text": "في مزرعة العنب، وجد الأصدقاء بطاقة عليها كلمة «عنب». أرادوا مساعدة عامل المزرعة على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف ع؟",
+                "title": "بطاقة خبز",
+                "illustration": "🍞🥖🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة خبز",
+                "text": "في مخبز الحي، وجد الأصدقاء بطاقة عليها كلمة «خبز». أرادوا مساعدة خباز لطيف على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف خ؟",
                 "choices": [
                   {
                     "id": "find-letter",
-                    "label": "عنب",
+                    "label": "خبز",
                     "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «عنب» بحرف ع."
+                    "feedback": "أحسنت! تبدأ كلمة «خبز» بحرف خ."
                   },
                   {
                     "id": "look-again",
-                    "label": "تمر",
+                    "label": "كعكة",
                     "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ع."
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف خ."
                   }
                 ]
               },
               {
                 "id": "discover",
-                "title": "صوت ع",
-                "illustration": "🍇🍃✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة عنب",
-                "text": "قرأ الأصدقاء كلمة «عنب» بصوت واضح، ولاحظوا حرف ع في بدايتها. فرح عامل المزرعة بمساعدتهم.",
+                "title": "صوت خ",
+                "illustration": "🍞🥖✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة خبز",
+                "text": "قرأ الأصدقاء كلمة «خبز» بصوت واضح، ولاحظوا حرف خ في بدايتها. فرح خباز لطيف بمساعدتهم.",
                 "question": "كيف يواصل الأصدقاء؟",
                 "choices": [
                   {
                     "id": "say-word",
-                    "label": "يرددون كلمة «عنب»",
+                    "label": "يرددون كلمة «خبز»",
                     "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ع."
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف خ."
                   },
                   {
                     "id": "spot-letter",
-                    "label": "يبحثون عن حرف ع في البطاقة",
+                    "label": "يبحثون عن حرف خ في البطاقة",
                     "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف ع في أول الكلمة."
+                    "feedback": "أحسنت! وجدت حرف خ في أول الكلمة."
                   }
                 ]
               },
               {
                 "id": "clue",
                 "title": "نبحث معاً",
-                "illustration": "🍇🍃💡",
+                "illustration": "🍞🥖💡",
                 "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «عنب» و«تمر» ببطء، ثم سمعوا صوت ع في بداية كلمة «عنب».",
-                "question": "ما الحرف الأول في كلمة «عنب»؟",
+                "text": "نطق الأصدقاء «خبز» و«كعكة» ببطء، ثم سمعوا صوت خ في بداية كلمة «خبز».",
+                "question": "ما الحرف الأول في كلمة «خبز»؟",
                 "choices": [
                   {
                     "id": "choose-letter",
-                    "label": "ع",
+                    "label": "خ",
                     "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «عنب» بحرف ع."
+                    "feedback": "صحيح! تبدأ كلمة «خبز» بحرف خ."
                   },
                   {
                     "id": "try-sound",
                     "label": "حرف آخر",
                     "nextSceneId": "ending",
-                    "feedback": "تذكر صوت ع في بداية كلمة «عنب»."
+                    "feedback": "تذكر صوت خ في بداية كلمة «خبز»."
                   }
                 ]
               },
               {
                 "id": "ending",
-                "title": "حرف ع في كلمة",
-                "illustration": "🍇🍃⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ع",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ع يبدأ كلمة «عنب».",
+                "title": "حرف خ في كلمة",
+                "illustration": "🍞🥖⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف خ",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف خ يبدأ كلمة «خبز».",
                 "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف ع."
+                "reward": "أحسنت! تعرفت إلى حرف خ."
               }
             ]
           },
           "assessment": [
             {
-              "question": "ما الكلمة التي تبدأ بحرف ع؟",
-              "correct": "عنب"
+              "question": "ما الكلمة التي تبدأ بحرف خ؟",
+              "correct": "خبز"
             }
           ],
           "worksheet": {
-            "title": "اكتب حرف ع وارسم كلمة «عنب».",
+            "title": "اكتب حرف خ وارسم كلمة «خبز».",
+            "printable": true
+          }
+        },
+        {
+          "id": "u1-arabic-l2",
+          "title": "حرف الدال",
+          "objectives": [
+            "أتعرف شكل حرف د وصوته.",
+            "أميز حرف د في بداية الكلمات.",
+            "أقرأ كلمة «دمية» قراءة صحيحة."
+          ],
+          "video": {
+            "title": "حرف الدال",
+            "type": "placeholder"
+          },
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة حرف د",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف د وقراءة كلمات تبدأ به.",
+            "startSceneId": "start",
+            "scenes": [
+              {
+                "id": "start",
+                "title": "بطاقة دمية",
+                "illustration": "🧸🪁🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة دمية",
+                "text": "في غرفة الألعاب، وجد الأصدقاء بطاقة عليها كلمة «دمية». أرادوا مساعدة طفلة تحب اللعب على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف د؟",
+                "choices": [
+                  {
+                    "id": "find-letter",
+                    "label": "دمية",
+                    "nextSceneId": "discover",
+                    "feedback": "أحسنت! تبدأ كلمة «دمية» بحرف د."
+                  },
+                  {
+                    "id": "look-again",
+                    "label": "كتاب",
+                    "nextSceneId": "clue",
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف د."
+                  }
+                ]
+              },
+              {
+                "id": "discover",
+                "title": "صوت د",
+                "illustration": "🧸🪁✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة دمية",
+                "text": "قرأ الأصدقاء كلمة «دمية» بصوت واضح، ولاحظوا حرف د في بدايتها. فرح طفلة تحب اللعب بمساعدتهم.",
+                "question": "كيف يواصل الأصدقاء؟",
+                "choices": [
+                  {
+                    "id": "say-word",
+                    "label": "يرددون كلمة «دمية»",
+                    "nextSceneId": "ending",
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف د."
+                  },
+                  {
+                    "id": "spot-letter",
+                    "label": "يبحثون عن حرف د في البطاقة",
+                    "nextSceneId": "ending",
+                    "feedback": "أحسنت! وجدت حرف د في أول الكلمة."
+                  }
+                ]
+              },
+              {
+                "id": "clue",
+                "title": "نبحث معاً",
+                "illustration": "🧸🪁💡",
+                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
+                "text": "نطق الأصدقاء «دمية» و«كتاب» ببطء، ثم سمعوا صوت د في بداية كلمة «دمية».",
+                "question": "ما الحرف الأول في كلمة «دمية»؟",
+                "choices": [
+                  {
+                    "id": "choose-letter",
+                    "label": "د",
+                    "nextSceneId": "ending",
+                    "feedback": "صحيح! تبدأ كلمة «دمية» بحرف د."
+                  },
+                  {
+                    "id": "try-sound",
+                    "label": "حرف آخر",
+                    "nextSceneId": "ending",
+                    "feedback": "تذكر صوت د في بداية كلمة «دمية»."
+                  }
+                ]
+              },
+              {
+                "id": "ending",
+                "title": "حرف د في كلمة",
+                "illustration": "🧸🪁⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف د",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف د يبدأ كلمة «دمية».",
+                "isEnding": true,
+                "reward": "أحسنت! تعرفت إلى حرف د."
+              }
+            ]
+          },
+          "assessment": [
+            {
+              "question": "ما الكلمة التي تبدأ بحرف د؟",
+              "correct": "دمية"
+            }
+          ],
+          "worksheet": {
+            "title": "اكتب حرف د وارسم كلمة «دمية».",
+            "printable": true
+          }
+        },
+        {
+          "id": "u1-arabic-l1",
+          "title": "حرف الراء",
+          "objectives": [
+            "أتعرف شكل حرف ر وصوته.",
+            "أميز حرف ر في بداية الكلمات.",
+            "أقرأ كلمة «ريشة» قراءة صحيحة."
+          ],
+          "video": {
+            "title": "حرف الراء",
+            "type": "placeholder"
+          },
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة حرف ر",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف ر وقراءة كلمات تبدأ به.",
+            "startSceneId": "start",
+            "scenes": [
+              {
+                "id": "start",
+                "title": "بطاقة ريشة",
+                "illustration": "🪶🐦🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة ريشة",
+                "text": "في حديقة المدرسة، وجد الأصدقاء بطاقة عليها كلمة «ريشة». أرادوا مساعدة عصفور صغير على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف ر؟",
+                "choices": [
+                  {
+                    "id": "find-letter",
+                    "label": "ريشة",
+                    "nextSceneId": "discover",
+                    "feedback": "أحسنت! تبدأ كلمة «ريشة» بحرف ر."
+                  },
+                  {
+                    "id": "look-again",
+                    "label": "تفاحة",
+                    "nextSceneId": "clue",
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ر."
+                  }
+                ]
+              },
+              {
+                "id": "discover",
+                "title": "صوت ر",
+                "illustration": "🪶🐦✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة ريشة",
+                "text": "قرأ الأصدقاء كلمة «ريشة» بصوت واضح، ولاحظوا حرف ر في بدايتها. فرح عصفور صغير بمساعدتهم.",
+                "question": "كيف يواصل الأصدقاء؟",
+                "choices": [
+                  {
+                    "id": "say-word",
+                    "label": "يرددون كلمة «ريشة»",
+                    "nextSceneId": "ending",
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ر."
+                  },
+                  {
+                    "id": "spot-letter",
+                    "label": "يبحثون عن حرف ر في البطاقة",
+                    "nextSceneId": "ending",
+                    "feedback": "أحسنت! وجدت حرف ر في أول الكلمة."
+                  }
+                ]
+              },
+              {
+                "id": "clue",
+                "title": "نبحث معاً",
+                "illustration": "🪶🐦💡",
+                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
+                "text": "نطق الأصدقاء «ريشة» و«تفاحة» ببطء، ثم سمعوا صوت ر في بداية كلمة «ريشة».",
+                "question": "ما الحرف الأول في كلمة «ريشة»؟",
+                "choices": [
+                  {
+                    "id": "choose-letter",
+                    "label": "ر",
+                    "nextSceneId": "ending",
+                    "feedback": "صحيح! تبدأ كلمة «ريشة» بحرف ر."
+                  },
+                  {
+                    "id": "try-sound",
+                    "label": "حرف آخر",
+                    "nextSceneId": "ending",
+                    "feedback": "تذكر صوت ر في بداية كلمة «ريشة»."
+                  }
+                ]
+              },
+              {
+                "id": "ending",
+                "title": "حرف ر في كلمة",
+                "illustration": "🪶🐦⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ر",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ر يبدأ كلمة «ريشة».",
+                "isEnding": true,
+                "reward": "أحسنت! تعرفت إلى حرف ر."
+              }
+            ]
+          },
+          "assessment": [
+            {
+              "question": "ما الكلمة التي تبدأ بحرف ر؟",
+              "correct": "ريشة"
+            }
+          ],
+          "worksheet": {
+            "title": "اكتب حرف ر وارسم كلمة «ريشة».",
+            "printable": true
+          }
+        },
+        {
+          "id": "u1-arabic-l7",
+          "title": "حرف الزاي",
+          "objectives": [
+            "أتعرف شكل حرف ز وصوته.",
+            "أميز حرف ز في بداية الكلمات.",
+            "أقرأ كلمة «زهرة» قراءة صحيحة."
+          ],
+          "video": {
+            "title": "حرف الزاي",
+            "type": "placeholder"
+          },
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة حرف ز",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف ز وقراءة كلمات تبدأ به.",
+            "startSceneId": "start",
+            "scenes": [
+              {
+                "id": "start",
+                "title": "بطاقة زهرة",
+                "illustration": "🌼🐝🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة زهرة",
+                "text": "في حديقة عامة، وجد الأصدقاء بطاقة عليها كلمة «زهرة». أرادوا مساعدة نحلة تبحث عن زهرة على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف ز؟",
+                "choices": [
+                  {
+                    "id": "find-letter",
+                    "label": "زهرة",
+                    "nextSceneId": "discover",
+                    "feedback": "أحسنت! تبدأ كلمة «زهرة» بحرف ز."
+                  },
+                  {
+                    "id": "look-again",
+                    "label": "شجرة",
+                    "nextSceneId": "clue",
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ز."
+                  }
+                ]
+              },
+              {
+                "id": "discover",
+                "title": "صوت ز",
+                "illustration": "🌼🐝✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة زهرة",
+                "text": "قرأ الأصدقاء كلمة «زهرة» بصوت واضح، ولاحظوا حرف ز في بدايتها. فرح نحلة تبحث عن زهرة بمساعدتهم.",
+                "question": "كيف يواصل الأصدقاء؟",
+                "choices": [
+                  {
+                    "id": "say-word",
+                    "label": "يرددون كلمة «زهرة»",
+                    "nextSceneId": "ending",
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ز."
+                  },
+                  {
+                    "id": "spot-letter",
+                    "label": "يبحثون عن حرف ز في البطاقة",
+                    "nextSceneId": "ending",
+                    "feedback": "أحسنت! وجدت حرف ز في أول الكلمة."
+                  }
+                ]
+              },
+              {
+                "id": "clue",
+                "title": "نبحث معاً",
+                "illustration": "🌼🐝💡",
+                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
+                "text": "نطق الأصدقاء «زهرة» و«شجرة» ببطء، ثم سمعوا صوت ز في بداية كلمة «زهرة».",
+                "question": "ما الحرف الأول في كلمة «زهرة»؟",
+                "choices": [
+                  {
+                    "id": "choose-letter",
+                    "label": "ز",
+                    "nextSceneId": "ending",
+                    "feedback": "صحيح! تبدأ كلمة «زهرة» بحرف ز."
+                  },
+                  {
+                    "id": "try-sound",
+                    "label": "حرف آخر",
+                    "nextSceneId": "ending",
+                    "feedback": "تذكر صوت ز في بداية كلمة «زهرة»."
+                  }
+                ]
+              },
+              {
+                "id": "ending",
+                "title": "حرف ز في كلمة",
+                "illustration": "🌼🐝⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ز",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ز يبدأ كلمة «زهرة».",
+                "isEnding": true,
+                "reward": "أحسنت! تعرفت إلى حرف ز."
+              }
+            ]
+          },
+          "assessment": [
+            {
+              "question": "ما الكلمة التي تبدأ بحرف ز؟",
+              "correct": "زهرة"
+            }
+          ],
+          "worksheet": {
+            "title": "اكتب حرف ز وارسم كلمة «زهرة».",
+            "printable": true
+          }
+        },
+        {
+          "id": "u1-arabic-l6",
+          "title": "حرف السين",
+          "objectives": [
+            "أتعرف شكل حرف س وصوته.",
+            "أميز حرف س في بداية الكلمات.",
+            "أقرأ كلمة «سمكة» قراءة صحيحة."
+          ],
+          "video": {
+            "title": "حرف السين",
+            "type": "placeholder"
+          },
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة حرف س",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف س وقراءة كلمات تبدأ به.",
+            "startSceneId": "start",
+            "scenes": [
+              {
+                "id": "start",
+                "title": "بطاقة سمكة",
+                "illustration": "🐟🌊🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة سمكة",
+                "text": "في شاطئ البحر، وجد الأصدقاء بطاقة عليها كلمة «سمكة». أرادوا مساعدة صياد صغير على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف س؟",
+                "choices": [
+                  {
+                    "id": "find-letter",
+                    "label": "سمكة",
+                    "nextSceneId": "discover",
+                    "feedback": "أحسنت! تبدأ كلمة «سمكة» بحرف س."
+                  },
+                  {
+                    "id": "look-again",
+                    "label": "أرنب",
+                    "nextSceneId": "clue",
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف س."
+                  }
+                ]
+              },
+              {
+                "id": "discover",
+                "title": "صوت س",
+                "illustration": "🐟🌊✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة سمكة",
+                "text": "قرأ الأصدقاء كلمة «سمكة» بصوت واضح، ولاحظوا حرف س في بدايتها. فرح صياد صغير بمساعدتهم.",
+                "question": "كيف يواصل الأصدقاء؟",
+                "choices": [
+                  {
+                    "id": "say-word",
+                    "label": "يرددون كلمة «سمكة»",
+                    "nextSceneId": "ending",
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف س."
+                  },
+                  {
+                    "id": "spot-letter",
+                    "label": "يبحثون عن حرف س في البطاقة",
+                    "nextSceneId": "ending",
+                    "feedback": "أحسنت! وجدت حرف س في أول الكلمة."
+                  }
+                ]
+              },
+              {
+                "id": "clue",
+                "title": "نبحث معاً",
+                "illustration": "🐟🌊💡",
+                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
+                "text": "نطق الأصدقاء «سمكة» و«أرنب» ببطء، ثم سمعوا صوت س في بداية كلمة «سمكة».",
+                "question": "ما الحرف الأول في كلمة «سمكة»؟",
+                "choices": [
+                  {
+                    "id": "choose-letter",
+                    "label": "س",
+                    "nextSceneId": "ending",
+                    "feedback": "صحيح! تبدأ كلمة «سمكة» بحرف س."
+                  },
+                  {
+                    "id": "try-sound",
+                    "label": "حرف آخر",
+                    "nextSceneId": "ending",
+                    "feedback": "تذكر صوت س في بداية كلمة «سمكة»."
+                  }
+                ]
+              },
+              {
+                "id": "ending",
+                "title": "حرف س في كلمة",
+                "illustration": "🐟🌊⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف س",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف س يبدأ كلمة «سمكة».",
+                "isEnding": true,
+                "reward": "أحسنت! تعرفت إلى حرف س."
+              }
+            ]
+          },
+          "assessment": [
+            {
+              "question": "ما الكلمة التي تبدأ بحرف س؟",
+              "correct": "سمكة"
+            }
+          ],
+          "worksheet": {
+            "title": "اكتب حرف س وارسم كلمة «سمكة».",
             "printable": true
           }
         },
@@ -1600,6 +1282,218 @@
           }
         },
         {
+          "id": "u1-arabic-l13",
+          "title": "حرف العين",
+          "objectives": [
+            "أتعرف شكل حرف ع وصوته.",
+            "أميز حرف ع في بداية الكلمات.",
+            "أقرأ كلمة «عنب» قراءة صحيحة."
+          ],
+          "video": {
+            "title": "حرف العين",
+            "type": "placeholder"
+          },
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة حرف ع",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف ع وقراءة كلمات تبدأ به.",
+            "startSceneId": "start",
+            "scenes": [
+              {
+                "id": "start",
+                "title": "بطاقة عنب",
+                "illustration": "🍇🍃🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة عنب",
+                "text": "في مزرعة العنب، وجد الأصدقاء بطاقة عليها كلمة «عنب». أرادوا مساعدة عامل المزرعة على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف ع؟",
+                "choices": [
+                  {
+                    "id": "find-letter",
+                    "label": "عنب",
+                    "nextSceneId": "discover",
+                    "feedback": "أحسنت! تبدأ كلمة «عنب» بحرف ع."
+                  },
+                  {
+                    "id": "look-again",
+                    "label": "تمر",
+                    "nextSceneId": "clue",
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ع."
+                  }
+                ]
+              },
+              {
+                "id": "discover",
+                "title": "صوت ع",
+                "illustration": "🍇🍃✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة عنب",
+                "text": "قرأ الأصدقاء كلمة «عنب» بصوت واضح، ولاحظوا حرف ع في بدايتها. فرح عامل المزرعة بمساعدتهم.",
+                "question": "كيف يواصل الأصدقاء؟",
+                "choices": [
+                  {
+                    "id": "say-word",
+                    "label": "يرددون كلمة «عنب»",
+                    "nextSceneId": "ending",
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ع."
+                  },
+                  {
+                    "id": "spot-letter",
+                    "label": "يبحثون عن حرف ع في البطاقة",
+                    "nextSceneId": "ending",
+                    "feedback": "أحسنت! وجدت حرف ع في أول الكلمة."
+                  }
+                ]
+              },
+              {
+                "id": "clue",
+                "title": "نبحث معاً",
+                "illustration": "🍇🍃💡",
+                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
+                "text": "نطق الأصدقاء «عنب» و«تمر» ببطء، ثم سمعوا صوت ع في بداية كلمة «عنب».",
+                "question": "ما الحرف الأول في كلمة «عنب»؟",
+                "choices": [
+                  {
+                    "id": "choose-letter",
+                    "label": "ع",
+                    "nextSceneId": "ending",
+                    "feedback": "صحيح! تبدأ كلمة «عنب» بحرف ع."
+                  },
+                  {
+                    "id": "try-sound",
+                    "label": "حرف آخر",
+                    "nextSceneId": "ending",
+                    "feedback": "تذكر صوت ع في بداية كلمة «عنب»."
+                  }
+                ]
+              },
+              {
+                "id": "ending",
+                "title": "حرف ع في كلمة",
+                "illustration": "🍇🍃⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ع",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ع يبدأ كلمة «عنب».",
+                "isEnding": true,
+                "reward": "أحسنت! تعرفت إلى حرف ع."
+              }
+            ]
+          },
+          "assessment": [
+            {
+              "question": "ما الكلمة التي تبدأ بحرف ع؟",
+              "correct": "عنب"
+            }
+          ],
+          "worksheet": {
+            "title": "اكتب حرف ع وارسم كلمة «عنب».",
+            "printable": true
+          }
+        },
+        {
+          "id": "u1-arabic-l12",
+          "title": "حرف الفاء",
+          "objectives": [
+            "أتعرف شكل حرف ف وصوته.",
+            "أميز حرف ف في بداية الكلمات.",
+            "أقرأ كلمة «فراشة» قراءة صحيحة."
+          ],
+          "video": {
+            "title": "حرف الفاء",
+            "type": "placeholder"
+          },
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة حرف ف",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف ف وقراءة كلمات تبدأ به.",
+            "startSceneId": "start",
+            "scenes": [
+              {
+                "id": "start",
+                "title": "بطاقة فراشة",
+                "illustration": "🦋🌷🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة فراشة",
+                "text": "في حقل الأزهار، وجد الأصدقاء بطاقة عليها كلمة «فراشة». أرادوا مساعدة فراشة ملونة على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف ف؟",
+                "choices": [
+                  {
+                    "id": "find-letter",
+                    "label": "فراشة",
+                    "nextSceneId": "discover",
+                    "feedback": "أحسنت! تبدأ كلمة «فراشة» بحرف ف."
+                  },
+                  {
+                    "id": "look-again",
+                    "label": "عصفور",
+                    "nextSceneId": "clue",
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ف."
+                  }
+                ]
+              },
+              {
+                "id": "discover",
+                "title": "صوت ف",
+                "illustration": "🦋🌷✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة فراشة",
+                "text": "قرأ الأصدقاء كلمة «فراشة» بصوت واضح، ولاحظوا حرف ف في بدايتها. فرح فراشة ملونة بمساعدتهم.",
+                "question": "كيف يواصل الأصدقاء؟",
+                "choices": [
+                  {
+                    "id": "say-word",
+                    "label": "يرددون كلمة «فراشة»",
+                    "nextSceneId": "ending",
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ف."
+                  },
+                  {
+                    "id": "spot-letter",
+                    "label": "يبحثون عن حرف ف في البطاقة",
+                    "nextSceneId": "ending",
+                    "feedback": "أحسنت! وجدت حرف ف في أول الكلمة."
+                  }
+                ]
+              },
+              {
+                "id": "clue",
+                "title": "نبحث معاً",
+                "illustration": "🦋🌷💡",
+                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
+                "text": "نطق الأصدقاء «فراشة» و«عصفور» ببطء، ثم سمعوا صوت ف في بداية كلمة «فراشة».",
+                "question": "ما الحرف الأول في كلمة «فراشة»؟",
+                "choices": [
+                  {
+                    "id": "choose-letter",
+                    "label": "ف",
+                    "nextSceneId": "ending",
+                    "feedback": "صحيح! تبدأ كلمة «فراشة» بحرف ف."
+                  },
+                  {
+                    "id": "try-sound",
+                    "label": "حرف آخر",
+                    "nextSceneId": "ending",
+                    "feedback": "تذكر صوت ف في بداية كلمة «فراشة»."
+                  }
+                ]
+              },
+              {
+                "id": "ending",
+                "title": "حرف ف في كلمة",
+                "illustration": "🦋🌷⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ف",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ف يبدأ كلمة «فراشة».",
+                "isEnding": true,
+                "reward": "أحسنت! تعرفت إلى حرف ف."
+              }
+            ]
+          },
+          "assessment": [
+            {
+              "question": "ما الكلمة التي تبدأ بحرف ف؟",
+              "correct": "فراشة"
+            }
+          ],
+          "worksheet": {
+            "title": "اكتب حرف ف وارسم كلمة «فراشة».",
+            "printable": true
+          }
+        },
+        {
           "id": "u1-arabic-l16",
           "title": "حرف القاف",
           "objectives": [
@@ -1706,214 +1600,320 @@
           }
         },
         {
-          "id": "u1-arabic-l17",
-          "title": "حرف الثاء",
+          "id": "u1-arabic-l9",
+          "title": "حرف اللام",
           "objectives": [
-            "أتعرف شكل حرف ث وصوته.",
-            "أميز حرف ث في بداية الكلمات.",
-            "أقرأ كلمة «ثعلب» قراءة صحيحة."
+            "أتعرف شكل حرف ل وصوته.",
+            "أميز حرف ل في بداية الكلمات.",
+            "أقرأ كلمة «ليمونة» قراءة صحيحة."
           ],
           "video": {
-            "title": "حرف الثاء",
+            "title": "حرف اللام",
             "type": "placeholder"
           },
           "gameType": "interactive_story",
           "game": {
-            "title": "رحلة حرف ث",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف ث وقراءة كلمات تبدأ به.",
+            "title": "رحلة حرف ل",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف ل وقراءة كلمات تبدأ به.",
             "startSceneId": "start",
             "scenes": [
               {
                 "id": "start",
-                "title": "بطاقة ثعلب",
-                "illustration": "🦊🌳🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة ثعلب",
-                "text": "في طرف الغابة، وجد الأصدقاء بطاقة عليها كلمة «ثعلب». أرادوا مساعدة ثعلب صغير على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف ث؟",
+                "title": "بطاقة ليمونة",
+                "illustration": "🍋🌳🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة ليمونة",
+                "text": "في بستان الليمون، وجد الأصدقاء بطاقة عليها كلمة «ليمونة». أرادوا مساعدة بستاني نشيط على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف ل؟",
                 "choices": [
                   {
                     "id": "find-letter",
-                    "label": "ثعلب",
+                    "label": "ليمونة",
                     "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «ثعلب» بحرف ث."
+                    "feedback": "أحسنت! تبدأ كلمة «ليمونة» بحرف ل."
                   },
                   {
                     "id": "look-again",
-                    "label": "أرنب",
+                    "label": "تفاحة",
                     "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ث."
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ل."
                   }
                 ]
               },
               {
                 "id": "discover",
-                "title": "صوت ث",
-                "illustration": "🦊🌳✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة ثعلب",
-                "text": "قرأ الأصدقاء كلمة «ثعلب» بصوت واضح، ولاحظوا حرف ث في بدايتها. فرح ثعلب صغير بمساعدتهم.",
+                "title": "صوت ل",
+                "illustration": "🍋🌳✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة ليمونة",
+                "text": "قرأ الأصدقاء كلمة «ليمونة» بصوت واضح، ولاحظوا حرف ل في بدايتها. فرح بستاني نشيط بمساعدتهم.",
                 "question": "كيف يواصل الأصدقاء؟",
                 "choices": [
                   {
                     "id": "say-word",
-                    "label": "يرددون كلمة «ثعلب»",
+                    "label": "يرددون كلمة «ليمونة»",
                     "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ث."
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ل."
                   },
                   {
                     "id": "spot-letter",
-                    "label": "يبحثون عن حرف ث في البطاقة",
+                    "label": "يبحثون عن حرف ل في البطاقة",
                     "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف ث في أول الكلمة."
+                    "feedback": "أحسنت! وجدت حرف ل في أول الكلمة."
                   }
                 ]
               },
               {
                 "id": "clue",
                 "title": "نبحث معاً",
-                "illustration": "🦊🌳💡",
+                "illustration": "🍋🌳💡",
                 "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «ثعلب» و«أرنب» ببطء، ثم سمعوا صوت ث في بداية كلمة «ثعلب».",
-                "question": "ما الحرف الأول في كلمة «ثعلب»؟",
+                "text": "نطق الأصدقاء «ليمونة» و«تفاحة» ببطء، ثم سمعوا صوت ل في بداية كلمة «ليمونة».",
+                "question": "ما الحرف الأول في كلمة «ليمونة»؟",
                 "choices": [
                   {
                     "id": "choose-letter",
-                    "label": "ث",
+                    "label": "ل",
                     "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «ثعلب» بحرف ث."
+                    "feedback": "صحيح! تبدأ كلمة «ليمونة» بحرف ل."
                   },
                   {
                     "id": "try-sound",
                     "label": "حرف آخر",
                     "nextSceneId": "ending",
-                    "feedback": "تذكر صوت ث في بداية كلمة «ثعلب»."
+                    "feedback": "تذكر صوت ل في بداية كلمة «ليمونة»."
                   }
                 ]
               },
               {
                 "id": "ending",
-                "title": "حرف ث في كلمة",
-                "illustration": "🦊🌳⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ث",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ث يبدأ كلمة «ثعلب».",
+                "title": "حرف ل في كلمة",
+                "illustration": "🍋🌳⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ل",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ل يبدأ كلمة «ليمونة».",
                 "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف ث."
+                "reward": "أحسنت! تعرفت إلى حرف ل."
               }
             ]
           },
           "assessment": [
             {
-              "question": "ما الكلمة التي تبدأ بحرف ث؟",
-              "correct": "ثعلب"
+              "question": "ما الكلمة التي تبدأ بحرف ل؟",
+              "correct": "ليمونة"
             }
           ],
           "worksheet": {
-            "title": "اكتب حرف ث وارسم كلمة «ثعلب».",
+            "title": "اكتب حرف ل وارسم كلمة «ليمونة».",
             "printable": true
           }
         },
         {
-          "id": "u1-arabic-l18",
-          "title": "حرف الخاء",
+          "id": "u1-arabic-l4",
+          "title": "حرف الميم",
           "objectives": [
-            "أتعرف شكل حرف خ وصوته.",
-            "أميز حرف خ في بداية الكلمات.",
-            "أقرأ كلمة «خبز» قراءة صحيحة."
+            "أتعرف شكل حرف م وصوته.",
+            "أميز حرف م في بداية الكلمات.",
+            "أقرأ كلمة «موز» قراءة صحيحة."
           ],
           "video": {
-            "title": "حرف الخاء",
+            "title": "حرف الميم",
             "type": "placeholder"
           },
           "gameType": "interactive_story",
           "game": {
-            "title": "رحلة حرف خ",
-            "prompt": "ساعد الأصدقاء على اكتشاف حرف خ وقراءة كلمات تبدأ به.",
+            "title": "رحلة حرف م",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف م وقراءة كلمات تبدأ به.",
             "startSceneId": "start",
             "scenes": [
               {
                 "id": "start",
-                "title": "بطاقة خبز",
-                "illustration": "🍞🥖🔎",
-                "imageDescription": "الأصدقاء يكتشفون كلمة خبز",
-                "text": "في مخبز الحي، وجد الأصدقاء بطاقة عليها كلمة «خبز». أرادوا مساعدة خباز لطيف على قراءة أول حرف فيها.",
-                "question": "أي كلمة تبدأ بحرف خ؟",
+                "title": "بطاقة موز",
+                "illustration": "🍌🐒🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة موز",
+                "text": "في سوق الخضار، وجد الأصدقاء بطاقة عليها كلمة «موز». أرادوا مساعدة قرد جائع على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف م؟",
                 "choices": [
                   {
                     "id": "find-letter",
-                    "label": "خبز",
+                    "label": "موز",
                     "nextSceneId": "discover",
-                    "feedback": "أحسنت! تبدأ كلمة «خبز» بحرف خ."
+                    "feedback": "أحسنت! تبدأ كلمة «موز» بحرف م."
                   },
                   {
                     "id": "look-again",
-                    "label": "كعكة",
+                    "label": "تفاح",
                     "nextSceneId": "clue",
-                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف خ."
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف م."
                   }
                 ]
               },
               {
                 "id": "discover",
-                "title": "صوت خ",
-                "illustration": "🍞🥖✨",
-                "imageDescription": "الأصدقاء يقرؤون كلمة خبز",
-                "text": "قرأ الأصدقاء كلمة «خبز» بصوت واضح، ولاحظوا حرف خ في بدايتها. فرح خباز لطيف بمساعدتهم.",
+                "title": "صوت م",
+                "illustration": "🍌🐒✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة موز",
+                "text": "قرأ الأصدقاء كلمة «موز» بصوت واضح، ولاحظوا حرف م في بدايتها. فرح قرد جائع بمساعدتهم.",
                 "question": "كيف يواصل الأصدقاء؟",
                 "choices": [
                   {
                     "id": "say-word",
-                    "label": "يرددون كلمة «خبز»",
+                    "label": "يرددون كلمة «موز»",
                     "nextSceneId": "ending",
-                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف خ."
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف م."
                   },
                   {
                     "id": "spot-letter",
-                    "label": "يبحثون عن حرف خ في البطاقة",
+                    "label": "يبحثون عن حرف م في البطاقة",
                     "nextSceneId": "ending",
-                    "feedback": "أحسنت! وجدت حرف خ في أول الكلمة."
+                    "feedback": "أحسنت! وجدت حرف م في أول الكلمة."
                   }
                 ]
               },
               {
                 "id": "clue",
                 "title": "نبحث معاً",
-                "illustration": "🍞🥖💡",
+                "illustration": "🍌🐒💡",
                 "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
-                "text": "نطق الأصدقاء «خبز» و«كعكة» ببطء، ثم سمعوا صوت خ في بداية كلمة «خبز».",
-                "question": "ما الحرف الأول في كلمة «خبز»؟",
+                "text": "نطق الأصدقاء «موز» و«تفاح» ببطء، ثم سمعوا صوت م في بداية كلمة «موز».",
+                "question": "ما الحرف الأول في كلمة «موز»؟",
                 "choices": [
                   {
                     "id": "choose-letter",
-                    "label": "خ",
+                    "label": "م",
                     "nextSceneId": "ending",
-                    "feedback": "صحيح! تبدأ كلمة «خبز» بحرف خ."
+                    "feedback": "صحيح! تبدأ كلمة «موز» بحرف م."
                   },
                   {
                     "id": "try-sound",
                     "label": "حرف آخر",
                     "nextSceneId": "ending",
-                    "feedback": "تذكر صوت خ في بداية كلمة «خبز»."
+                    "feedback": "تذكر صوت م في بداية كلمة «موز»."
                   }
                 ]
               },
               {
                 "id": "ending",
-                "title": "حرف خ في كلمة",
-                "illustration": "🍞🥖⭐",
-                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف خ",
-                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف خ يبدأ كلمة «خبز».",
+                "title": "حرف م في كلمة",
+                "illustration": "🍌🐒⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف م",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف م يبدأ كلمة «موز».",
                 "isEnding": true,
-                "reward": "أحسنت! تعرفت إلى حرف خ."
+                "reward": "أحسنت! تعرفت إلى حرف م."
               }
             ]
           },
           "assessment": [
             {
-              "question": "ما الكلمة التي تبدأ بحرف خ؟",
-              "correct": "خبز"
+              "question": "ما الكلمة التي تبدأ بحرف م؟",
+              "correct": "موز"
             }
           ],
           "worksheet": {
-            "title": "اكتب حرف خ وارسم كلمة «خبز».",
+            "title": "اكتب حرف م وارسم كلمة «موز».",
+            "printable": true
+          }
+        },
+        {
+          "id": "u1-arabic-l5",
+          "title": "حرف النون",
+          "objectives": [
+            "أتعرف شكل حرف ن وصوته.",
+            "أميز حرف ن في بداية الكلمات.",
+            "أقرأ كلمة «نجمة» قراءة صحيحة."
+          ],
+          "video": {
+            "title": "حرف النون",
+            "type": "placeholder"
+          },
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة حرف ن",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف ن وقراءة كلمات تبدأ به.",
+            "startSceneId": "start",
+            "scenes": [
+              {
+                "id": "start",
+                "title": "بطاقة نجمة",
+                "illustration": "⭐🌙🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة نجمة",
+                "text": "في شرفة البيت، وجد الأصدقاء بطاقة عليها كلمة «نجمة». أرادوا مساعدة طفل يحب السماء على قراءة أول حرف فيها.",
+                "question": "أي كلمة تبدأ بحرف ن؟",
+                "choices": [
+                  {
+                    "id": "find-letter",
+                    "label": "نجمة",
+                    "nextSceneId": "discover",
+                    "feedback": "أحسنت! تبدأ كلمة «نجمة» بحرف ن."
+                  },
+                  {
+                    "id": "look-again",
+                    "label": "شمس",
+                    "nextSceneId": "clue",
+                    "feedback": "لننطق الكلمتين بهدوء ونبحث عن حرف ن."
+                  }
+                ]
+              },
+              {
+                "id": "discover",
+                "title": "صوت ن",
+                "illustration": "⭐🌙✨",
+                "imageDescription": "الأصدقاء يقرؤون كلمة نجمة",
+                "text": "قرأ الأصدقاء كلمة «نجمة» بصوت واضح، ولاحظوا حرف ن في بدايتها. فرح طفل يحب السماء بمساعدتهم.",
+                "question": "كيف يواصل الأصدقاء؟",
+                "choices": [
+                  {
+                    "id": "say-word",
+                    "label": "يرددون كلمة «نجمة»",
+                    "nextSceneId": "ending",
+                    "feedback": "رائع! يساعد النطق الواضح على تذكر حرف ن."
+                  },
+                  {
+                    "id": "spot-letter",
+                    "label": "يبحثون عن حرف ن في البطاقة",
+                    "nextSceneId": "ending",
+                    "feedback": "أحسنت! وجدت حرف ن في أول الكلمة."
+                  }
+                ]
+              },
+              {
+                "id": "clue",
+                "title": "نبحث معاً",
+                "illustration": "⭐🌙💡",
+                "imageDescription": "الأصدقاء ينطقون الكلمات ويتعرفون إلى الحرف",
+                "text": "نطق الأصدقاء «نجمة» و«شمس» ببطء، ثم سمعوا صوت ن في بداية كلمة «نجمة».",
+                "question": "ما الحرف الأول في كلمة «نجمة»؟",
+                "choices": [
+                  {
+                    "id": "choose-letter",
+                    "label": "ن",
+                    "nextSceneId": "ending",
+                    "feedback": "صحيح! تبدأ كلمة «نجمة» بحرف ن."
+                  },
+                  {
+                    "id": "try-sound",
+                    "label": "حرف آخر",
+                    "nextSceneId": "ending",
+                    "feedback": "تذكر صوت ن في بداية كلمة «نجمة»."
+                  }
+                ]
+              },
+              {
+                "id": "ending",
+                "title": "حرف ن في كلمة",
+                "illustration": "⭐🌙⭐",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف ن",
+                "text": "أكمل الأصدقاء مهمتهم، وتعلموا أن حرف ن يبدأ كلمة «نجمة».",
+                "isEnding": true,
+                "reward": "أحسنت! تعرفت إلى حرف ن."
+              }
+            ]
+          },
+          "assessment": [
+            {
+              "question": "ما الكلمة التي تبدأ بحرف ن؟",
+              "correct": "نجمة"
+            }
+          ],
+          "worksheet": {
+            "title": "اكتب حرف ن وارسم كلمة «نجمة».",
             "printable": true
           }
         }
