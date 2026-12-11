@@ -314,7 +314,8 @@ export default function LessonViewer() {
     lesson,
     savedLessonMedia[lessonMediaKey] || savedLessonMedia[lesson.id],
   );
-  const isCustomRouteLoading = lessonId.startsWith("custom-") && !customLessonsLoaded;
+  const isCustomRouteLoading = !customLessonsLoaded
+    && !allLessons.some((item) => item.id === lessonId);
   const lessonKey = `${grade}-${subject}-${lesson.id}`;
   const unit = units.find((item) => item.id === lesson.unitId);
   const activeSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";

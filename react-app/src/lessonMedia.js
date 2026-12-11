@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { isSupabaseConfigured, supabase } from "./supabaseClient.js";
+import { createRecordId, isSupabaseConfigured, supabase } from "./supabaseClient.js";
 
 export const LESSON_MEDIA_KEY = "lesson_media";
 export const LESSON_MEDIA_EVENT = "schoolweb:lesson-media-updated";
@@ -50,15 +50,30 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
     return;
   }
 
-  const query = media
-    ? supabase.from("lessons").upsert({
-      id,
+  const { data: mediaRows, error: readError } = await supabase
+    .from("lessons")
+    .select("id, lesson_data")
+    .not("media", "is", null);
+  if (readError) throw readError;
+
+  const existingRow = mediaRows.find((row) => row.lesson_data?.media_key === id || row.id === id);
+  let query;
+  if (media) {
+    const row = {
       grade: Number(grade),
       subject,
-      lesson_data: null,
+      title: id,
+      lesson_data: { media_key: id },
       media,
-    })
-    : supabase.from("lessons").delete().eq("id", id);
+    };
+    query = existingRow
+      ? supabase.from("lessons").update(row).eq("id", existingRow.id)
+      : supabase.from("lessons").insert({ ...row, id: createRecordId() });
+  } else if (existingRow) {
+    query = supabase.from("lessons").delete().eq("id", existingRow.id);
+  } else {
+    return;
+  }
   const { error } = await query;
   if (error) throw error;
   window.dispatchEvent(new Event(LESSON_MEDIA_EVENT));
@@ -67,9 +82,11 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
 async function loadLessonMedia() {
   if (!isSupabaseConfigured) return readLessonMedia();
 
-  const { data, error } = await supabase.from("lessons").select("id, media");
+  const { data, error } = await supabase.from("lessons").select("id, lesson_data, media");
   if (error) throw error;
-  return Object.fromEntries(data.filter((row) => row.media).map((row) => [row.id, row.media]));
+  return Object.fromEntries(data
+    .filter((row) => row.media)
+    .map((row) => [row.lesson_data?.media_key || row.id, row.media]));
 }
 
 export function useLessonMedia() {
@@ -92,7 +109,9 @@ export function useLessonMedia() {
         } catch {
           setMedia({});
         }
-        setError(readError instanceof Error ? readError.message : "تعذرت قراءة وسائط الدروس المحلية.");
+        setError(readError instanceof Error
+          ? readError.message
+          : readError?.message || "تعذرت قراءة وسائط الدروس المحلية.");
       } finally {
         if (active) setLoaded(true);
       }

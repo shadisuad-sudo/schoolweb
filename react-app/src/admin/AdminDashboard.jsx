@@ -13,7 +13,7 @@ import {
   saveLessonMediaEntry,
   useLessonMedia,
 } from "../lessonMedia.js";
-import { isSupabaseConfigured, uploadLessonAsset } from "../supabaseClient.js";
+import { createRecordId, isSupabaseConfigured, uploadLessonAsset } from "../supabaseClient.js";
 
 const MAX_FILE_BYTES = 1_000_000;
 const MAX_LESSON_ASSETS_BYTES = 1_500_000;
@@ -170,7 +170,7 @@ function makeGame(form) {
 }
 
 function getLocalId() {
-  return `custom-${globalThis.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`}`;
+  return createRecordId();
 }
 
 function validateExternalUrl(value, label) {
@@ -477,7 +477,10 @@ export default function AdminDashboard() {
         text: `تم حفظ الوسائط ${isSupabaseConfigured ? "في Supabase" : "محلياً"} لدرس «${selectedMediaLesson.title}».`,
       });
     } catch (saveError) {
-      setMediaFeedback({ type: "error", text: saveError instanceof Error ? saveError.message : "تعذر حفظ الوسائط." });
+      setMediaFeedback({
+        type: "error",
+        text: saveError instanceof Error ? saveError.message : saveError?.message || "تعذر حفظ الوسائط.",
+      });
     }
   }
 
@@ -739,7 +742,10 @@ export default function AdminDashboard() {
       resetForm();
       setEditingId(null);
     } catch (saveError) {
-      setFeedback({ type: "error", text: saveError instanceof Error ? saveError.message : "تعذر حفظ الدرس." });
+      setFeedback({
+        type: "error",
+        text: saveError instanceof Error ? saveError.message : saveError?.message || "تعذر حفظ الدرس.",
+      });
     }
   }
 
@@ -749,7 +755,10 @@ export default function AdminDashboard() {
       if (id === editingId) cancelEditing();
       setFeedback({ type: "success", text: `تم حذف الدرس ${isSupabaseConfigured ? "من Supabase" : "من هذا المتصفح"}.` });
     } catch (deleteError) {
-      setFeedback({ type: "error", text: deleteError instanceof Error ? deleteError.message : "تعذر حذف الدرس." });
+      setFeedback({
+        type: "error",
+        text: deleteError instanceof Error ? deleteError.message : deleteError?.message || "تعذر حذف الدرس.",
+      });
     }
   }
 
@@ -768,7 +777,10 @@ export default function AdminDashboard() {
       </header>
 
       <div className="admin-notice" role="note">
-        لا تُرفع الملفات إلى خادم؛ تحفظ في تخزين المتصفح. الحد الأقصى للملف 1MB ولمجموع ملفات الدرس 1.5MB.
+        {isSupabaseConfigured
+          ? "تُرفع الملفات إلى مخزن lesson-assets في Supabase."
+          : "لا تُرفع الملفات إلى خادم؛ تحفظ في تخزين المتصفح."}{" "}
+        الحد الأقصى للملف 1MB ولمجموع ملفات الدرس 1.5MB.
         استخدم رابط فيديو خارجي للفيديوهات الكبيرة، وتجنب الملفات الخاصة على جهاز مشترك.
       </div>
 
@@ -1121,7 +1133,7 @@ export default function AdminDashboard() {
       <section className="admin-lessons-section">
         <div className="admin-list-heading">
           <h2>الدروس المضافة ({lessons.length})</h2>
-          <span>تُحفظ على هذا المتصفح فقط</span>
+          <span>{isSupabaseConfigured ? "تُحفظ في Supabase" : "تُحفظ على هذا المتصفح فقط"}</span>
         </div>
         {lessons.length === 0 ? (
           <p className="admin-empty">لا توجد دروس مضافة بعد.</p>

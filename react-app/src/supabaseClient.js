@@ -19,6 +19,14 @@ export const isSupabaseConfigured = Boolean(
 );
 export const supabase = isSupabaseConfigured ? createClient(supabaseUrl, supabaseAnonKey) : null;
 
+export function createRecordId() {
+  return globalThis.crypto?.randomUUID?.()
+    || "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (character) => {
+      const random = Math.floor(Math.random() * 16);
+      return (character === "x" ? random : (random & 0x3) | 0x8).toString(16);
+    });
+}
+
 export async function uploadLessonAsset(lessonId, fileName, dataUrl) {
   if (!supabase) throw new Error("إعداد Supabase غير مكتمل.");
 

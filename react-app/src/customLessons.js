@@ -78,8 +78,12 @@ async function loadCustomLessons() {
   const { data, error } = await supabase.from("lessons").select("*").order("created_at", { ascending: false });
   if (error) throw error;
   return data
-    .map((row) => row.lesson_data)
-    .filter((lesson) => lesson && typeof lesson === "object");
+    .filter((row) => (
+      row.lesson_data
+      && typeof row.lesson_data === "object"
+      && !row.lesson_data.media_key
+    ))
+    .map((row) => ({ ...row.lesson_data, id: row.id }));
 }
 
 export function hasCustomLessonsFor(lessons, grade, subject) {
@@ -106,7 +110,9 @@ export function useCustomLessons() {
         } catch {
           setLessons([]);
         }
-        setError(readError instanceof Error ? readError.message : "تعذرت قراءة الدروس المحلية.");
+        setError(readError instanceof Error
+          ? readError.message
+          : readError?.message || "تعذرت قراءة الدروس المحلية.");
       } finally {
         if (active) setLoaded(true);
       }
