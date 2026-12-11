@@ -41,6 +41,7 @@ function lessonRow(lesson) {
     subject: lesson.subject,
     title: lesson.title,
     external_game_url: lesson.externalGameUrl || null,
+    game_file_url: lesson.gameFileUrl || null,
     lesson_data: lesson,
   };
 }
@@ -88,6 +89,7 @@ async function loadCustomLessons() {
       ...row.lesson_data,
       id: row.id,
       externalGameUrl: row.external_game_url ?? row.lesson_data.externalGameUrl ?? "",
+      gameFileUrl: row.game_file_url ?? row.lesson_data.gameFileUrl ?? "",
     }));
 }
 

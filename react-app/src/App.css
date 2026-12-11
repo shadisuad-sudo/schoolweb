@@ -181,6 +181,7 @@
 .external-game-heading .eyebrow { margin:0 0 3px; }
 .external-game-description { margin:0; color:#5f6e7c; font-size:13px; line-height:1.7; }
 .external-game-open { display:inline-flex; justify-self:start; align-items:center; justify-content:center; text-decoration:none; }
+.uploaded-game-frame { width:100%; height:min(72vh, 620px); min-height:360px; border:1px solid #dbe3d3; border-radius:16px; background:#fff; }
 .video-copy { flex: 1 1 200px; min-width: 0; }
 .video-card h2,.worksheet-card h2 { margin: 5px 0; font-size: 19px; }
 .video-card p:not(.eyebrow),.worksheet-card p:not(.eyebrow) { color: #5f6e7c; font-size: 13px; line-height: 1.7; }
@@ -401,6 +402,7 @@
   .lesson-video,.lesson-video-embed { width: 100%; }
   .video-copy { grid-row: 1; }
   .external-game-card { padding:12px; }
+  .uploaded-game-frame { height:56vh; min-height:340px; }
 }
 
 @media (max-width: 390px) {

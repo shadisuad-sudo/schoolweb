@@ -41,6 +41,22 @@ function getSafeExternalUrl(value) {
   }
 }
 
+function getSafeGameFileUrl(value) {
+  if (typeof value !== "string") return "";
+  if (/^data:text\/html;base64,[a-z0-9+/=]+$/i.test(value)) return value;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:"
+      && !url.username
+      && !url.password
+      && /\.html?$/i.test(url.pathname)
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
+}
+
 function getYouTubeEmbedUrl(value) {
   const safeUrl = getSafeExternalUrl(value);
   if (!safeUrl) return "";
@@ -146,6 +162,9 @@ function withStoredMedia(lesson, media = {}) {
     ...lesson,
     externalGameUrl: getSafeExternalUrl(media.externalGameUrl)
       || getSafeExternalUrl(lesson.externalGameUrl),
+    gameFileUrl: getSafeGameFileUrl(media.gameFileUrl)
+      || getSafeGameFileUrl(lesson.gameFileUrl),
+    gameFileName: media.gameFileName || lesson.gameFileName || "",
     video: videoMimeType
       ? { title: lesson.title, type: "uploaded", mimeType: videoMimeType, dataUrl: media.videoUrl }
       : videoUrl
@@ -240,6 +259,29 @@ function AssessmentSection({ questions = [] }) {
 }
 
 function GameSection({ lesson, subject }) {
+  const gameFileUrl = getSafeGameFileUrl(lesson.gameFileUrl);
+  if (gameFileUrl) {
+    return (
+      <div className="external-game-card uploaded-game-card">
+        <div className="external-game-heading">
+          <span className="game-sparkle" aria-hidden="true">🎮</span>
+          <div>
+            <p className="eyebrow">لعبة HTML مرفوعة</p>
+            <h2>{lesson.gameFileName || lesson.title}</h2>
+          </div>
+        </div>
+        <iframe
+          className="uploaded-game-frame"
+          src={gameFileUrl}
+          title={lesson.gameFileName || `لعبة ${lesson.title}`}
+          sandbox="allow-scripts allow-forms"
+          referrerPolicy="no-referrer"
+          loading="lazy"
+        />
+      </div>
+    );
+  }
+
   const externalGameUrl = getSafeExternalUrl(lesson.externalGameUrl);
   if (!externalGameUrl) return <GameEngine lesson={lesson} subject={subject} />;
 

@@ -25,8 +25,9 @@
 
 1. في لوحة المشروع افتح **Storage** ثم **New bucket**.
 2. اكتب الاسم `lesson-assets`.
-3. فعّل **Public bucket** حتى يتمكن عارض الدرس من عرض الصور والفيديو وملفات PDF المرفوعة.
-4. أنشئ الـ Bucket.
+3. فعّل **Public bucket** حتى يتمكن عارض الدرس من عرض الصور والفيديو وملفات PDF والألعاب المرفوعة.
+4. إذا قيّدت أنواع الملفات المسموحة، أضف `text/html` وامتدادي `.html` و`.htm` للألعاب.
+5. أنشئ الـ Bucket.
 
 ## 4. إنشاء جدول الدروس وسياسات الوصول
 
@@ -40,6 +41,7 @@
      subject text,
      title text,
      external_game_url text,
+     game_file_url text,
      lesson_data jsonb,
      media jsonb,
      created_at timestamptz not null default now()
@@ -47,6 +49,9 @@
 
    alter table public.lessons
      add column if not exists external_game_url text;
+
+   alter table public.lessons
+     add column if not exists game_file_url text;
 
    alter table public.lessons enable row level security;
 
@@ -64,7 +69,14 @@
      with check (bucket_id = 'lesson-assets');
    ```
 
-   يحفظ التطبيق رابط اللعبة في العمود `external_game_url`، ويعرضه ضمن بيانات الدرس باسم `externalGameUrl`. أمر `ALTER TABLE` أعلاه يضيف العمود بأمان إذا كان جدول `lessons` موجوداً مسبقاً.
+   يحفظ التطبيق رابط اللعبة الخارجية في `external_game_url`، ورابط ملف HTML في `game_file_url`. تعمل أوامر `ALTER TABLE` بأمان على الجداول الموجودة مسبقاً. تُعرض ملفات HTML داخل إطار معزول عن الصفحة.
+
+   إذا كان الجدول وسياسات الوصول موجودة مسبقاً، نفّذ هذا التحديث وحده من **SQL Editor** لتجنب إعادة إنشاء السياسات:
+
+   ```sql
+   alter table public.lessons
+     add column if not exists game_file_url text;
+   ```
 
    إذا أعدت تشغيل الاستعلام بعد إنشائه بنجاح، قد تظهر رسالة أن السياسات موجودة مسبقاً؛ لا تنشئ نسخاً مكررة منها.
 
