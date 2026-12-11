@@ -330,6 +330,128 @@ window.LessonGames = (function () {
       }).join("") + '</div><div class="sorting-slots">' + order.map(function (_, index) {
         return '<button type="button" class="sorting-slot" data-sort-slot="' + index + '"' + (index ? " disabled" : "") + ">المكان " + (index + 1) + "</button>";
       }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "farm_harvest" || type === "bus_loading") {
+      const isBus = type === "bus_loading";
+      const leftIcon = game.leftIcon || game.leftItem || (isBus ? "🚌" : "🌳");
+      const rightIcon = game.rightIcon || game.rightItem || (isBus ? "🚍" : "🌳");
+      const sceneClass = isBus ? "bus-loading-scene" : "farm-harvest-scene";
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="story-board ' + sceneClass + '">' +
+        '<div class="story-source"><span class="story-icon">' + escapeHtml(leftIcon) + '</span><strong>' + escapeHtml(game.leftLabel || "المجموعة الأولى") +
+        '</strong><b>' + escapeHtml(game.leftValue) + '</b></div><strong class="story-operator">' + escapeHtml(game.operator || "+") +
+        '</strong><div class="story-source"><span class="story-icon">' + escapeHtml(rightIcon) + '</span><strong>' + escapeHtml(game.rightLabel || "المجموعة الثانية") +
+        '</strong><b>' + escapeHtml(game.rightValue) + '</b></div></div><p class="game-equation">' +
+        escapeHtml(game.leftValue) + " " + escapeHtml(game.operator || "+") + " " + escapeHtml(game.rightValue) + " = ؟</p>" +
+        '<button type="button" class="game-drop-zone story-drop-zone" data-scene-target><span>' + escapeHtml(game.target || "المجموع") +
+        '</span><strong data-scene-result>اسحب الإجابة إلى هنا</strong></button><div class="game-answer-options">' +
+        (game.options || []).map(function (option) {
+          return '<button type="button" class="game-choice game-draggable" draggable="true" data-scene-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "frog_jump") {
+      const sequence = game.sequence || [];
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="frog-jump-board"><span class="frog-character" aria-hidden="true">🐸</span><div class="frog-leaves">' +
+        sequence.map(function (number) { return '<span class="frog-leaf">' + escapeHtml(number) + "</span>"; }).join("") +
+        '<span class="frog-leaf frog-next-leaf">?</span></div></div><div class="game-answer-options">' +
+        (game.options || []).map(function (option) {
+          return '<button type="button" class="game-choice" data-frog-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "multiplication_groups") {
+      const groupCount = Math.max(0, Math.min(8, Number(game.groups) || 0));
+      const itemCount = Math.max(0, Math.min(10, Number(game.itemsPerGroup) || 0));
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="multiplication-board">' +
+        Array.from({ length: groupCount }, function (_, index) {
+          return '<div class="multiplication-group"><small>' + escapeHtml(game.groupLabel || "مجموعة") + " " + (index + 1) +
+            '</small><div class="multiplication-group-items">' + gameItems(game.item || "⭐", itemCount) + "</div></div>";
+        }).join("") + '</div><p class="game-equation">' + escapeHtml(game.equation || (game.groups + " × " + game.itemsPerGroup)) +
+        ' = ؟</p><div class="game-answer-options">' + (game.options || []).map(function (option) {
+          return '<button type="button" class="game-choice" data-multiplication-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "multiplication_review") {
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="review-challenge"><span aria-hidden="true">✖️</span><strong class="game-equation">' +
+        escapeHtml(game.equation || "") + ' = ؟</strong></div><div class="game-answer-options">' + (game.options || []).map(function (option) {
+          return '<button type="button" class="game-choice" data-multiplication-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "share_plates") {
+      const total = Math.max(0, Math.min(20, Number(game.total) || 0));
+      const groupCount = Math.max(1, Math.min(6, Number(game.groups) || 1));
+      activity = '<p class="game-prompt">' + prompt + '</p><p class="game-equation">' + escapeHtml(game.equation || "") + '</p>' +
+        '<div class="share-items-pool" aria-label="العناصر التي تحتاج إلى توزيع">' + Array.from({ length: total }, function (_, index) {
+          return '<button type="button" class="share-item" draggable="true" data-share-item="' + index + '" aria-label="' +
+            escapeHtml(game.item || "عنصر") + " " + (index + 1) + '">' + escapeHtml(game.item || "⭐") + "</button>";
+        }).join("") + '</div><div class="share-plates">' + Array.from({ length: groupCount }, function (_, index) {
+          return '<div class="share-plate" role="button" tabindex="0" data-share-plate="' + index + '"><strong>' + escapeHtml(game.groupLabel || "مجموعة") +
+            " " + (index + 1) + '</strong><span class="share-plate-count" data-share-count="' + index + '">0</span><span class="share-plate-items"></span></div>';
+        }).join("") + '</div><button type="button" class="share-reset" data-share-reset hidden>ابدأ التوزيع من جديد</button>' +
+        '<p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "pizza_fraction" || type === "fraction_review") {
+      const denominator = Math.max(2, Math.min(12, Number(game.denominator) || 2));
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="fraction-scene"><span class="fraction-food" aria-hidden="true">' +
+        escapeHtml(game.food || "🍕") + '</span><div class="fraction-partition">' + Array.from({ length: denominator }, function (_, index) {
+          return '<span class="fraction-part" aria-hidden="true">' + (index + 1) + "</span>";
+        }).join("") + '</div><strong>' + denominator + ' أجزاء متساوية</strong></div><div class="fraction-options">' +
+        (game.options || []).map(function (option) {
+          return '<button type="button" class="game-choice fraction-choice" data-fraction-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "clock_set") {
+      const initialHour = Number(game.initialHour) || 12;
+      const initialMinute = Number(game.initialMinute) || 0;
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="clock-setting-board"><div class="analog-clock" role="img" aria-label="ساعة بعقارب">' +
+        Array.from({ length: 12 }, function (_, index) {
+          const number = index === 0 ? 12 : index;
+          const angle = index * 30;
+          return '<span class="clock-number" style="transform:rotate(' + angle + 'deg) translateY(-76px) rotate(-' + angle + 'deg)">' + number + "</span>";
+        }).join("") + '<span class="clock-hand clock-hour-hand" data-clock-hour-hand style="transform:rotate(' +
+        (initialHour % 12 * 30 + initialMinute * 0.5) + 'deg)"></span><span class="clock-hand clock-minute-hand" data-clock-minute-hand style="transform:rotate(' +
+        (initialMinute * 6) + 'deg)"></span><span class="clock-center"></span></div><strong class="clock-digital" data-clock-display>' +
+        initialHour + ":" + String(initialMinute).padStart(2, "0") + '</strong></div><div class="clock-controls"><button type="button" class="game-choice" data-clock-hour-step>قدّم ساعة</button>' +
+        '<div class="clock-minute-options">' + (game.minuteChoices || [0, 15, 30, 45]).map(function (minute) {
+          return '<button type="button" class="game-choice" data-clock-minute="' + minute + '">' + String(minute).padStart(2, "0") + " دقيقة</button>";
+        }).join("") + '</div><button type="button" class="game-choice clock-check" data-clock-check>تحقق من الوقت</button></div>' +
+        '<p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "length_measure") {
+      const length = Math.max(1, Math.min(20, Number(game.length) || 1));
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="length-measure-scene"><div class="measured-object"><span aria-hidden="true">' +
+        escapeHtml(game.object || "📏") + '</span><strong>' + escapeHtml(game.objectLabel || "شيء") + " · " + length + " " + escapeHtml(game.unit || "سم") +
+        '</strong></div><div class="ruler-marks">' + Array.from({ length: length + 1 }, function (_, index) {
+          return '<span class="' + (index % 5 === 0 ? "long-mark" : "") + '">' + (index % 5 === 0 ? index : "") + "</span>";
+        }).join("") + '</div></div><div class="game-answer-options">' + (game.options || []).map(function (option) {
+          return '<button type="button" class="game-choice" data-length-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "solid_match") {
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="solid-choices">' + (game.choices || []).map(function (choice) {
+        return '<button type="button" class="game-choice solid-choice" data-solid-answer="' + escapeHtml(choice.label) + '"><span aria-hidden="true">' +
+          escapeHtml(choice.icon || "🔷") + '</span><strong>' + escapeHtml(choice.label) + "</strong></button>";
+      }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "measure_review") {
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="review-challenge"><span aria-hidden="true">📏 ⏰ 🧊</span></div>' +
+        '<div class="game-answer-options">' + (game.options || []).map(function (option) {
+          return '<button type="button" class="game-choice" data-measure-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "chart_reading") {
+      const data = game.data || [];
+      const maxValue = Math.max(1, ...data.map(function (entry) { return Number(entry.value) || 0; }));
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="bar-chart"><h3>' + escapeHtml(game.chartTitle || "البيانات") +
+        '</h3>' + data.map(function (entry) {
+          const value = Math.max(0, Number(entry.value) || 0);
+          const width = Math.max(4, value / maxValue * 100);
+          return '<div class="bar-chart-row"><span class="bar-chart-label">' + escapeHtml(entry.icon || "📊") + " " + escapeHtml(entry.label) +
+            '</span><span class="bar-chart-track"><span class="bar-chart-fill" style="width:' + width + '%"></span></span><strong>' + value + "</strong></div>";
+        }).join("") + '</div><div class="game-answer-options">' + (game.options || []).map(function (option) {
+          return '<button type="button" class="game-choice" data-chart-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "addition_properties" || type === "arithmetic_review") {
+      const questions = game.questions || [];
+      if (type === "arithmetic_review" && questions.length) {
+        activity = '<p class="game-prompt">' + prompt + '</p><div class="review-challenge"><span aria-hidden="true">' +
+          escapeHtml(game.sceneIcon || "🧮") + '</span><strong class="game-equation" data-review-equation>' + escapeHtml(questions[0].equation) +
+          ' = ؟</strong></div><div class="game-answer-options">' + questions[0].options.map(function (option) {
+            return '<button type="button" class="game-choice" data-review-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+          }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+      } else {
+        activity = '<p class="game-prompt">' + prompt + '</p><div class="review-challenge"><span aria-hidden="true">🔁</span><strong class="game-equation">' +
+          escapeHtml(game.equation || "") + '</strong></div><div class="game-answer-options">' + (game.options || []).map(function (option) {
+            return '<button type="button" class="game-choice" data-property-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+          }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+      }
     } else {
       activity = '<p class="game-prompt">' + prompt + '</p><div class="game-answer-options"><button type="button" class="game-choice" data-legacy-game-answer="correct">' +
         title + '</button><button type="button" class="game-choice" data-legacy-game-answer="wrong">خيار آخر</button></div><p class="game-feedback" role="status" aria-live="polite"></p>';
@@ -348,6 +470,19 @@ window.LessonGames = (function () {
       feedback.textContent = message;
       feedback.classList.toggle("is-correct", success === true);
       feedback.classList.toggle("is-wrong", success === false);
+    }
+    function bindAnswerButtons(selector, attribute, answer, successMessage) {
+      root.querySelectorAll(selector).forEach(function (button) {
+        button.addEventListener("click", function () {
+          const correct = String(button.dataset[attribute]) === String(answer);
+          if (correct) {
+            showFeedback(successMessage || "أحسنت! 🌟", true);
+            root.querySelectorAll(selector).forEach(function (choice) { choice.disabled = true; });
+          } else {
+            showFeedback("جرب مرة أخرى", false);
+          }
+        });
+      });
     }
 
     if (type === "counting") {
@@ -483,6 +618,225 @@ window.LessonGames = (function () {
           place(event.dataTransfer.getData("text/plain"), Number(slot.dataset.sortSlot));
         });
       });
+      return;
+    }
+
+    if (type === "farm_harvest" || type === "bus_loading") {
+      const target = root.querySelector("[data-scene-target]");
+      const result = root.querySelector("[data-scene-result]");
+      let selectedAnswer = null;
+      function checkAnswer(value) {
+        const correct = String(value) === String(game.correct);
+        if (correct) {
+          result.textContent = String(value);
+          target.disabled = true;
+          root.querySelectorAll("[data-scene-answer]").forEach(function (choice) { choice.disabled = true; });
+          showFeedback("أحسنت! وصلت الإجابة إلى المكان الصحيح. 🌟", true);
+        } else {
+          showFeedback("هذه ليست الإجابة المناسبة، جرب مرة أخرى.", false);
+        }
+      }
+      root.querySelectorAll("[data-scene-answer]").forEach(function (choice) {
+        choice.addEventListener("click", function () {
+          selectedAnswer = choice.dataset.sceneAnswer;
+          root.querySelectorAll("[data-scene-answer]").forEach(function (item) { item.classList.toggle("is-selected", item === choice); });
+          showFeedback("اسحب الإجابة إلى الهدف أو اضغط عليه.", null);
+        });
+        choice.addEventListener("dragstart", function (event) {
+          selectedAnswer = choice.dataset.sceneAnswer;
+          event.dataTransfer.setData("text/plain", selectedAnswer);
+          event.dataTransfer.effectAllowed = "move";
+        });
+      });
+      target.addEventListener("click", function () {
+        if (selectedAnswer !== null) checkAnswer(selectedAnswer);
+      });
+      target.addEventListener("dragover", function (event) { event.preventDefault(); });
+      target.addEventListener("drop", function (event) {
+        event.preventDefault();
+        checkAnswer(event.dataTransfer.getData("text/plain"));
+      });
+      return;
+    }
+
+    if (type === "frog_jump") {
+      bindAnswerButtons("[data-frog-answer]", "frogAnswer", game.correct, "أحسنت! قفز الضفدع إلى الورقة التالية. 🐸");
+      return;
+    }
+
+    if (type === "multiplication_groups" || type === "multiplication_review") {
+      bindAnswerButtons("[data-multiplication-answer]", "multiplicationAnswer", game.correct);
+      return;
+    }
+
+    if (type === "addition_properties") {
+      bindAnswerButtons("[data-property-answer]", "propertyAnswer", game.correct, "أحسنت! خاصية الجمع أعطت الناتج نفسه. 🌟");
+      return;
+    }
+
+    if (type === "arithmetic_review") {
+      const questions = game.questions || [];
+      const equation = root.querySelector("[data-review-equation]");
+      const options = root.querySelector(".game-answer-options");
+      let currentQuestion = 0;
+      options.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-review-answer]");
+        if (!button) return;
+        const question = questions[currentQuestion];
+        if (String(button.dataset.reviewAnswer) !== String(question.correct)) {
+          showFeedback("جرب مرة أخرى", false);
+          return;
+        }
+        currentQuestion += 1;
+        if (currentQuestion === questions.length) {
+          options.querySelectorAll("button").forEach(function (choice) { choice.disabled = true; });
+          showFeedback("أحسنت! أكملت تحدي المراجعة. 🌟", true);
+          return;
+        }
+        const nextQuestion = questions[currentQuestion];
+        equation.textContent = nextQuestion.equation + " = ؟";
+        options.innerHTML = nextQuestion.options.map(function (option) {
+          return '<button type="button" class="game-choice" data-review-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("");
+        showFeedback("إجابة صحيحة! إليك المسألة التالية.", true);
+      });
+      return;
+    }
+
+    if (type === "share_plates") {
+      const items = Array.from(root.querySelectorAll("[data-share-item]"));
+      const plates = Array.from(root.querySelectorAll("[data-share-plate]"));
+      const reset = root.querySelector("[data-share-reset]");
+      const assignments = Array(items.length).fill(-1);
+      let selectedItem = null;
+      function allocate(itemIndex, plateIndex) {
+        if (itemIndex < 0 || assignments[itemIndex] !== -1) return;
+        assignments[itemIndex] = plateIndex;
+        const item = items[itemIndex];
+        item.disabled = true;
+        item.classList.remove("is-selected");
+        root.querySelector('[data-share-plate="' + plateIndex + '"] .share-plate-items').appendChild(item);
+        root.querySelector('[data-share-count="' + plateIndex + '"]').textContent = String(
+          assignments.filter(function (assignment) { return assignment === plateIndex; }).length
+        );
+        selectedItem = null;
+        if (!assignments.every(function (assignment) { return assignment !== -1; })) {
+          showFeedback("أحسنت! اختر العنصر التالي ووزعه.", true);
+          return;
+        }
+        const counts = plates.map(function (plate) {
+          return assignments.filter(function (assignment) { return assignment === Number(plate.dataset.sharePlate); }).length;
+        });
+        if (counts.every(function (count) { return count === Number(game.correctPerGroup); })) {
+          showFeedback("أحسنت! وزعت العناصر بالتساوي. 🌟", true);
+          plates.forEach(function (plate) { plate.setAttribute("aria-disabled", "true"); });
+        } else {
+          reset.hidden = false;
+          showFeedback("لم تتساوَ الكميات بعد. ابدأ من جديد وحاول التوزيع بالتساوي.", false);
+        }
+      }
+      items.forEach(function (item) {
+        item.addEventListener("click", function () {
+          if (item.disabled) return;
+          selectedItem = Number(item.dataset.shareItem);
+          items.forEach(function (choice) { choice.classList.toggle("is-selected", choice === item); });
+          showFeedback("اختر الطبق أو المجموعة التي ستضع فيها العنصر.", null);
+        });
+        item.addEventListener("dragstart", function (event) {
+          if (item.disabled) return;
+          event.dataTransfer.setData("text/plain", item.dataset.shareItem);
+          event.dataTransfer.effectAllowed = "move";
+        });
+      });
+      plates.forEach(function (plate) {
+        function choosePlate() {
+          if (plate.getAttribute("aria-disabled") === "true") return;
+          if (selectedItem !== null) allocate(selectedItem, Number(plate.dataset.sharePlate));
+        }
+        plate.addEventListener("click", choosePlate);
+        plate.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            choosePlate();
+          }
+        });
+        plate.addEventListener("dragover", function (event) { event.preventDefault(); });
+        plate.addEventListener("drop", function (event) {
+          event.preventDefault();
+          allocate(Number(event.dataTransfer.getData("text/plain")), Number(plate.dataset.sharePlate));
+        });
+      });
+      reset.addEventListener("click", function () {
+        assignments.fill(-1);
+        items.forEach(function (item) {
+          item.disabled = false;
+          item.classList.remove("is-selected");
+          root.querySelector(".share-items-pool").appendChild(item);
+        });
+        root.querySelectorAll("[data-share-count]").forEach(function (count) { count.textContent = "0"; });
+        plates.forEach(function (plate) { plate.removeAttribute("aria-disabled"); });
+        reset.hidden = true;
+        showFeedback("", null);
+      });
+      return;
+    }
+
+    if (type === "pizza_fraction" || type === "fraction_review") {
+      bindAnswerButtons("[data-fraction-answer]", "fractionAnswer", game.correct, "أحسنت! اخترت الجزء المتساوي الصحيح. 🌟");
+      return;
+    }
+
+    if (type === "clock_set") {
+      let hour = Number(game.initialHour) || 12;
+      let minute = Number(game.initialMinute) || 0;
+      const hourHand = root.querySelector("[data-clock-hour-hand]");
+      const minuteHand = root.querySelector("[data-clock-minute-hand]");
+      const display = root.querySelector("[data-clock-display]");
+      function updateClock() {
+        hourHand.style.transform = "rotate(" + (hour % 12 * 30 + minute * 0.5) + "deg)";
+        minuteHand.style.transform = "rotate(" + (minute * 6) + "deg)";
+        display.textContent = hour + ":" + String(minute).padStart(2, "0");
+      }
+      root.querySelector("[data-clock-hour-step]").addEventListener("click", function () {
+        hour = hour % 12 + 1;
+        updateClock();
+        showFeedback("حرك عقرب الدقائق إلى الوقت المطلوب.", null);
+      });
+      root.querySelectorAll("[data-clock-minute]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          minute = Number(button.dataset.clockMinute);
+          root.querySelectorAll("[data-clock-minute]").forEach(function (choice) { choice.classList.toggle("is-selected", choice === button); });
+          updateClock();
+        });
+      });
+      root.querySelector("[data-clock-check]").addEventListener("click", function () {
+        if (hour === Number(game.targetHour) && minute === Number(game.targetMinute)) {
+          showFeedback("أحسنت! الساعة تعرض الوقت المطلوب. 🕒", true);
+          root.querySelectorAll(".clock-controls button").forEach(function (button) { button.disabled = true; });
+        } else {
+          showFeedback("الوقت غير مطابق بعد. عدّل العقارب وجرب مرة أخرى.", false);
+        }
+      });
+      return;
+    }
+
+    if (type === "length_measure") {
+      bindAnswerButtons("[data-length-answer]", "lengthAnswer", game.correct, "أحسنت! اخترت وحدة الطول المناسبة. 🌟");
+      return;
+    }
+
+    if (type === "solid_match") {
+      bindAnswerButtons("[data-solid-answer]", "solidAnswer", game.correct, "أحسنت! هذا هو المجسم الصحيح. 🌟");
+      return;
+    }
+
+    if (type === "measure_review") {
+      bindAnswerButtons("[data-measure-answer]", "measureAnswer", game.correct);
+      return;
+    }
+
+    if (type === "chart_reading") {
+      bindAnswerButtons("[data-chart-answer]", "chartAnswer", game.correct, "أحسنت! قرأت قيمة العمود بشكل صحيح. 🌟");
       return;
     }
 

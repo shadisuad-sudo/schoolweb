@@ -46,7 +46,10 @@
       document.querySelector("#semester-second").href = `units.html?grade=${grade}&semester=second`;
       if (grade === "2") {
         document.querySelector("#first-semester-units").textContent = "الوحدات 1–5";
-        document.querySelector("#semester-second").hidden = true;
+        document.querySelector("#semester-second small").textContent = "الوحدات 6–11";
+      } else {
+        document.querySelector("#first-semester-units").textContent = "الوحدات 1–6";
+        document.querySelector("#semester-second small").textContent = "الوحدات 7–11";
       }
     })();
   </script>
