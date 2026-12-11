@@ -18,6 +18,7 @@ const sections = [
   { id: "objectives", label: "الأهداف", icon: "🎯" },
   { id: "video", label: "الفيديو", icon: "📺" },
   { id: "game", label: "اللعبة التفاعلية", icon: "🎮" },
+  { id: "external-game", label: "اللعبة الخارجية", icon: "🌐" },
   { id: "presentation", label: "عرض تقديمي", icon: "📊" },
   { id: "assessment", label: "تحقق", icon: "🌟" },
   { id: "worksheet", label: "الورقة", icon: "📝" },
@@ -385,7 +386,7 @@ function PlaySection({ lesson, gameOption }) {
       <div className="external-game-heading">
         <span className="game-sparkle" aria-hidden="true">🎮</span>
         <div>
-          <p className="eyebrow">{gameFileUrl ? "لعبة HTML مرفوعة" : "لعبة تفاعلية"}</p>
+          <p className="eyebrow">{gameFileUrl ? "لعبة HTML مرفوعة" : "لعبة خارجية"}</p>
           <h2>{gameOption.label || lesson.title}</h2>
         </div>
       </div>
@@ -409,7 +410,12 @@ function PlaySection({ lesson, gameOption }) {
   );
 }
 
-function InteractiveGameSection({ lesson, subject }) {
+function EmbeddedGameSection({ lesson, subject }) {
+  if (!lesson.game && !lesson.gameType) return null;
+  return <GameEngine lesson={lesson} subject={subject} />;
+}
+
+function ExternalGameSection({ lesson }) {
   const gameOptions = [];
   const uploadedGameUrl = getSafeGameFileUrl(lesson.gameFileUrl);
   if (uploadedGameUrl) {
@@ -427,12 +433,9 @@ function InteractiveGameSection({ lesson, subject }) {
       key: `external:${url}`,
       type: "external",
       url,
-      label: `لعبة تفاعلية ${index + 1}`,
+      label: `لعبة خارجية ${index + 1}`,
     });
   });
-  if (lesson.game || lesson.gameType) {
-    gameOptions.push({ key: "embedded", type: "embedded", label: "اللعبة المدمجة" });
-  }
 
   const [selectedKey, setSelectedKey] = useState(gameOptions[0]?.key || "");
   const selectedOption = gameOptions.find((option) => option.key === selectedKey) || gameOptions[0];
@@ -442,7 +445,7 @@ function InteractiveGameSection({ lesson, subject }) {
     <div className="interactive-game-section">
       {gameOptions.length > 1 && (
         <label className="media-source-selector">
-          اختر اللعبة
+          اختر لعبة خارجية
           <select value={selectedOption.key} onChange={(event) => setSelectedKey(event.target.value)}>
             {gameOptions.map((option) => (
               <option key={option.key} value={option.key}>{option.label}</option>
@@ -450,9 +453,7 @@ function InteractiveGameSection({ lesson, subject }) {
           </select>
         </label>
       )}
-      {selectedOption.type === "embedded"
-        ? <GameEngine lesson={lesson} subject={subject} />
-        : <PlaySection lesson={lesson} gameOption={selectedOption} />}
+      <PlaySection lesson={lesson} gameOption={selectedOption} />
     </div>
   );
 }
@@ -524,7 +525,9 @@ function SectionContent({ active, lesson, subject }) {
     case "video":
       return <VideoSection lesson={lesson} />;
     case "game":
-      return <InteractiveGameSection lesson={lesson} subject={subject} />;
+      return <EmbeddedGameSection lesson={lesson} subject={subject} />;
+    case "external-game":
+      return <ExternalGameSection lesson={lesson} />;
     case "presentation":
       return <PresentationSection lesson={lesson} />;
     case "assessment":
@@ -586,14 +589,14 @@ export default function LessonViewer() {
     && !allLessons.some((item) => item.id === lessonId);
   const lessonKey = `${grade}-${subject}-${lesson.id}`;
   const unit = units.find((item) => item.id === lesson.unitId);
-  const hasInteractiveGame = Boolean(
+  const hasEmbeddedGame = Boolean(lessonWithMedia.game || lessonWithMedia.gameType);
+  const hasExternalGame = Boolean(
     getSafeGameFileUrl(lessonWithMedia.gameFileUrl)
-    || getSafeExternalUrls(lessonWithMedia.externalGameUrls, lessonWithMedia.externalGameUrl).length
-    || lessonWithMedia.game
-    || lessonWithMedia.gameType,
+    || getSafeExternalUrls(lessonWithMedia.externalGameUrls, lessonWithMedia.externalGameUrl).length,
   );
   const lessonSections = sections.filter((section) => (
-    (section.id !== "game" || hasInteractiveGame)
+    (section.id !== "game" || hasEmbeddedGame)
+    && (section.id !== "external-game" || hasExternalGame)
     && (section.id !== "presentation" || getSafePresentationUrl(lessonWithMedia.presentationUrl))
   ));
   const requestedSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";

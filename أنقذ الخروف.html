@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أنقذ الخروف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--w:#0e7490;--g:#fbbf24;--r:#ef4444;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0e7490;overflow:hidden;font-family:Cairo,Tahoma,"Segoe UI",sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0}
+.pill{background:rgba(6,50,70,.75);border:2px solid rgba(255,255,255,.6);border-radius:999px;padding:2px 14px;font-weight:800;font-size:clamp(12px,1.6vw,18px);color:#fff;font-family:inherit}
+#lf{color:#fda4af;letter-spacing:2px}#mu{cursor:pointer}
+#qp{position:fixed;top:calc(46px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(900px,94vw);text-align:center;background:rgba(255,251,235,.96);color:#3b2a14;border:4px solid #92400e;border-radius:18px;padding:6px 14px;box-shadow:0 6px 0 #78350f}
+#qt{font-size:clamp(14px,2.1vw,22px);font-weight:600}
+#qw{font-size:clamp(24px,4.4vw,46px);font-weight:800;color:#b45309;line-height:1.25}
+#qw.sm{font-size:clamp(18px,3vw,32px)}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,40,60,.75);backdrop-filter:blur(3px);z-index:5;padding:12px}
+#ov.h{display:none}
+#card{max-width:min(580px,94vw);max-height:94vh;overflow:auto;text-align:center;padding:24px;border:4px solid #92400e;border-radius:22px;background:#fffbeb;color:#3b2a14;box-shadow:0 8px 0 #78350f;line-height:1.7;font-size:clamp(15px,2vw,20px)}
+h1{margin:0 0 6px;font-size:clamp(28px,5vw,46px);color:#0e7490}
+h1.bad{color:#dc2626}
+p{margin:6px 0}
+.st{font-size:clamp(40px,8vw,64px);color:#f59e0b;letter-spacing:6px}
+.btn{margin-top:14px;font:800 clamp(18px,2.5vw,26px) Cairo,Tahoma,sans-serif;padding:10px 34px;border:0;border-radius:999px;color:#fff;background:#16a34a;cursor:pointer;box-shadow:0 5px 0 #166534}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #166534}
+.btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><span class="pill" id="sc"></span><span class="pill" id="lv"></span><span class="pill" id="qn"></span><span class="pill" id="tm"></span><span class="pill" id="lf"></span><button class="pill" id="mu" aria-label="الصوت">🔊</button></div>
+<div id="qp"><div id="qt"></div><div id="qw"></div></div>
+<div id="ov"><div id="card"></div></div>
+<script>
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');
+let W,H,DPR;
+function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR}
+addEventListener('resize',rs);rs();
+const SH={A:'أ',O:'ؤ',Y:'ئ',S:'ء'},CAP={A:'على الألف',O:'على الواو',Y:'على الياء',S:'على السطر'};
+const WD={A:['أقبل','ليأكله','إليك','أرسل','أمرني','أرض','فأر','رأس','فأس','سأل','أسد','أكل'],
+O:['مؤمن','سؤال','مؤدب','رؤية','فؤاد','مسؤول','بؤس'],
+Y:['ذئب','بئر','ذئاب','ثائر','قارئ','سائل','بيئة','مائدة','شاطئ'],
+S:['ماء','سماء','هواء','دواء','عشاء','بناء','جزء','شيء','ضوء','غذاء']};
+const NO=['كتاب','قلم','باب','شجرة','مدرسة','نهر','حديقة','طالب','جبل','سمك','نجمة','بحر'];
+const AN=['ذئب','بئر','سؤال','رأس','ماء','فأر','مؤمن','ثائر','أرسل','سماء','فأس','هواء','شيء','مائدة','قارئ','أمرني'];
+const K=Object.keys(WD),HM='أؤئءإ';
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
+const used=new Set();
+function pick(a){let b=a.filter(w=>!used.has(w));if(!b.length){a.forEach(w=>used.delete(w));b=a}const w=b[Math.random()*b.length|0];used.add(w);return w}
+const mkFind=k=>{const c=pick(WD[k]);const pool=shuf([...NO,...K.filter(j=>j!=k).flatMap(j=>WD[j])]);
+return{t:`اختر الكلمة التي فيها همزة ${CAP[k]} (${SH[k]})`,w:'',exp:`كلمة «${c}» فيها همزة ${CAP[k]}.`,ans:c,o:[{t:c,ok:1},{t:pool[0]},{t:pool[1]}]}};
+const mkClass=()=>{const k=K[Math.random()*4|0],w=pick(WD[k]);
+return{t:'ما شكل الهمزة في الكلمة؟',w:'«'+w+'»',exp:`الهمزة في «${w}» مكتوبة ${CAP[k]} (${SH[k]}).`,ans:SH[k]+' '+CAP[k],o:shuf(K).slice(0,4).filter(j=>j!=k).slice(0,2).concat(k).map(j=>({t:SH[j],sub:CAP[j],ok:j==k?1:0}))}};
+const mkAn=()=>{const w=pick(AN),L=[...w],hi=L.findIndex(c=>HM.includes(c));
+const j=a=>a.join(' - '),r=shuf('أؤئء'.split('').filter(c=>c!=L[hi]))[0];
+const d1=[...L];d1[hi]=r;const d2=[...L];[d2[0],d2[1]]=[d2[1],d2[0]];
+if(j(d2)==j(L)||j(d2)==j(d1)){[d2[1],d2[2]]=[d2[2],d2[1]]}
+return{t:'اختر التحليل الصحيح لحروف الكلمة',w:'«'+w+'»',exp:`تُحلَّل «${w}» هكذا: ${j(L)}`,ans:j(L),o:[{t:j(L),ok:1},{t:j(d1)},{t:j(d2)}]}};
+const mkOdd=()=>{const [a,b]=shuf(K),s=[0,1,2].map(()=>pick(WD[a])),od=pick(WD[b]);
+return{t:'أيّ الكلمات تختلف عن غيرها في شكل الهمزة؟',w:shuf([...s,od]).join('   '),exp:`«${od}» همزتها ${CAP[b]}، أما بقية الكلمات فهمزتها ${CAP[a]}.`,ans:od,o:[{t:od,ok:1},{t:s[0]},{t:s[1]}]}};
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const LV=[
+{n:'المستوى الأول: تمييز الهمزة',d:'سهل — اختر الكلمة التي فيها الهمزة المطلوبة',mk:()=>shuf(['A','O','Y','S','A','O','Y','S']).map(mkFind)},
+{n:'المستوى الثاني: التصنيف والتحليل',d:'متوسط — حدّد شكل الهمزة وحلّل الكلمات إلى حروف',mk:()=>shuf([...rep(4,mkClass),...rep(4,mkAn)])},
+{n:'المستوى الثالث: الكلمة المختلفة',d:'متقدم — اكتشف الكلمة المختلفة مع أسئلة متنوعة',mk:()=>shuf([...rep(4,mkOdd),...rep(2,mkClass),...rep(2,mkAn)])}];
+const N=8,TOT=3*N;
+let st='menu',lvl=0,qs=[],qi=0,q=null,sc=0,gap=3,corr=0,streak=0,tm=0,srow=0,trail=[],sh={r:0,l:1},cam=0,wg=3.2,wl=1,arc=0,jt=0,jl0=1,jl=1,pt=0,hl=-1,ac=null,mute=0;
+const P=[],PU=[];
+function tn(f,d,ty='sine',v=.14,t0=0,f2){if(mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+t0;o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
+const sGood=()=>[660,880,1175].forEach((f,i)=>tn(f,.18,'triangle',.16,i*.08));
+const sBad=()=>{tn(300,.35,'sawtooth',.14,0,80);tn(500,.2,'sine',.1,0,150)};
+const sUp=()=>[523,659,784,1047].forEach((f,i)=>tn(f,.2,'triangle',.15,i*.1));
+function show(h,b,cb){$('card').innerHTML=h+'<button class="btn" id="ob">'+b+'</button>';$('ov').classList.remove('h');const o=$('ob');o.onclick=()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();$('ov').classList.add('h');cb()};o.focus()}
+function hud(){$('sc').textContent='النقاط: '+sc;$('lv').textContent='المستوى '+(lvl+1);$('qn').textContent='السؤال '+Math.min(lvl*N+qi+1,TOT)+' / '+TOT;
+const s=Math.floor(tm);$('tm').textContent='الوقت: '+String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('lf').textContent='♥'.repeat(gap)+'♡'.repeat(3-gap)}
+function newGame(){used.clear();sc=0;gap=3;wg=3.2;corr=0;streak=0;tm=0;srow=0;trail=[];sh={r:0,l:1};cam=0;startLevel(0)}
+function startLevel(l){lvl=l;qs=LV[l].mk();qi=0;st='intro';q=null;$('qp').style.visibility='hidden';hud();
+show(`<h1>${LV[l].n}</h1><p>${LV[l].d}</p><p>${N} أسئلة — اقفز على الحجر الصحيح قبل أن يصل الذئب!</p>`,'انطلق!',nextQ)}
+function nextQ(){if(qi>=N){if(lvl<2){sUp();startLevel(lvl+1)}else end(1);return}
+q=qs[qi];q.o=shuf(q.o);hl=-1;$('qt').textContent=q.t;const w=$('qw');w.textContent=q.w;w.className=q.w.length>16?'sm':'';w.style.display=q.w?'':'none';$('qp').style.visibility='visible';st='play';hud()}
+const D=()=>H*.2,Y0=()=>H*.7,LW=()=>Math.min(W*.3,230),lx=i=>W/2+(i-1)*LW(),sY=r=>Y0()-(r-cam)*D();
+function choose(i){if(st!='play'||!q)return;const o=q.o[i];
+if(o.ok){st='jump';jt=0;jl0=sh.l;jl=i}
+else{gap--;streak=0;sBad();o.sink=.001;st='fb';hud();splash(lx(i),sY(srow+1));
+const win=gap<=0;show(`<h1 class="bad">${win?'أمسك الذئب بالخروف!':'سقط الخروف في الماء!'}</h1><p>الإجابة الصحيحة: <b style="color:#b45309">${q.ans}</b></p><p>${q.exp}</p><p>${win?'':'اقترب الذئب! المحاولات المتبقية: '+gap}</p>`,'متابعة',()=>{if(gap<=0)end(0);else{qi++;nextQ()}})}}
+function end(win){st='end';q=null;$('qp').style.visibility='hidden';hud();const r=corr/TOT,n=r>=.85?3:r>=.55?2:r>=.25?1:0,
+t=corr>=22?'بطل الهمزة! 🏆':corr>=17?'ممتاز!':corr>=11?'جيد جداً':'حاول مرة أخرى، ستتحسن!';
+show(`<h1 ${win?'':'class="bad"'}>${win?'نجا الخروف! 🐑':'انتهت المحاولات'}</h1><div class="st">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><p><b>${t}</b></p><p>النقاط: ${sc}</p><p>الإجابات الصحيحة: ${corr} من ${TOT}</p><p>${$('tm').textContent}</p>`,'العب مرة أخرى',newGame)}
+function splash(X,Y){for(let i=0;i<26;i++){const a=Math.random()*6.28,v=60+Math.random()*200;P.push({x:X,y:Y,vx:Math.cos(a)*v,vy:-Math.abs(Math.sin(a))*v-80,l:1,c:'#e0f2fe'})}}
+function spark(X,Y){for(let i=0;i<36;i++){const a=Math.random()*6.28,v=80+Math.random()*240;P.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,l:1,c:Math.random()<.5?'#fbbf24':'#fff'})}}
+cv.addEventListener('pointerdown',e=>{if(st!='play')return;const d=[0,1,2].map(i=>Math.abs(e.clientX-lx(i)));choose(d.indexOf(Math.min(...d)))});
+addEventListener('keydown',e=>{const k=e.key;if(st!='play')return;if(k=='ArrowLeft'||k=='ArrowRight'){hl=hl<0?1:Math.max(0,Math.min(2,hl+(k=='ArrowLeft'?-1:1)));e.preventDefault()}else if((k=='Enter'||k==' ')&&hl>=0){choose(hl);e.preventDefault()}});
+$('mu').onclick=()=>{mute=!mute;$('mu').textContent=mute?'🔇':'🔊'};
+let last=0,T=0;
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;T=t/1000;upd(dt);draw(T)}
+function upd(dt){
+if(st=='play'||st=='jump'||st=='pass'||st=='fb'){const s=Math.floor(tm);if(st!='fb')tm+=dt;if(Math.floor(tm)!=s)hud()}
+if(st=='jump'){jt+=dt/.65;const u=Math.min(1,jt),e=u*u*(3-2*u);sh.r=srow+e;sh.l=jl0+(jl-jl0)*e;arc=Math.sin(Math.PI*u)*.55;
+if(u>=1){arc=0;srow++;trail[srow]=jl;sh.r=srow;sh.l=jl;const b=100+Math.min(streak,5)*20;sc+=b;streak++;corr++;qi++;sGood();spark(lx(jl),sY(srow));PU.push({t:'+'+b,x:lx(jl),y:sY(srow)-90,l:1});st='pass';pt=.7;hud()}}
+if(st=='pass'){pt-=dt;if(pt<=0)nextQ()}
+cam+=(sh.r-cam)*Math.min(1,dt*4);wg+=(gap-wg)*Math.min(1,dt*2.5);wl+=(sh.l-wl)*Math.min(1,dt*2);
+if(q)q.o.forEach(o=>{if(o.sink)o.sink+=dt});
+P.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.l-=dt*1.3});PU.forEach(u=>{u.y-=50*dt;u.l-=dt*.9});
+for(let i=P.length;i--;)if(P[i].l<=0)P.splice(i,1);for(let i=PU.length;i--;)if(PU[i].l<=0)PU.splice(i,1)}
+function stone(X,Y,rx,ry,al,lab,sub,ring){x.save();x.globalAlpha=al;x.fillStyle='rgba(0,40,60,.35)';x.beginPath();x.ellipse(X,Y+ry*.35,rx,ry,0,0,6.3);x.fill();
+const g=x.createLinearGradient(0,Y-ry,0,Y+ry);g.addColorStop(0,'#f1f5f9');g.addColorStop(1,'#94a3b8');x.fillStyle=g;x.strokeStyle=ring?'#fbbf24':'#64748b';x.lineWidth=ring?5:3;x.beginPath();x.ellipse(X,Y,rx,ry,0,0,6.3);x.fill();x.stroke();
+if(lab){x.fillStyle='#0f172a';let m=Math.min(ry*(sub?.95:1.05),rx*.55);const f=s=>x.font='800 '+s+'px Cairo,Tahoma,sans-serif';f(m);const w=x.measureText(lab).width;if(w>rx*1.7)m*=rx*1.7/w;f(Math.max(11,m));x.fillText(lab,X,Y-(sub?ry*.2:0));
+if(sub){x.font='600 '+Math.max(10,ry*.36)+'px Cairo,Tahoma,sans-serif';x.fillStyle='#334155';x.fillText(sub,X,Y+ry*.5)}}x.restore()}
+function sheep(X,Y,s,t){x.save();x.translate(X,Y+Math.sin(t*5)*2);x.scale(s,s);
+x.fillStyle='#1f2937';[-16,16].forEach(l=>x.fillRect(l-4,-10,8,18));
+x.fillStyle='#fff';x.strokeStyle='#cbd5e1';x.lineWidth=2;[[-26,-34,20],[26,-34,20],[0,-44,24],[-14,-22,22],[14,-22,22]].forEach(c=>{x.beginPath();x.arc(c[0],c[1],c[2],0,6.3);x.fill();x.stroke()});
+x.fillStyle='#1f2937';x.beginPath();x.ellipse(0,-28,16,18,0,0,6.3);x.fill();[-18,18].forEach(e=>{x.beginPath();x.ellipse(e,-30,7,4,e<0?.4:-.4,0,6.3);x.fill()});
+x.fillStyle='#fff';[-6,6].forEach(e=>{x.beginPath();x.arc(e,-32,3.5,0,6.3);x.fill()});x.fillStyle='#000';[-6,6].forEach(e=>{x.beginPath();x.arc(e,-32,1.6,0,6.3);x.fill()});x.restore()}
+function wolf(X,Y,s,t,near){x.save();x.translate(X+(near?Math.sin(t*30)*2:0),Y);x.scale(s,s);
+x.fillStyle='#6b7280';x.beginPath();x.ellipse(0,-20,34,30,0,0,6.3);x.fill();
+x.beginPath();x.moveTo(-30,-42);x.lineTo(-26,-78);x.lineTo(-8,-52);x.moveTo(30,-42);x.lineTo(26,-78);x.lineTo(8,-52);x.fill();
+x.fillStyle='#4b5563';x.beginPath();x.ellipse(0,-34,30,26,0,0,6.3);x.fill();x.fillStyle='#e5e7eb';x.beginPath();x.ellipse(0,-22,17,13,0,0,6.3);x.fill();
+x.fillStyle='#111';x.beginPath();x.ellipse(0,-30,6,4,0,0,6.3);x.fill();
+x.fillStyle='#ef4444';[-12,12].forEach(e=>{x.beginPath();x.ellipse(e,-44,5,4,e<0?.4:-.4,0,6.3);x.fill()});
+x.fillStyle='#fff';[-8,0,8].forEach(e=>{x.beginPath();x.moveTo(e-3,-16);x.lineTo(e+3,-16);x.lineTo(e,-8);x.fill()});x.restore()}
+function draw(t){
+x.setTransform(DPR,0,0,DPR,0,0);x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.globalAlpha=1;
+const d=D(),rx=LW()*.47,ry=rx*.42,sc2=Math.max(.7,Math.min(1.3,H/620));
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7dd3fc');g.addColorStop(1,'#0e7490');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=2;for(let i=0;i<14;i++){const y=((i*H/12+cam*d*.6)%(H+20));x.beginPath();for(let X=0;X<=W;X+=16){const Y=y+Math.sin(X*.02+t*1.5+i)*4;X?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}
+const yb=sY(0)+d*.3;x.fillStyle='#16a34a';x.fillRect(0,yb,W,H);x.fillStyle='#4ade80';x.fillRect(0,yb,W,10);
+const ye=sY(TOT+1)+d*.3;if(ye>0){x.fillStyle='#16a34a';x.fillRect(0,0,W,ye);x.fillStyle='#4ade80';x.fillRect(0,ye-10,W,10)}
+for(let r=Math.max(1,srow-1);r<=srow+3&&r<=TOT;r++){const Y=sY(r);
+if(r<=srow){if(trail[r]!=null)stone(lx(trail[r]),Y,rx,ry,1)}
+else if(r==srow+1&&q&&(st=='play'||st=='jump'||st=='fb')){q.o.forEach((o,i)=>{const sk=o.sink?Math.max(0,1-o.sink*1.5):1;if(sk>0)stone(lx(i),Y+(1-sk)*ry,rx*(.6+.4*sk),ry*(.6+.4*sk),sk,o.t,o.sub,st=='play'&&hl==i)})}
+else if(r>srow+1)[0,1,2].forEach(i=>stone(lx(i),Y,rx,ry,.3))}
+const X=lx(sh.l),Ys=sY(sh.r)-arc*d;
+const wy=Ys+wg*H*.09;wolf(lx(wl),Math.min(H*1.02,wy),sc2,t,wg<1.6);
+if(srow==0&&trail[0]==null)stone(lx(1),sY(0),rx,ry,1);
+sheep(X,Ys+ry*.2,sc2,t);
+P.forEach(p=>{x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,3+3*p.l,0,6.3);x.fill()});
+PU.forEach(u=>{x.globalAlpha=Math.max(0,u.l);x.fillStyle='#fbbf24';x.strokeStyle='#92400e';x.lineWidth=4;x.font='800 '+Math.max(28,H*.055)+'px Cairo,Tahoma,sans-serif';x.strokeText(u.t,u.x,u.y);x.fillText(u.t,u.x,u.y)});
+x.globalAlpha=1;if(gap==1&&st!='end'){x.fillStyle='rgba(239,68,68,'+(.12+.08*Math.sin(t*6))+')';x.fillRect(0,0,W,H)}}
+$('qp').style.visibility='hidden';hud();
+show('<h1>أنقذ الخروف 🐑</h1><p>الذئب يطارد الخروف! اقفز على الحجر الذي عليه الإجابة الصحيحة لتعبر النهر.</p><p>اضغط على الحجر، أو استخدم الأسهم ثم Enter.</p><p>كل إجابة خاطئة تُقرّب الذئب خطوة. لديك 3 محاولات و3 مستويات.</p>','ابدأ العبور',newGame);
+requestAnimationFrame(loop);
+</script></body></html>
