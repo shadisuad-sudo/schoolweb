@@ -858,7 +858,7 @@ export default function GameEngine({ lesson }) {
     case "choice":
       return <ChoiceGame lesson={lesson} />;
     case "interactive_story":
-      return <InteractiveStory lesson={lesson} />;
+      return <InteractiveStory key={lesson.id} lesson={lesson} />;
     case "build_city":
     case "build_city_large":
     case "place_value_blocks":

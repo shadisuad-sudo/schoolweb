@@ -6,6 +6,7 @@ import gradeTwoCurriculum from "../../../data/curriculum/g2-math.json";
 import gradeThreeCurriculum from "../../../data/curriculum/g3-math.json";
 import gradeFourCurriculum from "../../../data/curriculum/g4-math.json";
 import gradeOneArabicCurriculum from "../../../data/curriculum/g1-arabic.json";
+import gradeTwoArabicCurriculum from "../../../data/curriculum/g2-arabic.json";
 import gradeThreeArabicCurriculum from "../../../data/curriculum/g3-arabic.json";
 import gradeFourArabicCurriculum from "../../../data/curriculum/g4-arabic.json";
 import GameEngine from "./GameEngine.jsx";
@@ -18,6 +19,7 @@ const curricula = {
 };
 const arabicCurricula = {
   1: gradeOneArabicCurriculum,
+  2: gradeTwoArabicCurriculum,
   3: gradeThreeArabicCurriculum,
   4: gradeFourArabicCurriculum,
 };
