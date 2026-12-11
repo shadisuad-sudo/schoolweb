@@ -5,6 +5,7 @@ import gradeOneCurriculum from "../../../data/curriculum/g1-math.json";
 import gradeTwoCurriculum from "../../../data/curriculum/g2-math.json";
 import gradeThreeCurriculum from "../../../data/curriculum/g3-math.json";
 import gradeFourCurriculum from "../../../data/curriculum/g4-math.json";
+import gradeOneArabicCurriculum from "../../../data/curriculum/g1-arabic.json";
 import GameEngine from "./GameEngine.jsx";
 
 const curricula = {
@@ -128,9 +129,12 @@ export default function LessonViewer() {
   const { lessonId = "u1-l1" } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const subjectParam = searchParams.get("subject") || "math";
+  const subject = subjectParam === "arabic" ? "arabic" : "math";
   const gradeParam = Number(searchParams.get("grade") || "1");
-  const grade = Object.hasOwn(curricula, gradeParam) ? gradeParam : 1;
-  const curriculum = curricula[grade];
+  const grade = subject === "arabic" ? 1 : Object.hasOwn(curricula, gradeParam) ? gradeParam : 1;
+  const curriculum = subject === "arabic" ? gradeOneArabicCurriculum : curricula[grade];
+  const subjectName = subject === "arabic" ? "اللغة العربية" : "رياضيات";
   const [sectionState, setSectionState] = useState({ lessonId: "u1-l1", section: "game" });
   const units = useMemo(() => getUnits(curriculum), [curriculum]);
   const allLessons = useMemo(() => getLessons(curriculum), [curriculum]);
@@ -139,22 +143,25 @@ export default function LessonViewer() {
   const unit = units.find((item) => item.id === lesson.unitId);
   const activeSection = sectionState.lessonId === lesson.id ? sectionState.section : "game";
   const setActiveSection = (section) => setSectionState({ lessonId: lesson.id, section });
-  const lessonPath = (id, selectedGrade = grade) => `/lesson/${id}?grade=${selectedGrade}`;
+  const lessonPath = (id, selectedGrade = grade, selectedSubject = subject) => {
+    const subjectQuery = selectedSubject === "arabic" ? "&subject=arabic" : "";
+    return `/lesson/${id}?grade=${selectedGrade}${subjectQuery}`;
+  };
   const changeGrade = (event) => {
     const selectedGrade = Number(event.target.value);
     const firstLesson = getLessons(curricula[selectedGrade])[0];
-    if (firstLesson) navigate(lessonPath(firstLesson.id, selectedGrade));
+    if (firstLesson) navigate(lessonPath(firstLesson.id, selectedGrade, "math"));
   };
 
   useEffect(() => {
-    document.title = `رياضيات الصف ${gradeNames[grade]} | رحلة التعلّم`;
-  }, [grade]);
+    document.title = `${subjectName} الصف ${gradeNames[grade]} | رحلة التعلّم`;
+  }, [grade, subjectName]);
 
   useEffect(() => {
-    if (lessonId !== lesson.id) {
+    if (lessonId !== lesson.id || gradeParam !== grade || subjectParam !== subject) {
       navigate(lessonPath(lesson.id), { replace: true });
     }
-  }, [grade, lesson.id, lessonId, navigate]);
+  }, [grade, gradeParam, lesson.id, lessonId, navigate, subject, subjectParam]);
 
   const changeLesson = (event) => navigate(lessonPath(event.target.value));
   const moveLesson = (offset) => {
@@ -168,13 +175,17 @@ export default function LessonViewer() {
         <Link className="brand-mark" to={lessonPath(allLessons[0]?.id || lesson.id)} aria-label="العودة لأول درس في الصف">🌱</Link>
         <div className="brand-copy">
           <span>رحلة التعلّم</span>
-          <strong>رياضيات الصف {gradeNames[grade]}</strong>
+          <strong>{subjectName} الصف {gradeNames[grade]}</strong>
         </div>
-        <select className="grade-pill grade-selector" aria-label="اختر الصف" value={grade} onChange={changeGrade}>
-          {[1, 2, 3, 4].map((gradeOption) => (
-            <option key={gradeOption} value={gradeOption}>الصف {gradeOption}</option>
-          ))}
-        </select>
+        {subject === "math" ? (
+          <select className="grade-pill grade-selector" aria-label="اختر الصف" value={grade} onChange={changeGrade}>
+            {[1, 2, 3, 4].map((gradeOption) => (
+              <option key={gradeOption} value={gradeOption}>الصف {gradeOption}</option>
+            ))}
+          </select>
+        ) : (
+          <span className="grade-pill">الصف الأول</span>
+        )}
       </header>
 
       <div className="lesson-progress" aria-label={`الدرس ${currentIndex + 1} من ${allLessons.length}`}>
