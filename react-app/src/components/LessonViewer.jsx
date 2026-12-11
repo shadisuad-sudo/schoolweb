@@ -17,8 +17,7 @@ const sections = [
   { id: "warmup", label: "التهيئة", icon: "🎬" },
   { id: "objectives", label: "الأهداف", icon: "🎯" },
   { id: "video", label: "الفيديو", icon: "📺" },
-  { id: "play", label: "العب", icon: "🎮" },
-  { id: "game", label: "اللعبة", icon: "🎮" },
+  { id: "game", label: "اللعبة التفاعلية", icon: "🎮" },
   { id: "presentation", label: "عرض تقديمي", icon: "📊" },
   { id: "assessment", label: "تحقق", icon: "🌟" },
   { id: "worksheet", label: "الورقة", icon: "📝" },
@@ -280,59 +279,40 @@ function AssessmentSection({ questions = [] }) {
   );
 }
 
-function GameSection({ lesson, subject }) {
-  const gameFileUrl = getSafeGameFileUrl(lesson.gameFileUrl);
-  if (gameFileUrl) {
-    return (
-      <div className="external-game-card uploaded-game-card">
-        <div className="external-game-heading">
-          <span className="game-sparkle" aria-hidden="true">🎮</span>
-          <div>
-            <p className="eyebrow">لعبة HTML مرفوعة</p>
-            <h2>{lesson.gameFileName || lesson.title}</h2>
-          </div>
-        </div>
-        <iframe
-          className="uploaded-game-frame"
-          src={gameFileUrl}
-          title={lesson.gameFileName || `لعبة ${lesson.title}`}
-          sandbox="allow-scripts allow-forms"
-          referrerPolicy="no-referrer"
-          loading="lazy"
-        />
-      </div>
-    );
-  }
-
-  const externalGameUrl = getSafeExternalUrl(lesson.externalGameUrl);
-  if (!externalGameUrl) return <GameEngine lesson={lesson} subject={subject} />;
-
-  return (
-    <div className="external-game-card">
-      <div className="external-game-heading">
-        <span className="game-sparkle" aria-hidden="true">🎮</span>
-        <div>
-          <p className="eyebrow">نشاط تفاعلي خارجي</p>
-          <h2>{lesson.title}</h2>
-        </div>
-      </div>
-      <p className="external-game-description">افتح اللعبة في تبويب جديد للبدء بالنشاط التفاعلي.</p>
-      <a
-        className="primary-button external-game-open"
-        href={externalGameUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        افتح اللعبة
-      </a>
-    </div>
-  );
-}
-
 function PlaySection({ lesson }) {
   const gameFileUrl = getSafeGameFileUrl(lesson.gameFileUrl);
   const externalGameUrl = getSafeExternalUrl(lesson.externalGameUrl);
   const source = gameFileUrl || externalGameUrl;
+  const [loadedGame, setLoadedGame] = useState({ url: "", html: "", error: "" });
+
+  useEffect(() => {
+    if (!gameFileUrl) return undefined;
+
+    let active = true;
+    async function loadGame() {
+      try {
+        const response = await fetch(gameFileUrl);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const html = await response.text();
+        if (active) setLoadedGame({ url: gameFileUrl, html, error: "" });
+      } catch (error) {
+        if (active) {
+          const message = error instanceof Error ? error.message : "خطأ غير معروف";
+          setLoadedGame({ url: gameFileUrl, html: "", error: `تعذر تحميل لعبة HTML: ${message}` });
+        }
+      }
+    }
+
+    loadGame();
+    return () => {
+      active = false;
+    };
+  }, [gameFileUrl]);
+
+  const gameLoaded = loadedGame.url === gameFileUrl;
+  const loadError = gameLoaded ? loadedGame.error : "";
+  const isLoading = Boolean(gameFileUrl) && !gameLoaded;
+
   if (!source) return null;
 
   return (
@@ -344,19 +324,32 @@ function PlaySection({ lesson }) {
           <h2>{lesson.gameFileName || lesson.title}</h2>
         </div>
       </div>
-      <iframe
-        className="uploaded-game-frame"
-        src={source}
-        title={lesson.gameFileName || `لعبة ${lesson.title}`}
-        sandbox="allow-scripts allow-forms allow-popups"
-        referrerPolicy="no-referrer"
-        loading="lazy"
-      />
+      {isLoading && <p role="status">جارٍ تحميل اللعبة...</p>}
+      {loadError && <p className="admin-feedback is-error" role="alert">{loadError}</p>}
+      {!isLoading && !loadError && (
+        <iframe
+          className="uploaded-game-frame"
+          src={gameFileUrl ? undefined : source}
+          srcDoc={gameFileUrl ? loadedGame.html : undefined}
+          title={lesson.gameFileName || `لعبة ${lesson.title}`}
+          sandbox="allow-scripts allow-forms allow-popups"
+          referrerPolicy="no-referrer"
+          loading="lazy"
+        />
+      )}
       <a className="media-open-link" href={source} target="_blank" rel="noopener noreferrer">
         إذا لم تعمل اللعبة داخل الصفحة، افتحها في نافذة جديدة
       </a>
     </div>
   );
+}
+
+function InteractiveGameSection({ lesson, subject }) {
+  const hasUploadedGame = Boolean(getSafeGameFileUrl(lesson.gameFileUrl));
+  const hasExternalGame = Boolean(getSafeExternalUrl(lesson.externalGameUrl));
+  if (hasUploadedGame || hasExternalGame) return <PlaySection lesson={lesson} />;
+  if (lesson.game || lesson.gameType) return <GameEngine lesson={lesson} subject={subject} />;
+  return null;
 }
 
 function PresentationSection({ lesson }) {
@@ -425,10 +418,8 @@ function SectionContent({ active, lesson, subject }) {
       );
     case "video":
       return <VideoSection lesson={lesson} />;
-    case "play":
-      return <PlaySection lesson={lesson} />;
     case "game":
-      return <GameSection lesson={lesson} subject={subject} />;
+      return <InteractiveGameSection lesson={lesson} subject={subject} />;
     case "presentation":
       return <PresentationSection lesson={lesson} />;
     case "assessment":
@@ -491,7 +482,7 @@ export default function LessonViewer() {
   const lessonKey = `${grade}-${subject}-${lesson.id}`;
   const unit = units.find((item) => item.id === lesson.unitId);
   const lessonSections = sections.filter((section) => (
-    (section.id !== "play" || getSafeGameFileUrl(lessonWithMedia.gameFileUrl) || getSafeExternalUrl(lessonWithMedia.externalGameUrl))
+    (section.id !== "game" || getSafeGameFileUrl(lessonWithMedia.gameFileUrl) || getSafeExternalUrl(lessonWithMedia.externalGameUrl) || lessonWithMedia.game || lessonWithMedia.gameType)
     && (section.id !== "presentation" || getSafePresentationUrl(lessonWithMedia.presentationUrl))
   ));
   const requestedSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";
