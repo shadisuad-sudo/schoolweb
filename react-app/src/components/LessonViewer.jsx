@@ -258,13 +258,25 @@ function AssessmentSection({ questions = [] }) {
           >
             <label htmlFor={`answer-${index}`}>{question.question}</label>
             <div className="assessment-entry">
-              <input
-                id={`answer-${index}`}
-                value={answers[index] || ""}
-                onChange={(event) => setAnswers((current) => ({ ...current, [index]: event.target.value }))}
-                placeholder="اكتب إجابتك"
-                autoComplete="off"
-              />
+              {question.options?.length ? (
+                <select
+                  id={`answer-${index}`}
+                  value={answers[index] || ""}
+                  onChange={(event) => setAnswers((current) => ({ ...current, [index]: event.target.value }))}
+                  required
+                >
+                  <option value="" disabled>اختر الإجابة</option>
+                  {question.options.map((option) => <option key={option} value={option}>{option}</option>)}
+                </select>
+              ) : (
+                <input
+                  id={`answer-${index}`}
+                  value={answers[index] || ""}
+                  onChange={(event) => setAnswers((current) => ({ ...current, [index]: event.target.value }))}
+                  placeholder="اكتب إجابتك"
+                  autoComplete="off"
+                />
+              )}
               <button type="submit" className="primary-button">تحقق</button>
             </div>
             {result !== undefined && (

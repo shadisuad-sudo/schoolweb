@@ -376,7 +376,7 @@
 .assessment-card { display: grid; gap: 12px; }
 .assessment-card label { font-size: 15px; font-weight: 800; line-height: 1.6; }
 .assessment-entry { display: flex; gap: 8px; }
-.assessment-entry input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid #dbe3d3; border-radius: 12px; background: #fff; }
+.assessment-entry input,.assessment-entry select { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid #dbe3d3; border-radius: 12px; background: #fff; }
 .assessment-result { margin: 0; font-size: 13px; font-weight: 800; }
 .assessment-result.correct { color: var(--green-deep); }
 .assessment-result.retry { color: #a66c3a; }

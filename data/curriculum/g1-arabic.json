@@ -2,13 +2,130 @@
   "grade": 1,
   "subject": "arabic",
   "title": "اللغة العربية للصف الأول",
-  "totalLessons": 33,
+  "totalLessons": 34,
   "units": [
     {
       "id": "u1-arabic",
       "title": "دروس الحروف - الفصل الأول",
       "semester": "first",
       "lessons": [
+        {
+          "id": "u1-arabic-alif",
+          "title": "حرف الألف",
+          "objectives": [
+            "أتعرف شكل حرف الألف (أ)",
+            "أميز حرف الألف في بداية الكلمات",
+            "أقرأ كلمة تبدأ بحرف الألف"
+          ],
+          "video": {
+            "title": "حرف الألف",
+            "type": "placeholder"
+          },
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة حرف الألف",
+            "prompt": "ساعد الأصدقاء على اكتشاف حرف الألف وقراءة كلمة تبدأ به.",
+            "startSceneId": "start",
+            "scenes": [
+              {
+                "id": "start",
+                "title": "بطاقة أسد",
+                "illustration": "🦁🌳🔎",
+                "imageDescription": "الأصدقاء يكتشفون كلمة أسد في الحديقة",
+                "text": "في الحديقة، وجد الأصدقاء بطاقة عليها كلمة «أسد». أرادوا معرفة أول حرف فيها.",
+                "question": "ما الكلمة التي وجدوها على البطاقة؟",
+                "choices": [
+                  {
+                    "id": "find-word",
+                    "label": "أسد",
+                    "nextSceneId": "listen",
+                    "feedback": "أحسنت! الكلمة على البطاقة هي «أسد»."
+                  },
+                  {
+                    "id": "look-again",
+                    "label": "بطة",
+                    "nextSceneId": "listen",
+                    "feedback": "انظر إلى البطاقة مرة أخرى؛ مكتوب عليها «أسد»."
+                  }
+                ]
+              },
+              {
+                "id": "listen",
+                "title": "نسمع صوت الألف",
+                "illustration": "🦁👂✨",
+                "imageDescription": "الأصدقاء ينطقون كلمة أسد ببطء",
+                "text": "نطق الأصدقاء «أسد» ببطء، وسمعوا صوت الألف في البداية.",
+                "question": "أي صوت سمعه الأصدقاء في بداية الكلمة؟",
+                "choices": [
+                  {
+                    "id": "hear-alif",
+                    "label": "صوت الألف",
+                    "nextSceneId": "choose-letter",
+                    "feedback": "صحيح! نسمع صوت الألف في بداية «أسد»."
+                  },
+                  {
+                    "id": "hear-ba",
+                    "label": "صوت الباء",
+                    "nextSceneId": "choose-letter",
+                    "feedback": "لننطق «أسد» ببطء ونستمع إلى صوتها الأول."
+                  }
+                ]
+              },
+              {
+                "id": "choose-letter",
+                "title": "نختار الحرف الأول",
+                "illustration": "أ ب ت 🔤",
+                "imageDescription": "حروف الألف والباء والتاء للاختيار بينها",
+                "text": "تأمل الأصدقاء الحروف أ، ب، ت، ثم بحثوا عن الحرف الذي تبدأ به كلمة «أسد».",
+                "question": "اختر الحرف الأول في كلمة «أسد».",
+                "choices": [
+                  {
+                    "id": "alif",
+                    "label": "أ",
+                    "nextSceneId": "ending",
+                    "feedback": "أحسنت! تبدأ كلمة «أسد» بحرف الألف."
+                  },
+                  {
+                    "id": "ba",
+                    "label": "ب",
+                    "nextSceneId": "ending",
+                    "feedback": "حاول مرة أخرى: استمع إلى الصوت الأول في «أسد»."
+                  },
+                  {
+                    "id": "ta",
+                    "label": "ت",
+                    "nextSceneId": "ending",
+                    "feedback": "حاول مرة أخرى: استمع إلى الصوت الأول في «أسد»."
+                  }
+                ]
+              },
+              {
+                "id": "ending",
+                "title": "أحسنت!",
+                "illustration": "🦁⭐🎉",
+                "imageDescription": "الأصدقاء يحتفلون باكتشاف حرف الألف",
+                "text": "أحسنت! تعرفت إلى حرف الألف.",
+                "isEnding": true,
+                "reward": "أحسنت! تعرفت إلى حرف الألف."
+              }
+            ]
+          },
+          "assessment": [
+            {
+              "question": "ما الكلمة التي تبدأ بحرف الألف؟",
+              "options": [
+                "أسد",
+                "بطة",
+                "تفاح"
+              ],
+              "correct": "أسد"
+            }
+          ],
+          "worksheet": {
+            "title": "اكتب حرف الألف وارسم كلمة «أسد».",
+            "printable": true
+          }
+        },
         {
           "id": "u1-arabic-l3",
           "title": "حرف الباء",
