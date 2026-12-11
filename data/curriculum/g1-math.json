@@ -2441,39 +2441,47 @@
           "id": "u7-l1",
           "title": "العدد التالي",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "market",
           "themeB": "space",
           "objectives": [
-            "سنتعرف على العدد التالي",
-            "سنعد أشياء تمثل العدد التالي",
-            "سنكتب رمز العدد التالي"
+            "سنتعرف على العدد الذي يأتي بعد 15",
+            "سنعد للأمام من 15 إلى 16"
           ],
           "video": {
             "title": "فيديو: العدد التالي في حياتنا",
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد التالي",
-            "type": "cards"
+            "title": "طابق العدد مع التالي",
+            "type": "matching",
+            "prompt": "طابق كل عدد مع العدد الذي يأتي بعده.",
+            "leftLabel": "العدد",
+            "rightLabel": "التالي",
+            "pairs": [
+              {
+                "left": "15",
+                "right": "16"
+              },
+              {
+                "left": "12",
+                "right": "13"
+              },
+              {
+                "left": "18",
+                "right": "19"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "كم شيئًا في الصورة؟",
+              "question": "ما العدد التالي لـ 15؟",
               "options": [
-                "قليل",
-                "العدد نفسه",
-                "أكثر"
+                "15",
+                "16",
+                "17"
               ],
-              "correct": "العدد نفسه"
-            },
-            {
-              "question": "أين رمز العدد التالي؟",
-              "options": [
-                "البطاقة الأولى",
-                "البطاقة الثانية",
-                "البطاقة الثالثة"
-              ],
-              "correct": "البطاقة الثانية"
+              "correct": "16"
             }
           ],
           "worksheet": {
@@ -2508,39 +2516,47 @@
           "id": "u7-l2",
           "title": "العدد السابق",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "market",
           "themeB": "space",
           "objectives": [
-            "سنتعرف على العدد السابق",
-            "سنعد أشياء تمثل العدد السابق",
-            "سنكتب رمز العدد السابق"
+            "سنتعرف على العدد السابق للعدد 18",
+            "سنعد للخلف حتى نصل إلى 17"
           ],
           "video": {
             "title": "فيديو: العدد السابق في حياتنا",
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد السابق",
-            "type": "cards"
+            "title": "طابق العدد مع العدد السابق",
+            "type": "matching",
+            "prompt": "طابق كل عدد مع العدد الذي يسبقه.",
+            "leftLabel": "العدد",
+            "rightLabel": "السابق",
+            "pairs": [
+              {
+                "left": "18",
+                "right": "17"
+              },
+              {
+                "left": "15",
+                "right": "14"
+              },
+              {
+                "left": "12",
+                "right": "11"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "كم شيئًا في الصورة؟",
+              "question": "ما العدد السابق لـ 18؟",
               "options": [
-                "قليل",
-                "العدد نفسه",
-                "أكثر"
+                "16",
+                "17",
+                "18"
               ],
-              "correct": "العدد نفسه"
-            },
-            {
-              "question": "أين رمز العدد السابق؟",
-              "options": [
-                "البطاقة الأولى",
-                "البطاقة الثانية",
-                "البطاقة الثالثة"
-              ],
-              "correct": "البطاقة الثانية"
+              "correct": "17"
             }
           ],
           "worksheet": {
@@ -2575,39 +2591,42 @@
           "id": "u7-l3",
           "title": "المقارنة بين عددين",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "market",
           "themeB": "space",
           "objectives": [
-            "سنقارن بين مجموعتين",
-            "سنحدد الأكثر والأقل",
-            "سنستخدم علامة المقارنة"
+            "سنقارن عددين حتى 20",
+            "سنحدد العدد الأكبر"
           ],
           "video": {
             "title": "فيديو: أيهما المجموعة الأكبر؟",
             "type": "placeholder"
           },
           "game": {
-            "title": "ضع علامة الأكبر",
-            "type": "cards"
+            "title": "طابق العدد مع وصفه",
+            "type": "matching",
+            "prompt": "طابق العدد مع وصفه في المقارنة بين 14 و17.",
+            "leftLabel": "العدد",
+            "rightLabel": "الوصف",
+            "pairs": [
+              {
+                "left": "14",
+                "right": "الأصغر"
+              },
+              {
+                "left": "17",
+                "right": "الأكبر"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "أيهما أكبر؟",
+              "question": "أيهما أكبر: 14 أم 17؟",
               "options": [
-                "ثلاثة",
-                "خمسة",
-                "متساويتان"
+                "14",
+                "17"
               ],
-              "correct": "خمسة"
-            },
-            {
-              "question": "أيهما أقل؟",
-              "options": [
-                "2",
-                "4",
-                "متساويان"
-              ],
-              "correct": "2"
+              "correct": "17"
             }
           ],
           "worksheet": {
@@ -2641,6 +2660,7 @@
         {
           "id": "u7-l4",
           "isGoldStandard": false,
+          "gameType": "sorting",
           "themeA": "market",
           "themeB": "space",
           "character": "new",
@@ -2668,36 +2688,37 @@
           ],
           "title": "الترتيب التصاعدي",
           "objectives": [
-            "سنرتب الأعداد بالاتجاه الصحيح",
-            "سنكمل سلسلة الأعداد",
-            "سنقرأ الترتيب"
+            "سنرتب الأعداد تصاعديًا",
+            "سنبدأ بالعدد الأصغر وننتهي بالأكبر"
           ],
           "video": {
             "title": "فيديو: سلم الأعداد",
             "type": "placeholder"
           },
           "game": {
-            "title": "رتب البطاقات",
-            "type": "cards"
+            "title": "رتّب الأعداد تصاعديًا",
+            "type": "sorting",
+            "prompt": "رتّب الأعداد من الأصغر إلى الأكبر.",
+            "items": [
+              "12",
+              "10",
+              "11"
+            ],
+            "order": [
+              "10",
+              "11",
+              "12"
+            ]
           },
           "assessment": [
             {
-              "question": "أي ترتيب صحيح؟",
+              "question": "رتب تصاعدياً: 12، 10، 11",
               "options": [
-                "1،2،3",
-                "3،2،1",
-                "2،1،3"
+                "10، 11، 12",
+                "12، 11، 10",
+                "10، 12، 11"
               ],
-              "correct": "1،2،3"
-            },
-            {
-              "question": "ماذا يأتي بعد 2؟",
-              "options": [
-                "1",
-                "3",
-                "5"
-              ],
-              "correct": "3"
+              "correct": "10، 11، 12"
             }
           ],
           "worksheet": {
@@ -2708,6 +2729,7 @@
         {
           "id": "u7-l5",
           "isGoldStandard": false,
+          "gameType": "sorting",
           "themeA": "market",
           "themeB": "space",
           "character": "new",
@@ -2735,36 +2757,37 @@
           ],
           "title": "الترتيب التنازلي",
           "objectives": [
-            "سنرتب الأعداد بالاتجاه الصحيح",
-            "سنكمل سلسلة الأعداد",
-            "سنقرأ الترتيب"
+            "سنرتب الأعداد تنازليًا",
+            "سنبدأ بالعدد الأكبر وننتهي بالأصغر"
           ],
           "video": {
             "title": "فيديو: سلم الأعداد",
             "type": "placeholder"
           },
           "game": {
-            "title": "رتب البطاقات",
-            "type": "cards"
+            "title": "رتّب الأعداد تنازليًا",
+            "type": "sorting",
+            "prompt": "رتّب الأعداد من الأكبر إلى الأصغر.",
+            "items": [
+              "19",
+              "17",
+              "18"
+            ],
+            "order": [
+              "19",
+              "18",
+              "17"
+            ]
           },
           "assessment": [
             {
-              "question": "أي ترتيب صحيح؟",
+              "question": "رتب تنازلياً: 19، 17، 18",
               "options": [
-                "1،2،3",
-                "3،2،1",
-                "2،1،3"
+                "19، 18، 17",
+                "17، 18، 19",
+                "19، 17، 18"
               ],
-              "correct": "3،2،1"
-            },
-            {
-              "question": "ماذا يأتي بعد 2؟",
-              "options": [
-                "1",
-                "3",
-                "5"
-              ],
-              "correct": "3"
+              "correct": "19، 18، 17"
             }
           ],
           "worksheet": {
@@ -2775,6 +2798,7 @@
         {
           "id": "u7-l6",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "market",
           "themeB": "space",
           "character": "new",
@@ -2802,36 +2826,34 @@
           ],
           "title": "القيمة المنزلية",
           "objectives": [
-            "سنتعلم القيمة المنزلية",
-            "سنطبق القيمة المنزلية في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنتعرف على العشرات والآحاد",
+            "سنحدد العشرة في العدد 15"
           ],
           "video": {
             "title": "فيديو: القيمة المنزلية",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: القيمة المنزلية",
-            "type": "cards"
+            "title": "عدّ العشرات في 15",
+            "type": "counting",
+            "prompt": "كم قضيب عشرة في العدد 15؟",
+            "visual": "▮",
+            "options": [
+              "1",
+              "5",
+              "15"
+            ],
+            "correct": "1"
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "كم عشرات في العدد 15؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "1",
+                "5",
+                "15"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "1"
             }
           ],
           "worksheet": {
@@ -2842,6 +2864,7 @@
         {
           "id": "u7-l7",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "market",
           "themeB": "space",
           "character": "new",
@@ -2869,36 +2892,39 @@
           ],
           "title": "الصورة الموسعة",
           "objectives": [
-            "سنتعلم الصورة الموسعة",
-            "سنطبق الصورة الموسعة في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنتعرف على الصورة الموسعة للعدد 15",
+            "سنمثل 15 بمجموع العشرات والآحاد"
           ],
           "video": {
             "title": "فيديو: الصورة الموسعة",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: الصورة الموسعة",
-            "type": "cards"
+            "title": "اسحب الصورة الموسعة إلى الصندوق",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج 10 + 5 إلى صندوق العدد.",
+            "equation": "10 + 5 = ؟",
+            "item": "🟡",
+            "leftCount": 10,
+            "operator": "+",
+            "rightCount": 5,
+            "target": "صندوق العدد",
+            "options": [
+              "14",
+              "15",
+              "16"
+            ],
+            "correct": "15"
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "10 + 5 = ؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "15",
+                "16",
+                "20"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "15"
             }
           ],
           "worksheet": {
@@ -2909,6 +2935,7 @@
         {
           "id": "u7-l8",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "market",
           "themeB": "space",
           "character": "new",
@@ -2936,36 +2963,43 @@
           ],
           "title": "مراجعة الوحدة",
           "objectives": [
-            "سنتعلم مراجعة الوحدة",
-            "سنطبق مراجعة الوحدة في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنراجع مقارنة الأعداد حتى 20",
+            "سنحدد العدد الأكبر بين عدة أعداد"
           ],
           "video": {
             "title": "فيديو: مراجعة الوحدة",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "طابق العدد الأكبر",
+            "type": "matching",
+            "prompt": "طابق كل عدد مع وصفه في المجموعة.",
+            "leftLabel": "العدد",
+            "rightLabel": "الوصف",
+            "pairs": [
+              {
+                "left": "11",
+                "right": "ليس الأكبر"
+              },
+              {
+                "left": "14",
+                "right": "ليس الأكبر"
+              },
+              {
+                "left": "19",
+                "right": "الأكبر"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "ما العدد الأكبر: 11، 19، 14؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "11",
+                "14",
+                "19"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "19"
             }
           ],
           "worksheet": {
@@ -2992,39 +3026,43 @@
           "id": "u8-l1",
           "title": "الجمع ضمن العدد 10",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "sea",
           "objectives": [
-            "سنجمع مجموعتين",
-            "سنجد المجموع الكلي",
-            "سنكتب عملية الجمع"
+            "سنجمع 8 و2 لنكوّن عشرة",
+            "سنجد ناتج الجمع"
           ],
           "video": {
             "title": "فيديو: جمع التفاحات",
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب واجمع",
-            "type": "cards"
+            "title": "اجمع 8 و2",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الجمع إلى السلة.",
+            "equation": "8 + 2 = ؟",
+            "item": "🍎",
+            "leftCount": 8,
+            "operator": "+",
+            "rightCount": 2,
+            "target": "سلة الجمع",
+            "options": [
+              "9",
+              "10",
+              "11"
+            ],
+            "correct": "10"
           },
           "assessment": [
             {
-              "question": "2 + 3 = ؟",
+              "question": "8 + 2 = ؟",
               "options": [
-                "4",
-                "5",
-                "6"
+                "9",
+                "10",
+                "11"
               ],
-              "correct": "5"
-            },
-            {
-              "question": "4 + 2 = ؟",
-              "options": [
-                "5",
-                "6",
-                "7"
-              ],
-              "correct": "6"
+              "correct": "10"
             }
           ],
           "worksheet": {
@@ -3059,39 +3097,43 @@
           "id": "u8-l2",
           "title": "الجمع ضمن العدد 18 (أولاً)",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "sea",
           "objectives": [
-            "سنجمع مجموعتين",
-            "سنجد المجموع الكلي",
-            "سنكتب عملية الجمع"
+            "سنجمع 9 و5",
+            "سنكمل إلى عشرة لإيجاد الناتج"
           ],
           "video": {
             "title": "فيديو: جمع التفاحات",
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب واجمع",
-            "type": "cards"
+            "title": "اجمع 9 و5",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الجمع إلى السلة.",
+            "equation": "9 + 5 = ؟",
+            "item": "🍊",
+            "leftCount": 9,
+            "operator": "+",
+            "rightCount": 5,
+            "target": "سلة الجمع",
+            "options": [
+              "13",
+              "14",
+              "15"
+            ],
+            "correct": "14"
           },
           "assessment": [
             {
-              "question": "2 + 3 = ؟",
+              "question": "9 + 5 = ؟",
               "options": [
-                "4",
-                "5",
-                "6"
+                "13",
+                "14",
+                "15"
               ],
-              "correct": "5"
-            },
-            {
-              "question": "4 + 2 = ؟",
-              "options": [
-                "5",
-                "6",
-                "7"
-              ],
-              "correct": "6"
+              "correct": "14"
             }
           ],
           "worksheet": {
@@ -3126,39 +3168,43 @@
           "id": "u8-l3",
           "title": "الجمع ضمن العدد 18 (ثانياً)",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "sea",
           "objectives": [
-            "سنجمع مجموعتين",
-            "سنجد المجموع الكلي",
-            "سنكتب عملية الجمع"
+            "سنجمع 7 و8",
+            "سنستخدم العد لإيجاد المجموع"
           ],
           "video": {
             "title": "فيديو: جمع التفاحات",
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب واجمع",
-            "type": "cards"
+            "title": "اجمع 7 و8",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الجمع إلى السلة.",
+            "equation": "7 + 8 = ؟",
+            "item": "⭐",
+            "leftCount": 7,
+            "operator": "+",
+            "rightCount": 8,
+            "target": "سلة الجمع",
+            "options": [
+              "14",
+              "15",
+              "16"
+            ],
+            "correct": "15"
           },
           "assessment": [
             {
-              "question": "2 + 3 = ؟",
+              "question": "7 + 8 = ؟",
               "options": [
-                "4",
-                "5",
-                "6"
+                "14",
+                "15",
+                "16"
               ],
-              "correct": "5"
-            },
-            {
-              "question": "4 + 2 = ؟",
-              "options": [
-                "5",
-                "6",
-                "7"
-              ],
-              "correct": "6"
+              "correct": "15"
             }
           ],
           "worksheet": {
@@ -3192,6 +3238,7 @@
         {
           "id": "u8-l4",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "sea",
           "character": "new",
@@ -3219,36 +3266,39 @@
           ],
           "title": "مراجعة الوحدة",
           "objectives": [
-            "سنتعلم مراجعة الوحدة",
-            "سنطبق مراجعة الوحدة في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنراجع الجمع ضمن 18",
+            "سنتدرب على جمع عددين متساويين"
           ],
           "video": {
             "title": "فيديو: مراجعة الوحدة",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "راجع الجمع",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الجمع إلى السلة.",
+            "equation": "6 + 6 = ؟",
+            "item": "🔵",
+            "leftCount": 6,
+            "operator": "+",
+            "rightCount": 6,
+            "target": "سلة الجمع",
+            "options": [
+              "11",
+              "12",
+              "13"
+            ],
+            "correct": "12"
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "6 + 6 = ؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "11",
+                "12",
+                "13"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "12"
             }
           ],
           "worksheet": {
@@ -3276,39 +3326,43 @@
           "id": "u9-l1",
           "title": "الطرح ضمن العدد 10",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "sea",
           "objectives": [
-            "سنطرح عناصر ونجد الباقي",
-            "سنعد للخلف للتحقق",
-            "سنكتب عملية الطرح"
+            "سنطرح 2 من 12",
+            "سنجد الباقي بالعد للخلف"
           ],
           "video": {
             "title": "فيديو: طرح البالونات",
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب العناصر المطروحة",
-            "type": "cards"
+            "title": "اطرح 2 من 12",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الطرح إلى الصندوق.",
+            "equation": "12 − 2 = ؟",
+            "item": "🍎",
+            "leftCount": 12,
+            "operator": "−",
+            "rightCount": 2,
+            "target": "صندوق الباقي",
+            "options": [
+              "9",
+              "10",
+              "11"
+            ],
+            "correct": "10"
           },
           "assessment": [
             {
-              "question": "5 - 2 = ؟",
+              "question": "12 - 2 = ؟",
               "options": [
-                "2",
-                "3",
-                "4"
+                "9",
+                "10",
+                "11"
               ],
-              "correct": "3"
-            },
-            {
-              "question": "4 - 1 = ؟",
-              "options": [
-                "2",
-                "3",
-                "4"
-              ],
-              "correct": "3"
+              "correct": "10"
             }
           ],
           "worksheet": {
@@ -3343,39 +3397,43 @@
           "id": "u9-l2",
           "title": "الطرح ضمن العدد 18 (أولاً)",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "sea",
           "objectives": [
-            "سنطرح عناصر ونجد الباقي",
-            "سنعد للخلف للتحقق",
-            "سنكتب عملية الطرح"
+            "سنطرح 5 من 15",
+            "سنتحقق من الناتج بالعد للخلف"
           ],
           "video": {
             "title": "فيديو: طرح البالونات",
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب العناصر المطروحة",
-            "type": "cards"
+            "title": "اطرح 5 من 15",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الطرح إلى الصندوق.",
+            "equation": "15 − 5 = ؟",
+            "item": "🟡",
+            "leftCount": 15,
+            "operator": "−",
+            "rightCount": 5,
+            "target": "صندوق الباقي",
+            "options": [
+              "9",
+              "10",
+              "11"
+            ],
+            "correct": "10"
           },
           "assessment": [
             {
-              "question": "5 - 2 = ؟",
+              "question": "15 - 5 = ؟",
               "options": [
-                "2",
-                "3",
-                "4"
+                "9",
+                "10",
+                "11"
               ],
-              "correct": "3"
-            },
-            {
-              "question": "4 - 1 = ؟",
-              "options": [
-                "2",
-                "3",
-                "4"
-              ],
-              "correct": "3"
+              "correct": "10"
             }
           ],
           "worksheet": {
@@ -3410,39 +3468,43 @@
           "id": "u9-l3",
           "title": "الطرح ضمن العدد 18 (ثانياً)",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "sea",
           "objectives": [
-            "سنطرح عناصر ونجد الباقي",
-            "سنعد للخلف للتحقق",
-            "سنكتب عملية الطرح"
+            "سنطرح 7 من 16",
+            "سنمثل الطرح لإيجاد الباقي"
           ],
           "video": {
             "title": "فيديو: طرح البالونات",
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب العناصر المطروحة",
-            "type": "cards"
+            "title": "اطرح 7 من 16",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الطرح إلى الصندوق.",
+            "equation": "16 − 7 = ؟",
+            "item": "🔵",
+            "leftCount": 16,
+            "operator": "−",
+            "rightCount": 7,
+            "target": "صندوق الباقي",
+            "options": [
+              "8",
+              "9",
+              "10"
+            ],
+            "correct": "9"
           },
           "assessment": [
             {
-              "question": "5 - 2 = ؟",
+              "question": "16 - 7 = ؟",
               "options": [
-                "2",
-                "3",
-                "4"
+                "8",
+                "9",
+                "10"
               ],
-              "correct": "3"
-            },
-            {
-              "question": "4 - 1 = ؟",
-              "options": [
-                "2",
-                "3",
-                "4"
-              ],
-              "correct": "3"
+              "correct": "9"
             }
           ],
           "worksheet": {
@@ -3476,6 +3538,7 @@
         {
           "id": "u9-l4",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "sea",
           "character": "new",
@@ -3503,36 +3566,39 @@
           ],
           "title": "الطرح ضمن العدد 18 (ثالثاً)",
           "objectives": [
-            "سنطرح عناصر ونجد الباقي",
-            "سنعد للخلف للتحقق",
-            "سنكتب عملية الطرح"
+            "سنطرح 4 من 14",
+            "سنتدرب على إيجاد الفرق"
           ],
           "video": {
             "title": "فيديو: طرح البالونات",
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب العناصر المطروحة",
-            "type": "cards"
+            "title": "اطرح 4 من 14",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الطرح إلى الصندوق.",
+            "equation": "14 − 4 = ؟",
+            "item": "🍊",
+            "leftCount": 14,
+            "operator": "−",
+            "rightCount": 4,
+            "target": "صندوق الباقي",
+            "options": [
+              "9",
+              "10",
+              "11"
+            ],
+            "correct": "10"
           },
           "assessment": [
             {
-              "question": "5 - 2 = ؟",
+              "question": "14 - 4 = ؟",
               "options": [
-                "2",
-                "3",
-                "4"
+                "9",
+                "10",
+                "11"
               ],
-              "correct": "3"
-            },
-            {
-              "question": "4 - 1 = ؟",
-              "options": [
-                "2",
-                "3",
-                "4"
-              ],
-              "correct": "3"
+              "correct": "10"
             }
           ],
           "worksheet": {
@@ -3543,6 +3609,7 @@
         {
           "id": "u9-l5",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "sea",
           "character": "new",
@@ -3570,36 +3637,39 @@
           ],
           "title": "مراجعة الوحدة",
           "objectives": [
-            "سنتعلم مراجعة الوحدة",
-            "سنطبق مراجعة الوحدة في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنراجع الطرح ضمن 18",
+            "سنجد ناتج 18 ناقص 9"
           ],
           "video": {
             "title": "فيديو: مراجعة الوحدة",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "راجع الطرح",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الطرح إلى الصندوق.",
+            "equation": "18 − 9 = ؟",
+            "item": "⭐",
+            "leftCount": 18,
+            "operator": "−",
+            "rightCount": 9,
+            "target": "صندوق الباقي",
+            "options": [
+              "8",
+              "9",
+              "10"
+            ],
+            "correct": "9"
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "18 - 9 = ؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "8",
+                "9",
+                "10"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "9"
             }
           ],
           "worksheet": {
@@ -3627,39 +3697,38 @@
           "id": "u10-l1",
           "title": "الأعداد من 21-29",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "class",
           "themeB": "city",
           "objectives": [
-            "سنتعلم الأعداد من 21-29",
-            "سنطبق الأعداد من 21-29 في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنجد العدد الذي يأتي بعد 25",
+            "سنتابع العد إلى الأمام"
           ],
           "video": {
             "title": "فيديو: الأعداد من 21-29",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: الأعداد من 21-29",
-            "type": "cards"
+            "title": "ما العدد التالي؟",
+            "type": "counting",
+            "prompt": "اختر العدد الذي يأتي بعد 25.",
+            "visual": "25 → ؟",
+            "options": [
+              "24",
+              "26",
+              "27"
+            ],
+            "correct": "26"
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "ما العدد بعد 25؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "24",
+                "26",
+                "27"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "26"
             }
           ],
           "worksheet": {
@@ -3694,39 +3763,47 @@
           "id": "u10-l2",
           "title": "تمثيل الأعداد",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "class",
           "themeB": "city",
           "objectives": [
-            "سنتعلم تمثيل الأعداد",
-            "سنطبق تمثيل الأعداد في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنتعرف على العشرات في العدد 34",
+            "سنميز العشرات من الآحاد"
           ],
           "video": {
             "title": "فيديو: تمثيل الأعداد",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: تمثيل الأعداد",
-            "type": "cards"
+            "title": "طابق العدد مع عدد عشراته",
+            "type": "matching",
+            "prompt": "طابق كل عدد مع عدد العشرات فيه.",
+            "leftLabel": "العدد",
+            "rightLabel": "العشرات",
+            "pairs": [
+              {
+                "left": "34",
+                "right": "3 عشرات"
+              },
+              {
+                "left": "43",
+                "right": "4 عشرات"
+              },
+              {
+                "left": "25",
+                "right": "2 عشرات"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "كم عشرات في 34؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "3",
+                "4",
+                "34"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "3"
             }
           ],
           "worksheet": {
@@ -3760,6 +3837,7 @@
         {
           "id": "u10-l3",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "class",
           "themeB": "city",
           "character": "new",
@@ -3787,36 +3865,39 @@
           ],
           "title": "الأعداد من 30-99",
           "objectives": [
-            "سنتعلم الأعداد من 30-99",
-            "سنطبق الأعداد من 30-99 في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنمثل 45 بالصورة الموسعة",
+            "سنجمع العشرات والآحاد"
           ],
           "video": {
             "title": "فيديو: الأعداد من 30-99",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: الأعداد من 30-99",
-            "type": "cards"
+            "title": "كوّن العدد 45",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج 40 + 5 إلى الصندوق.",
+            "equation": "40 + 5 = ؟",
+            "item": "🔵",
+            "leftCount": 4,
+            "operator": "+",
+            "rightCount": 5,
+            "target": "صندوق العدد",
+            "options": [
+              "45",
+              "50",
+              "54"
+            ],
+            "correct": "45"
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "كم يساوي 40 + 5؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "45",
+                "50",
+                "54"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "45"
             }
           ],
           "worksheet": {
@@ -3827,6 +3908,7 @@
         {
           "id": "u10-l4",
           "isGoldStandard": false,
+          "gameType": "sorting",
           "themeA": "class",
           "themeB": "city",
           "character": "new",
@@ -3854,36 +3936,39 @@
           ],
           "title": "مضاعفات العشرة",
           "objectives": [
-            "سنتعلم مضاعفات العشرة",
-            "سنطبق مضاعفات العشرة في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنعد بالعشرات",
+            "سنكمل تسلسل مضاعفات العشرة"
           ],
           "video": {
             "title": "فيديو: مضاعفات العشرة",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مضاعفات العشرة",
-            "type": "cards"
+            "title": "رتّب مضاعفات العشرة",
+            "type": "sorting",
+            "prompt": "رتّب مضاعفات العشرة تصاعديًا.",
+            "items": [
+              "30",
+              "10",
+              "40",
+              "20"
+            ],
+            "order": [
+              "10",
+              "20",
+              "30",
+              "40"
+            ]
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "ما هو 10، 20، 30، ؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "35",
+                "40",
+                "50"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "40"
             }
           ],
           "worksheet": {
@@ -3894,6 +3979,7 @@
         {
           "id": "u10-l5",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "class",
           "themeB": "city",
           "character": "new",
@@ -3921,36 +4007,38 @@
           ],
           "title": "مراجعة الوحدة",
           "objectives": [
-            "سنتعلم مراجعة الوحدة",
-            "سنطبق مراجعة الوحدة في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنقارن عددين من منزلتين",
+            "سنحدد العدد الأكبر"
           ],
           "video": {
             "title": "فيديو: مراجعة الوحدة",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "طابق العدد الأكبر",
+            "type": "matching",
+            "prompt": "طابق العدد مع وصفه في المقارنة.",
+            "leftLabel": "العدد",
+            "rightLabel": "الوصف",
+            "pairs": [
+              {
+                "left": "55",
+                "right": "الأصغر"
+              },
+              {
+                "left": "59",
+                "right": "الأكبر"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "أيهما أكبر: 55 أم 59؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "55",
+                "59"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "59"
             }
           ],
           "worksheet": {
@@ -3978,39 +4066,47 @@
           "id": "u11-l1",
           "title": "الاستقامة والانحناء",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "city",
           "themeB": "space",
           "objectives": [
-            "سنتعرف على الخط المستقيم",
-            "سنتعرف على الخط المنحني",
-            "سنرسم خطين مختلفين"
+            "سنتعرف على الخط المستقيم والمنحني",
+            "سنميز الأشكال المستقيمة من المنحنية"
           ],
           "video": {
             "title": "فيديو: الاستقامة والانحناء",
             "type": "placeholder"
           },
           "game": {
-            "title": "تتبع الطريق",
-            "type": "cards"
+            "title": "طابق الشكل مع نوع الخط",
+            "type": "matching",
+            "prompt": "طابق كل شيء مع وصف خطه.",
+            "leftLabel": "الشكل",
+            "rightLabel": "الوصف",
+            "pairs": [
+              {
+                "left": "مسطرة",
+                "right": "مستقيم"
+              },
+              {
+                "left": "دائرة",
+                "right": "منحني"
+              },
+              {
+                "left": "موجة",
+                "right": "منحني"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "أي شكل يمثل خطًا مستقيمًا؟",
+              "question": "أي شكل مستقيم؟",
               "options": [
-                "موجة",
+                "دائرة",
                 "مسطرة",
-                "دائرة"
+                "موجة"
               ],
               "correct": "مسطرة"
-            },
-            {
-              "question": "أي خط يشبه الموجة؟",
-              "options": [
-                "مستقيم",
-                "منحني",
-                "نقطة"
-              ],
-              "correct": "منحني"
             }
           ],
           "worksheet": {
@@ -4045,12 +4141,12 @@
           "id": "u11-l2",
           "title": "الدائرة/المثلث/المستطيل/المربع",
           "isGoldStandard": true,
+          "gameType": "matching",
           "themeA": "city",
           "themeB": "space",
           "objectives": [
-            "سنتعرف على الأشكال الهندسية",
-            "سنتعرف على الدائرة والمربع",
-            "سنجد الأشكال حولنا"
+            "سنتعرف على الدائرة والمربع والمثلث",
+            "سنربط الأشكال بما نراه حولنا"
           ],
           "video": {
             "title": "شاهد: الأشكال في المدينة",
@@ -4066,41 +4162,33 @@
             "correct": "دائرة"
           },
           "game": {
-            "title": "مطابقة الأشكال في الفضاء",
-            "type": "drag",
-            "target": "الكوكب والنافذة والصاروخ",
-            "items": [
-              "دائرة",
-              "مربع",
-              "مثلث"
-            ],
-            "success": "أحسنت! طابقت الأشكال"
+            "title": "طابق الشيء مع شكله",
+            "type": "matching",
+            "prompt": "طابق كل شيء مع الشكل الذي يشبهه.",
+            "leftLabel": "الشيء",
+            "rightLabel": "الشكل",
+            "pairs": [
+              {
+                "left": "كرة",
+                "right": "دائرة"
+              },
+              {
+                "left": "نافذة",
+                "right": "مربع"
+              },
+              {
+                "left": "إشارة مثلثة",
+                "right": "مثلث"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "أين المربع؟",
+              "question": "أي شكل يشبه الكرة؟",
               "options": [
-                "دائرة",
                 "مربع",
-                "مثلث"
-              ],
-              "correct": "مربع"
-            },
-            {
-              "question": "كم ضلعًا للمثلث؟",
-              "options": [
-                "2",
-                "3",
-                "4"
-              ],
-              "correct": "3"
-            },
-            {
-              "question": "أي شكل يشبه القمر؟",
-              "options": [
                 "دائرة",
-                "مستطيل",
-                "مربع"
+                "مثلث"
               ],
               "correct": "دائرة"
             }
@@ -4136,6 +4224,7 @@
         {
           "id": "u11-l3",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "city",
           "themeB": "space",
           "character": "new",
@@ -4163,36 +4252,43 @@
           ],
           "title": "متوازي المستطيلات/المكعب/الكرة",
           "objectives": [
-            "سنتعلم متوازي المستطيلات/المكعب/الكرة",
-            "سنطبق متوازي المستطيلات/المكعب/الكرة في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنتعرف على الكرة ومتوازي المستطيلات والأسطوانة",
+            "سنربط المجسمات بأشياء من حياتنا"
           ],
           "video": {
             "title": "فيديو: متوازي المستطيلات/المكعب/الكرة",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: متوازي المستطيلات/المكعب/الكرة",
-            "type": "cards"
+            "title": "طابق المجسم مع الشيء",
+            "type": "matching",
+            "prompt": "طابق كل شيء مع المجسم الذي يشبهه.",
+            "leftLabel": "الشيء",
+            "rightLabel": "المجسم",
+            "pairs": [
+              {
+                "left": "علبة الكبريت",
+                "right": "متوازي مستطيلات"
+              },
+              {
+                "left": "كرة اللعب",
+                "right": "كرة"
+              },
+              {
+                "left": "علبة أسطوانية",
+                "right": "أسطوانة"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "أي مجسم يشبه علبة الكبريت؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "كرة",
+                "متوازي مستطيلات",
+                "أسطوانة"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "متوازي مستطيلات"
             }
           ],
           "worksheet": {
@@ -4203,6 +4299,7 @@
         {
           "id": "u11-l4",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "city",
           "themeB": "space",
           "character": "new",
@@ -4230,36 +4327,34 @@
           ],
           "title": "أجزاء الشكل",
           "objectives": [
-            "سنتعلم أجزاء الشكل",
-            "سنطبق أجزاء الشكل في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنتعرف على أجزاء الشكل",
+            "سنتعلم أن النصفين يكونان شكلًا كاملًا"
           ],
           "video": {
             "title": "فيديو: أجزاء الشكل",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: أجزاء الشكل",
-            "type": "cards"
+            "title": "عدّ نصفي التفاحة",
+            "type": "counting",
+            "prompt": "إلى كم جزء تقسمت التفاحة؟",
+            "visual": "🍎 → ½ + ½",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": "2"
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "إذا قسمنا التفاحة نصفين، كم جزءاً؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "1",
+                "2",
+                "3"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "2"
             }
           ],
           "worksheet": {
@@ -4270,6 +4365,7 @@
         {
           "id": "u11-l5",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "city",
           "themeB": "space",
           "character": "new",
@@ -4297,36 +4393,43 @@
           ],
           "title": "مراجعة الوحدة",
           "objectives": [
-            "سنتعلم مراجعة الوحدة",
-            "سنطبق مراجعة الوحدة في نشاط عملي",
-            "سنراجع إجابتنا"
+            "سنراجع الأشكال الهندسية",
+            "سنحدد الشكل الذي ليس له أضلاع"
           ],
           "video": {
             "title": "فيديو: مراجعة الوحدة",
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "طابق الشكل مع عدد أضلاعه",
+            "type": "matching",
+            "prompt": "طابق كل شكل مع وصف أضلاعه.",
+            "leftLabel": "الشكل",
+            "rightLabel": "الوصف",
+            "pairs": [
+              {
+                "left": "مربع",
+                "right": "له أربعة أضلاع"
+              },
+              {
+                "left": "دائرة",
+                "right": "ليس لها أضلاع"
+              },
+              {
+                "left": "مثلث",
+                "right": "له ثلاثة أضلاع"
+              }
+            ]
           },
           "assessment": [
             {
-              "question": "ما الفكرة الأساسية؟",
+              "question": "ما هو الشكل الذي ليس له أضلاع؟",
               "options": [
-                "الفكرة الأساسية",
-                "فكرة أخرى",
-                "لا أعرف"
+                "مربع",
+                "دائرة",
+                "مثلث"
               ],
-              "correct": "الفكرة الأساسية"
-            },
-            {
-              "question": "كيف نطبقها؟",
-              "options": [
-                "أطبقها",
-                "أتوقف",
-                "أخمن"
-              ],
-              "correct": "أطبقها"
+              "correct": "دائرة"
             }
           ],
           "worksheet": {

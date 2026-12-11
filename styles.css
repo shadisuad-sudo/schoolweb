@@ -154,15 +154,15 @@ h2 { font-size: 32px; }
 .game-visual-text { display:block; font-size:42px; line-height:1.2; }
 .game-empty-basket { display:block; font-size:42px; line-height:1.2; }
 .game-answer-options,.sorting-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-.game-choice,.sorting-slot,.game-drop-zone { min-width:0; min-height:58px; padding:8px; border:2px solid #DCE3E9; border-radius:14px; background:#fff; color:#24324A; font:inherit; font-size:18px; font-weight:800; cursor:pointer; touch-action:manipulation; user-select:none; }
-.game-choice.is-selected { border-color:#4A90D9; background:#EAF4FF; }
+.game-choice,.sorting-slot,.game-drop-zone { min-width:0; min-height:58px; padding:8px; border:2px solid #DCE3E9; border-radius:14px; background:#F0F0F0; color:#000000; font:inherit; font-size:24px; line-height:1.2; font-weight:800; cursor:pointer; touch-action:manipulation; user-select:none; }
+.game-choice.is-selected { border-color:#4A90D9; background:#DCEEFF; color:#000000; }
 .game-choice-items { display:grid; grid-template-columns:repeat(3,minmax(12px,1fr)); justify-items:center; align-items:center; gap:0 2px; }
 .game-choice-items .game-object { min-width:12px; min-height:17px; font-size:14px; }
-.game-choice.is-matched,.sorting-slot.is-filled { border-color:#6B8E23; background:#EEF5E8; color:#4D6C19; }
-.game-choice:disabled,.sorting-slot:disabled { cursor:default; opacity:.72; }
+.game-choice.is-matched,.sorting-slot.is-filled { border-color:#6B8E23; background:#EEF5E8; color:#000000; }
+.game-choice:disabled,.sorting-slot:disabled { cursor:default; opacity:1; }
 .game-draggable { cursor:grab; }
-.game-drop-zone { display:grid; align-content:center; justify-items:center; gap:4px; width:100%; min-height:80px; border:3px dashed #6B8E23; background:#F3F8EA; }
-.game-drop-zone strong { font-size:16px; }
+.game-drop-zone { display:grid; align-content:center; justify-items:center; gap:4px; width:100%; min-height:80px; border:3px dashed #6B8E23; background:#F0F0F0; }
+.game-drop-zone strong { font-size:24px; }
 .operation-groups { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; }
 .operation-group { display:grid; grid-template-columns:repeat(5,minmax(18px,1fr)); justify-items:center; align-items:center; gap:2px; width:min(42%,180px); min-height:50px; }
 .operation-group .game-object { min-width:18px; min-height:24px; font-size:20px; }
@@ -170,9 +170,9 @@ h2 { font-size: 32px; }
 .matching-board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .matching-column { display:grid; align-content:start; gap:7px; min-width:0; }
 .matching-column h3 { margin:0; font-size:14px; }
-.matching-choice { min-height:54px; overflow-wrap:anywhere; font-size:15px; }
+.matching-choice { min-height:54px; overflow-wrap:anywhere; font-size:24px; }
 .sorting-slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
-.sorting-slot { min-height:54px; font-size:16px; }
+.sorting-slot { min-height:54px; font-size:24px; }
 .game-feedback { min-height:24px; margin:0; color:#A25A00; font-size:15px; font-weight:800; }
 .game-feedback.is-correct { color:#4D6C19; }
 .game-feedback.is-wrong { color:#A33A2B; }
