@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getCurriculum, gradeOptions, subjectOptions } from "../curricula.js";
+import Character from "./Character.jsx";
 
 export default function HomePage() {
   const [grade, setGrade] = useState(1);
@@ -13,7 +14,9 @@ export default function HomePage() {
   return (
     <main className="home-shell" dir="rtl">
       <section className="home-hero">
-        <span className="home-illustration" aria-hidden="true">🌿</span>
+        <div className="home-illustration">
+          <Character name="olive" mood="happy" compact />
+        </div>
         <p className="eyebrow">أهلاً بك في رحلة التعلّم</p>
         <h1>ماذا تريد أن تتعلّم اليوم؟</h1>
         <p>اختر صفك ثم المادة لعرض الوحدات والدروس المتاحة.</p>

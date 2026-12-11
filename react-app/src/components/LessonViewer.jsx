@@ -70,7 +70,7 @@ function AssessmentSection({ questions = [] }) {
   );
 }
 
-function SectionContent({ active, lesson }) {
+function SectionContent({ active, lesson, subject }) {
   switch (active) {
     case "objectives":
       return (
@@ -98,7 +98,7 @@ function SectionContent({ active, lesson }) {
         </div>
       );
     case "game":
-      return <GameEngine lesson={lesson} />;
+      return <GameEngine lesson={lesson} subject={subject} />;
     case "assessment":
       return <AssessmentSection questions={lesson.assessment} />;
     case "worksheet":
@@ -203,7 +203,7 @@ export default function LessonViewer() {
             transition={{ duration: 0.18 }}
             aria-label={sections.find((section) => section.id === activeSection)?.label}
           >
-            <SectionContent active={activeSection} lesson={lesson} />
+            <SectionContent active={activeSection} lesson={lesson} subject={subject} />
           </motion.section>
         </AnimatePresence>
       </div>

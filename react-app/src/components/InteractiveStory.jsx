@@ -1,11 +1,17 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import Character from "./Character.jsx";
+import SuccessEffects from "./SuccessEffects.jsx";
+import { getLessonCharacter } from "./lessonCharacter.js";
 
-export default function InteractiveStory({ lesson }) {
+export default function InteractiveStory({ lesson, subject = lesson.subject }) {
   const { game } = lesson;
   const [sceneId, setSceneId] = useState(game.startSceneId);
   const [feedback, setFeedback] = useState("");
   const scene = game.scenes?.find((item) => item.id === sceneId);
+  const needsRetry = /(خطأ|جرب|جرّب|حاول|هدر|إسراف|غير مناسب|طريقة أفضل|عُد.*اختر|عُد.*اختَر|لم يحصل|ما زالت.*تحتاج)/.test(feedback);
+  const isPositive = Boolean(feedback && !needsRetry);
+  const mood = scene?.isEnding || isPositive ? "happy" : needsRetry ? "thinking" : "normal";
 
   if (!scene) {
     return (
@@ -27,13 +33,16 @@ export default function InteractiveStory({ lesson }) {
   }
 
   return (
-    <div className="game-card story-card">
-      <div className="game-heading">
-        <span className="game-sparkle" aria-hidden="true">✦</span>
-        <div>
-          <h2>{game.title}</h2>
-          <p>{game.prompt}</p>
+    <div className={`game-card story-card${isPositive || scene.isEnding ? " has-success" : ""}`}>
+      <div className="game-header-row">
+        <div className="game-heading">
+          <span className="game-sparkle" aria-hidden="true">✦</span>
+          <div>
+            <h2>{game.title}</h2>
+            <p>{game.prompt}</p>
+          </div>
         </div>
+        <Character name={getLessonCharacter(subject, lesson)} mood={mood} />
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
@@ -90,6 +99,11 @@ export default function InteractiveStory({ lesson }) {
       <p className="story-feedback" role="status" aria-live="polite">
         {feedback || "اختر تصرفاً لتتابع القصة."}
       </p>
+      <SuccessEffects
+        key={`${scene.id}-${feedback}`}
+        showStar={isPositive || scene.isEnding}
+        showConfetti={scene.isEnding}
+      />
     </div>
   );
 }

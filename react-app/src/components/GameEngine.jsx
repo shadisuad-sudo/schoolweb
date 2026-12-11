@@ -13,7 +13,10 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
+import Character from "./Character.jsx";
 import InteractiveStory from "./InteractiveStory.jsx";
+import SuccessEffects from "./SuccessEffects.jsx";
+import { getLessonCharacter } from "./lessonCharacter.js";
 
 const arabicDigits = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
 const normalize = (value) => String(value ?? "").replace(/[٠-٩]/g, (digit) => arabicDigits[digit]).trim();
@@ -53,10 +56,14 @@ function DragSource({ id, data, className = "", children, disabled = false, aria
   });
 
   return (
-    <button
+    <motion.button
       type="button"
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform) }}
+      animate={isDragging
+        ? { boxShadow: "0 12px 24px rgba(49, 69, 34, .24)", filter: "saturate(1.18)" }
+        : { boxShadow: "0 3px 0 rgba(62, 84, 42, .08)", filter: "saturate(1)" }}
+      transition={{ duration: 0.16 }}
       className={`${className}${isDragging ? " is-dragging" : ""}`}
       aria-label={ariaLabel}
       disabled={disabled}
@@ -64,7 +71,7 @@ function DragSource({ id, data, className = "", children, disabled = false, aria
       {...listeners}
     >
       {children}
-    </button>
+    </motion.button>
   );
 }
 
@@ -105,22 +112,35 @@ function Feedback({ message, success }) {
 }
 
 function GameShell({ lesson, children, message, success }) {
+  const isPositive = success || /(تطابق صحيح|مكان صحيح|عود في مكانه|مبنى في مكانه الصحيح)/.test(message);
+  const needsRetry = !isPositive && /(حاول|جرّب|جرب|ليس|ليست|الميزان مائل|طريق منحني|خانة أخرى|سلة أخرى)/.test(message);
+  const characterName = getLessonCharacter(lesson.subject, lesson);
+  const mood = isPositive ? "happy" : needsRetry ? "thinking" : "normal";
+
   return (
     <motion.div
-      className="game-card"
+      className={`game-card${isPositive ? " has-success" : ""}${needsRetry ? " has-retry" : ""}`}
       initial={{ opacity: 0, scale: 0.97 }}
-      animate={{ opacity: 1, scale: 1 }}
+      animate={{
+        opacity: 1,
+        scale: 1,
+        ...(needsRetry ? { x: [0, -6, 6, -5, 5, 0] } : { x: 0 }),
+      }}
       transition={{ duration: 0.24 }}
     >
-      <div className="game-heading">
-        <span className="game-sparkle" aria-hidden="true">✦</span>
-        <div>
-          <h2>{lesson.game.title}</h2>
-          <p>{lesson.game.prompt}</p>
+      <div className="game-header-row">
+        <div className="game-heading">
+          <span className="game-sparkle" aria-hidden="true">✦</span>
+          <div>
+            <h2>{lesson.game.title}</h2>
+            <p>{lesson.game.prompt}</p>
+          </div>
         </div>
+        <Character name={characterName} mood={mood} />
       </div>
       {children}
-      <Feedback message={message} success={success} />
+      <Feedback message={message} success={isPositive} />
+      <SuccessEffects key={message} showStar={isPositive} showConfetti={success} />
     </motion.div>
   );
 }
@@ -840,7 +860,9 @@ function ShapeBuilderGame({ lesson }) {
   );
 }
 
-export default function GameEngine({ lesson }) {
+export default function GameEngine({ lesson: lessonData, subject = "math" }) {
+  const lesson = { ...lessonData, subject };
+
   switch (lesson.gameType || lesson.game?.type) {
     case "counting":
       return <CountingGame lesson={lesson} />;
@@ -858,7 +880,7 @@ export default function GameEngine({ lesson }) {
     case "choice":
       return <ChoiceGame lesson={lesson} />;
     case "interactive_story":
-      return <InteractiveStory key={lesson.id} lesson={lesson} />;
+      return <InteractiveStory key={lesson.id} lesson={lesson} subject={subject} />;
     case "build_city":
     case "build_city_large":
     case "place_value_blocks":
