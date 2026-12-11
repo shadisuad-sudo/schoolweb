@@ -294,6 +294,9 @@ window.LessonGames = (function () {
       return '<button type="button" class="interactive-piece" draggable="true" data-piece="' + escapeHtml(value) +
         '" aria-label="' + escapeHtml(label || value) + '">' + escapeHtml(icon || value) + '</button>';
     };
+    const cityBuilding = function (place) {
+      return '<svg class="city-building-icon" viewBox="0 0 64 72" aria-hidden="true"><path d="M5 67h54V28L32 7 5 28z" fill="#F2C879" stroke="#79562E" stroke-width="3"/><path d="M2 29 32 5l30 24" fill="#C96D4B" stroke="#79562E" stroke-width="3" stroke-linejoin="round"/><rect x="25" y="43" width="14" height="24" rx="2" fill="#8DB5D2"/><rect x="11" y="34" width="9" height="9" fill="#FFF6CE"/><rect x="44" y="34" width="9" height="9" fill="#FFF6CE"/><text x="32" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#24324A">' + escapeHtml(place.key) + '</text></svg>';
+    };
     const pieces = (game.pieces || []).map(function (value) { return piece(value, value); }).join("");
     const targetValue = escapeHtml(game.targetValue || game.target || "");
     if (type === "expanded_number" || type === "regrouping_build") {
@@ -311,17 +314,28 @@ window.LessonGames = (function () {
         : [{ key: "1000", label: "الألوف", icon: "🏢" }, { key: "100", label: "المئات", icon: "🏬" }, { key: "10", label: "العشرات", icon: "🏠" }, { key: "1", label: "الآحاد", icon: "🏡" }]);
       return '<p class="game-prompt">' + prompt + '</p><div class="city-target">العدد المطلوب <strong>' + targetValue +
         '</strong></div><div class="city-ground" data-city-ground>' + places.map(function (place) {
-          return '<button type="button" class="city-lot" data-city-place="' + place.key + '"><span>' + place.icon +
+          return '<button type="button" class="city-lot" data-city-place="' + place.key + '"><span>' + cityBuilding(place) +
             '</span><strong>' + place.label + '</strong><small data-city-count="' + place.key + '">٠</small></button>';
         }).join("") + '</div><p class="city-number">العدد الذي بنيته: <strong data-city-number>٠</strong></p><div class="interactive-pieces">' +
-        places.map(function (place) { return piece(place.key, place.label, place.icon + " " + place.key); }).join("") +
+        places.map(function (place) {
+          return '<button type="button" class="interactive-piece city-building-piece" draggable="true" data-piece="' + place.key +
+            '" aria-label="' + escapeHtml(place.label) + '">' + cityBuilding(place) + '<strong>' + place.key + '</strong></button>';
+        }).join("") +
         '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "interactive_scale") {
       return '<p class="game-prompt">' + prompt + '</p><div class="scale-target">الوزن المطلوب <strong>' + targetValue +
-        '</strong></div><div class="scale-scene"><div class="scale-fulcrum"></div><div class="scale-beam" data-scale-beam><div class="scale-pan scale-left" data-scale-pan>' +
-        '<strong>أوزانك</strong><span data-scale-total>٠</span><div data-scale-items></div></div><div class="scale-pan scale-right"><strong>الوزن</strong><span>' +
-        targetValue + '</span></div></div></div><div class="interactive-pieces">' + pieces +
+        '</strong></div><div class="scale-scene"><svg class="scale-svg" viewBox="0 0 300 180" role="img" aria-label="ميزان بكفتين قابل للاتزان">' +
+        '<path d="M150 91 113 165h74z" fill="#D39A42" stroke="#9D6B2F" stroke-width="3"/><g data-scale-beam transform="rotate(' +
+        Math.max(-18, Math.min(18, (Number(game.targetValue || 125)) / 8)) + ' 150 40)"><rect x="35" y="31" width="230" height="15" rx="7" fill="#8B5E3C"/>' +
+        '<path d="M65 45 45 102M85 45 105 102M215 45 195 102M235 45 255 102" stroke="#79562E" stroke-width="3"/>' +
+        '<path d="M35 102Q75 141 115 102zM185 102Q225 141 265 102z" fill="#FFF4D8" stroke="#B88340" stroke-width="4"/>' +
+        '<g data-scale-pan><text x="75" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#24324A">أوزانك</text>' +
+        '<text x="75" y="143" text-anchor="middle" font-size="17" font-weight="800" fill="#24324A" data-scale-total>٠</text>' +
+        '<text x="75" y="158" text-anchor="middle" font-size="10" fill="#79542C" data-scale-items></text></g>' +
+        '<text x="225" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#24324A">الوزن</text>' +
+        '<text x="225" y="145" text-anchor="middle" font-size="19" font-weight="800" fill="#24324A">' + targetValue + '</text></g>' +
+        '<circle cx="150" cy="40" r="8" fill="#F2C879" stroke="#79562E" stroke-width="3"/></svg></div><div class="interactive-pieces">' + pieces +
         '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "multiplication_lab") {
@@ -378,7 +392,20 @@ window.LessonGames = (function () {
         '<div class="dial-labels"><span>' + min + '</span><span>' + max + '</span></div><p>' + escapeHtml(game.instruction || "حرّك المؤشر إلى الموضع المطلوب.") +
         '</p><button type="button" class="interactive-check" data-interactive-check>تحقق</button></div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
-    if (type === "number_sort" || type === "addition_build" || type === "operation_match" || type === "geometry_review") {
+    if (type === "geometry_review") {
+      const shapeSlots = [
+        { name: "مربع", kind: "square", svg: '<rect x="24" y="14" width="72" height="72" rx="4"/>' },
+        { name: "مستطيل", kind: "rectangle", svg: '<rect x="14" y="28" width="92" height="46" rx="4"/>' },
+        { name: "مثلث", kind: "triangle", svg: '<path d="M60 13 106 88H14z"/>' }
+      ];
+      return '<p class="game-prompt">' + prompt + '</p><div class="shape-gallery">' + shapeSlots.map(function (shape, index) {
+        return '<button type="button" class="shape-card" data-shape-target="' + index + '"><svg viewBox="0 0 120 100" role="img" aria-label="' +
+          shape.name + '">' + shape.svg + '</svg><span data-shape-label>اسحب الاسم هنا</span></button>';
+      }).join("") + '</div><div class="shape-name-pool">' + (game.pieces || shapeSlots.map(function (shape) { return shape.name; })).map(function (value) {
+        return piece(value, value);
+      }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "number_sort" || type === "addition_build" || type === "operation_match") {
       const slots = game.order || game.pieces || [];
       return '<p class="game-prompt">' + prompt + '</p><div class="tile-board"><div class="tile-supply">' +
         (game.pieces || []).map(function (value) { return piece(value, value); }).join("") + '</div><div class="tile-targets">' +
@@ -386,18 +413,27 @@ window.LessonGames = (function () {
         '</div></div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "line_ray_builder" || type === "triangle_connect") {
-      return '<p class="game-prompt">' + prompt + '</p><div class="connect-board" data-connect-board><svg viewBox="0 0 300 180" role="img" aria-label="نقاط لتوصيلها">' +
-        '<line data-connect-line="0" x1="40" y1="130" x2="40" y2="130"></line><line data-connect-line="1" x1="40" y1="130" x2="40" y2="130"></line><line data-connect-line="2" x1="40" y1="130" x2="40" y2="130"></line>' +
-        '</svg><div class="connect-points">' + (game.points || [[40,130],[150,40],[260,130]]).map(function (point, index) {
-          return '<button type="button" data-connect-point="' + index + '" style="--point-x:' + point[0] + ';--point-y:' + point[1] +
-            ';--point-left:' + point[0] / 3 + '%;--point-top:' + point[1] / 1.8 + '%">' + String.fromCharCode(65 + index) + '</button>';
-        }).join("") + '</div></div><button type="button" class="interactive-check" data-interactive-check>تحقق من الشكل</button><p class="game-feedback" role="status" aria-live="polite"></p>';
+      const points = game.points || [[40, 130], [150, 40], [260, 130]];
+      const guide = type === "triangle_connect"
+        ? '<polyline class="connect-guide" points="' + points.map(function (point) { return point.join(","); }).join(" ") + " " + points[0].join(",") + '"/>'
+        : '<line class="connect-guide" x1="' + points[0][0] + '" y1="' + points[0][1] + '" x2="' + points[points.length - 1][0] + '" y2="' + points[points.length - 1][1] + '"/>';
+      return '<p class="game-prompt">' + prompt + '</p><div class="connect-board" data-connect-board><svg viewBox="0 0 300 180" role="img" aria-label="' +
+        (type === "triangle_connect" ? "مثلث بثلاثة رؤوس قابلة للتوصيل" : "مستقيم بنقاط قابلة للتوصيل") + '">' + guide +
+        '<line data-connect-line="0"></line><line data-connect-line="1"></line><line data-connect-line="2"></line>' +
+        points.map(function (point, index) {
+          return '<circle class="connect-point" data-connect-point="' + index + '" cx="' + point[0] + '" cy="' + point[1] +
+            '" r="14" role="button" tabindex="0" aria-label="الرأس ' + (index + 1) + '"><title>الرأس ' + (index + 1) + '</title></circle>';
+        }).join("") + '</svg></div><p class="connect-instruction">المس نقطة ثم النقطة التالية لرسم ضلع.</p><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "shape_builder") {
       const count = Number(game.cells || 12);
-      return '<p class="game-prompt">' + prompt + '</p><div class="shape-build-grid">' + Array.from({ length: count }, function (_, index) {
-        return '<button type="button" data-shape-cell="' + index + '">＋</button>';
-      }).join("") + '</div><p>المربعات المستخدمة: <strong data-shape-count>٠</strong></p><p class="game-feedback" role="status" aria-live="polite"></p>';
+      const columns = Number(game.columns || 4);
+      const rows = Math.ceil(count / columns);
+      return '<p class="game-prompt">' + prompt + '</p><svg class="shape-build-svg" viewBox="0 0 ' + columns * 60 + " " + rows * 60 +
+        '" role="img" aria-label="شبكة مربعات وحدة لبناء الأشكال">' + Array.from({ length: count }, function (_, index) {
+          return '<rect class="shape-build-cell" data-shape-cell="' + index + '" x="' + index % columns * 60 + '" y="' +
+            Math.floor(index / columns) * 60 + '" width="60" height="60" role="button" tabindex="0" aria-label="مربع وحدة ' + (index + 1) + '"/>';
+        }).join("") + '</svg><p>المربعات المستخدمة: <strong data-shape-count>٠</strong></p><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "pictograph_builder" || type === "chart_builder" || type === "data_table") {
       const rows = game.rows || [{ label: "تفاح", icon: "🍎", value: 3 }, { label: "موز", icon: "🍌", value: 2 }, { label: "عنب", icon: "🍇", value: 4 }];
@@ -657,8 +693,8 @@ window.LessonGames = (function () {
       let total = 0;
       const target = Number(game.targetValue || 125);
       function updateBeam() {
-        root.querySelector("[data-scale-beam]").style.transform =
-          "rotate(" + Math.max(-18, Math.min(18, (target - total) / 8)) + "deg)";
+        root.querySelector("[data-scale-beam]").setAttribute("transform",
+          "rotate(" + Math.max(-18, Math.min(18, (target - total) / 8)) + " 150 40)");
       }
       updateBeam();
       connectPieces("[data-piece]", "[data-scale-pan]", function (value, pan) {
@@ -831,7 +867,28 @@ window.LessonGames = (function () {
       return;
     }
 
-    if (["number_sort", "addition_build", "operation_match", "geometry_review", "expanded_number", "regrouping_build"].includes(type)) {
+    if (type === "geometry_review") {
+      const expected = game.order || ["مربع", "مستطيل", "مثلث"];
+      const placed = new Set();
+      connectPieces("[data-piece]", "[data-shape-target]", function (value, target) {
+        const index = Number(target.dataset.shapeTarget);
+        if (placed.has(index)) return;
+        if (String(value) !== String(expected[index])) {
+          showFeedback("هذا الاسم لا يطابق شكل البطاقة. جرّب اسماً آخر.", false);
+          return;
+        }
+        placed.add(index);
+        target.querySelector("[data-shape-label]").textContent = String(value);
+        target.classList.add("is-filled");
+        const piece = root.querySelector('[data-piece="' + CSS.escape(String(value)) + '"]');
+        if (piece) piece.disabled = true;
+        const complete = placed.size === expected.length;
+        showFeedback(complete ? "أحسنت! طابقت أسماء الأشكال كلها. 🌟" : "أحسنت! اسحب الاسم التالي إلى شكله.", complete);
+      });
+      return;
+    }
+
+    if (["number_sort", "addition_build", "operation_match", "expanded_number", "regrouping_build"].includes(type)) {
       const expected = game.order || [];
       const placed = Array(expected.length).fill(null);
       const consumed = new Set();
@@ -857,30 +914,56 @@ window.LessonGames = (function () {
       const points = root.querySelectorAll("[data-connect-point]");
       const lines = root.querySelectorAll("[data-connect-line]");
       const sequence = [];
+      function connectPoint(index) {
+        if (sequence.includes(index) || sequence.length >= points.length) return;
+        if (sequence.length) {
+          const firstIndex = sequence[sequence.length - 1];
+          const first = points[firstIndex], second = points[index];
+          const line = lines[sequence.length - 1];
+          line.setAttribute("x1", first.getAttribute("cx"));
+          line.setAttribute("y1", first.getAttribute("cy"));
+          line.setAttribute("x2", second.getAttribute("cx"));
+          line.setAttribute("y2", second.getAttribute("cy"));
+          line.classList.add("is-connected");
+        }
+        sequence.push(index);
+        points[index].classList.add("is-connected");
+        if (type === "triangle_connect" && sequence.length === points.length) {
+          const last = points[sequence[sequence.length - 1]];
+          const first = points[sequence[0]];
+          lines[sequence.length - 1].setAttribute("x1", last.getAttribute("cx"));
+          lines[sequence.length - 1].setAttribute("y1", last.getAttribute("cy"));
+          lines[sequence.length - 1].setAttribute("x2", first.getAttribute("cx"));
+          lines[sequence.length - 1].setAttribute("y2", first.getAttribute("cy"));
+          lines[sequence.length - 1].classList.add("is-connected");
+        }
+        const complete = sequence.length === points.length;
+        showFeedback(complete ? (type === "triangle_connect" ? "أحسنت! أغلقت المثلث ووصلت رؤوسه. 🔺" : "رسمت الشكل المطلوب! ✏️") :
+          "اختر النقطة التالية أو اسحب إليها لرسم الضلع.", complete);
+      }
+      let dragStart = null;
       points.forEach(function (point) {
-        point.addEventListener("click", function () {
-          const index = Number(point.dataset.connectPoint);
-          if (sequence.includes(index)) return;
-          sequence.push(index);
-          point.classList.add("is-connected");
-          if (sequence.length > 1) {
-            const lineIndex = sequence.length - 2;
-            const first = points[sequence[lineIndex]], second = points[index];
-            const firstStyle = getComputedStyle(first), secondStyle = getComputedStyle(second);
-            lines[lineIndex].setAttribute("x1", firstStyle.getPropertyValue("--point-x"));
-            lines[lineIndex].setAttribute("y1", firstStyle.getPropertyValue("--point-y"));
-            lines[lineIndex].setAttribute("x2", secondStyle.getPropertyValue("--point-x"));
-            lines[lineIndex].setAttribute("y2", secondStyle.getPropertyValue("--point-y"));
+        point.addEventListener("click", function () { connectPoint(Number(point.dataset.connectPoint)); });
+        point.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            connectPoint(Number(point.dataset.connectPoint));
           }
-          if (type === "triangle_connect" && sequence.length === 3) {
-            lines[2].setAttribute("x1", getComputedStyle(points[index]).getPropertyValue("--point-x"));
-            lines[2].setAttribute("y1", getComputedStyle(points[index]).getPropertyValue("--point-y"));
-            lines[2].setAttribute("x2", getComputedStyle(points[sequence[0]]).getPropertyValue("--point-x"));
-            lines[2].setAttribute("y2", getComputedStyle(points[sequence[0]]).getPropertyValue("--point-y"));
-          }
-          const complete = sequence.length === points.length;
-          showFeedback(complete ? "رسمت الشكل المطلوب! ✏️" : "اختر النقطة التالية لتكمل الرسم.", complete);
         });
+        point.addEventListener("pointerdown", function () {
+          dragStart = Number(point.dataset.connectPoint);
+        });
+      });
+      const board = root.querySelector("[data-connect-board]");
+      board.addEventListener("pointerup", function (event) {
+        if (dragStart === null) return;
+        const end = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-connect-point]");
+        if (end) {
+          const start = dragStart;
+          if (!sequence.length) connectPoint(start);
+          if (Number(end.dataset.connectPoint) !== start) connectPoint(Number(end.dataset.connectPoint));
+        }
+        dragStart = null;
       });
       return;
     }
@@ -888,14 +971,20 @@ window.LessonGames = (function () {
     if (type === "shape_builder") {
       let filled = 0;
       root.querySelectorAll("[data-shape-cell]").forEach(function (cell) {
-        cell.addEventListener("click", function () {
+        function plantCell() {
           if (cell.classList.contains("is-filled")) return;
           cell.classList.add("is-filled");
-          cell.textContent = "🟦";
           filled += 1;
           root.querySelector("[data-shape-count]").textContent = String(filled);
           const correct = filled === Number(game.targetCells || 8);
           showFeedback(correct ? "أكملت الشكل بعدد المربعات المطلوب. 🟦" : "أضف المربعات حتى تصل للعدد المطلوب.", correct);
+        }
+        cell.addEventListener("click", plantCell);
+        cell.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            plantCell();
+          }
         });
       });
       return;
