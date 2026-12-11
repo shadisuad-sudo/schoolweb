@@ -27,6 +27,7 @@
           "id": "u1-l1",
           "title": "العدد واحد",
           "isGoldStandard": true,
+          "gameType": "counting",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -48,14 +49,17 @@
             "correct": "1"
           },
           "game": {
-            "title": "اسحب القمر الواحد",
-            "type": "drag",
-            "target": "السماء",
-            "items": [
-              "قمر واحد",
-              "ثلاثة نجوم"
+            "title": "عدّ القمر الواحد",
+            "type": "counting",
+            "prompt": "كم قمرًا في السماء؟",
+            "item": "🌙",
+            "displayCount": 1,
+            "options": [
+              "1",
+              "2",
+              "3"
             ],
-            "success": "أحسنت! هذا قمر واحد"
+            "correct": "1"
           },
           "assessment": [
             {
@@ -118,6 +122,7 @@
           "id": "u1-l2",
           "title": "العدد اثنان",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -129,8 +134,17 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد اثنان",
-            "type": "cards"
+            "title": "عدّ التفاحتين",
+            "type": "counting",
+            "prompt": "كم تفاحة ترى؟",
+            "item": "🍎",
+            "displayCount": 2,
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": "2"
           },
           "assessment": [
             {
@@ -175,6 +189,7 @@
           "id": "u1-l3",
           "title": "العدد ثلاثة",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -186,8 +201,17 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد ثلاثة",
-            "type": "cards"
+            "title": "عدّ النجوم الثلاث",
+            "type": "counting",
+            "prompt": "كم نجمة ترى؟",
+            "item": "⭐",
+            "displayCount": 3,
+            "options": [
+              "2",
+              "3",
+              "4"
+            ],
+            "correct": "3"
           },
           "assessment": [
             {
@@ -232,6 +256,7 @@
           "id": "u1-l4",
           "title": "العدد أربعة",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -243,8 +268,17 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد أربعة",
-            "type": "cards"
+            "title": "عدّ التفاحات الأربع",
+            "type": "counting",
+            "prompt": "كم تفاحة في السلة؟",
+            "item": "🍎",
+            "displayCount": 4,
+            "options": [
+              "3",
+              "4",
+              "5"
+            ],
+            "correct": "4"
           },
           "assessment": [
             {
@@ -289,6 +323,7 @@
           "id": "u1-l5",
           "title": "العدد خمسة",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -300,8 +335,16 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد خمسة",
-            "type": "cards"
+            "title": "عدّ أصابع اليد",
+            "type": "counting",
+            "prompt": "كم إصبعًا في اليد الواحدة؟",
+            "visual": "🖐️",
+            "options": [
+              "4",
+              "5",
+              "6"
+            ],
+            "correct": "5"
           },
           "assessment": [
             {
@@ -346,6 +389,7 @@
           "id": "u1-l6",
           "title": "العدد ستة",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -357,8 +401,17 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد ستة",
-            "type": "cards"
+            "title": "عدّ البالونات الست",
+            "type": "counting",
+            "prompt": "كم بالونًا في الصورة؟",
+            "item": "🎈",
+            "displayCount": 6,
+            "options": [
+              "5",
+              "6",
+              "7"
+            ],
+            "correct": "6"
           },
           "assessment": [
             {
@@ -403,6 +456,7 @@
           "id": "u1-l7",
           "title": "العدد سبعة",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -414,8 +468,17 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد سبعة",
-            "type": "cards"
+            "title": "عدّ الأسماك السبع",
+            "type": "counting",
+            "prompt": "كم سمكة ترى؟",
+            "item": "🐟",
+            "displayCount": 7,
+            "options": [
+              "6",
+              "7",
+              "8"
+            ],
+            "correct": "7"
           },
           "assessment": [
             {
@@ -460,6 +523,7 @@
           "id": "u1-l8",
           "title": "العدد ثمانية",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -471,8 +535,17 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد ثمانية",
-            "type": "cards"
+            "title": "عدّ الكرات الثماني",
+            "type": "counting",
+            "prompt": "كم كرة في الصندوق؟",
+            "item": "⚽",
+            "displayCount": 8,
+            "options": [
+              "7",
+              "8",
+              "9"
+            ],
+            "correct": "8"
           },
           "assessment": [
             {
@@ -517,6 +590,7 @@
           "id": "u1-l9",
           "title": "العدد تسعة",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -528,8 +602,17 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد تسعة",
-            "type": "cards"
+            "title": "عدّ الأزهار التسع",
+            "type": "counting",
+            "prompt": "كم زهرة في الحديقة؟",
+            "item": "🌼",
+            "displayCount": 9,
+            "options": [
+              "8",
+              "9",
+              "10"
+            ],
+            "correct": "9"
           },
           "assessment": [
             {
@@ -574,6 +657,7 @@
           "id": "u1-l10",
           "title": "مراجعة الوحدة",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -584,8 +668,25 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "طابق العدد مع مجموعته",
+            "type": "matching",
+            "prompt": "طابق كل مجموعة مع العدد المناسب.",
+            "leftLabel": "المجموعة",
+            "rightLabel": "العدد",
+            "pairs": [
+              {
+                "left": "⭐",
+                "right": "1"
+              },
+              {
+                "left": "⭐⭐",
+                "right": "2"
+              },
+              {
+                "left": "⭐⭐⭐",
+                "right": "3"
+              }
+            ]
           },
           "assessment": [
             {
@@ -648,6 +749,7 @@
           "id": "u2-l1",
           "title": "مقارنة عددين",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "market",
           "themeB": "forest",
           "objectives": [
@@ -658,8 +760,21 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "ضع علامة الأكبر",
-            "type": "cards"
+            "title": "طابق المجموعة مع وصفها",
+            "type": "matching",
+            "prompt": "طابق كل مجموعة مع الوصف المناسب لها.",
+            "leftLabel": "التفاحات",
+            "rightLabel": "الوصف",
+            "pairs": [
+              {
+                "left": "🍎🍎🍎",
+                "right": "أقل"
+              },
+              {
+                "left": "🍎🍎🍎🍎🍎",
+                "right": "أكثر"
+              }
+            ]
           },
           "assessment": [
             {
@@ -704,6 +819,7 @@
           "id": "u2-l2",
           "title": "الترتيب التصاعدي",
           "isGoldStandard": false,
+          "gameType": "sorting",
           "themeA": "market",
           "themeB": "forest",
           "objectives": [
@@ -714,8 +830,19 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "رتب البطاقات",
-            "type": "cards"
+            "title": "رتّب تصاعديًا",
+            "type": "sorting",
+            "prompt": "اسحب الأعداد أو اخترها من الأصغر إلى الأكبر.",
+            "items": [
+              "3",
+              "1",
+              "2"
+            ],
+            "order": [
+              "1",
+              "2",
+              "3"
+            ]
           },
           "assessment": [
             {
@@ -760,6 +887,7 @@
           "id": "u2-l3",
           "title": "الترتيب التنازلي",
           "isGoldStandard": false,
+          "gameType": "sorting",
           "themeA": "market",
           "themeB": "forest",
           "objectives": [
@@ -770,8 +898,19 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "رتب البطاقات",
-            "type": "cards"
+            "title": "رتّب تنازليًا",
+            "type": "sorting",
+            "prompt": "اسحب الأعداد أو اخترها من الأكبر إلى الأصغر.",
+            "items": [
+              "2",
+              "4",
+              "3"
+            ],
+            "order": [
+              "4",
+              "3",
+              "2"
+            ]
           },
           "assessment": [
             {
@@ -816,6 +955,7 @@
           "id": "u2-l4",
           "title": "العدد التالي",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "market",
           "themeB": "forest",
           "objectives": [
@@ -826,8 +966,25 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد التالي",
-            "type": "cards"
+            "title": "طابق العدد مع العدد التالي",
+            "type": "matching",
+            "prompt": "اختر العدد الذي يأتي بعد كل عدد.",
+            "leftLabel": "العدد",
+            "rightLabel": "التالي",
+            "pairs": [
+              {
+                "left": "4",
+                "right": "5"
+              },
+              {
+                "left": "6",
+                "right": "7"
+              },
+              {
+                "left": "8",
+                "right": "9"
+              }
+            ]
           },
           "assessment": [
             {
@@ -872,6 +1029,7 @@
           "id": "u2-l5",
           "title": "العدد السابق",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "market",
           "themeB": "forest",
           "objectives": [
@@ -882,8 +1040,25 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد السابق",
-            "type": "cards"
+            "title": "طابق العدد مع العدد السابق",
+            "type": "matching",
+            "prompt": "اختر العدد الذي يأتي قبل كل عدد.",
+            "leftLabel": "العدد",
+            "rightLabel": "السابق",
+            "pairs": [
+              {
+                "left": "5",
+                "right": "4"
+              },
+              {
+                "left": "7",
+                "right": "6"
+              },
+              {
+                "left": "9",
+                "right": "8"
+              }
+            ]
           },
           "assessment": [
             {
@@ -928,6 +1103,7 @@
           "id": "u2-l6",
           "title": "العدد الترتيبي",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "market",
           "themeB": "forest",
           "objectives": [
@@ -938,8 +1114,25 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "رتب البطاقات",
-            "type": "cards"
+            "title": "طابق الترتيب مع المتسابق",
+            "type": "matching",
+            "prompt": "طابق كل ميدالية مع ترتيب صاحبها.",
+            "leftLabel": "الميدالية",
+            "rightLabel": "الترتيب",
+            "pairs": [
+              {
+                "left": "🥇",
+                "right": "الأول"
+              },
+              {
+                "left": "🥈",
+                "right": "الثاني"
+              },
+              {
+                "left": "🥉",
+                "right": "الثالث"
+              }
+            ]
           },
           "assessment": [
             {
@@ -983,6 +1176,7 @@
         {
           "id": "u2-l7",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "market",
           "themeB": "forest",
           "character": "new",
@@ -1017,8 +1211,21 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "طابق العدد مع وصفه",
+            "type": "matching",
+            "prompt": "اختر الوصف المناسب لكل عدد.",
+            "leftLabel": "العدد",
+            "rightLabel": "الوصف",
+            "pairs": [
+              {
+                "left": "2",
+                "right": "الأصغر"
+              },
+              {
+                "left": "7",
+                "right": "الأكبر"
+              }
+            ]
           },
           "assessment": [
             {
@@ -1056,6 +1263,7 @@
           "id": "u3-l1",
           "title": "العدد صفر",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "farm",
           "themeB": "lab",
           "objectives": [
@@ -1066,8 +1274,17 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد صفر",
-            "type": "cards"
+            "title": "عدّ التفاحات في السلة",
+            "type": "counting",
+            "prompt": "كم تفاحة في السلة الفارغة؟",
+            "item": "🍎",
+            "displayCount": 0,
+            "options": [
+              "0",
+              "1",
+              "2"
+            ],
+            "correct": "0"
           },
           "assessment": [
             {
@@ -1112,6 +1329,7 @@
           "id": "u3-l2",
           "title": "مكونات الأعداد (أولاً)",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "lab",
           "objectives": [
@@ -1122,8 +1340,21 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مكونات الأعداد (أولاً)",
-            "type": "cards"
+            "title": "اجمع الكرات",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الجمع إلى السلة.",
+            "equation": "2 + 1 = ؟",
+            "item": "⚽",
+            "leftCount": 2,
+            "operator": "+",
+            "rightCount": 1,
+            "target": "سلة الجمع",
+            "options": [
+              "2",
+              "3",
+              "4"
+            ],
+            "correct": "3"
           },
           "assessment": [
             {
@@ -1168,6 +1399,7 @@
           "id": "u3-l3",
           "title": "مكونات الأعداد (ثانياً)",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "lab",
           "objectives": [
@@ -1178,8 +1410,21 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مكونات الأعداد (ثانياً)",
-            "type": "cards"
+            "title": "كوّن العدد خمسة",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الجمع إلى السلة.",
+            "equation": "3 + 2 = ؟",
+            "item": "🍊",
+            "leftCount": 3,
+            "operator": "+",
+            "rightCount": 2,
+            "target": "سلة الجمع",
+            "options": [
+              "4",
+              "5",
+              "6"
+            ],
+            "correct": "5"
           },
           "assessment": [
             {
@@ -1224,6 +1469,7 @@
           "id": "u3-l4",
           "title": "الجمع ضمن العدد 9",
           "isGoldStandard": true,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "lab",
           "objectives": [
@@ -1245,14 +1491,22 @@
             "correct": "3"
           },
           "game": {
-            "title": "اسحب التفاحات إلى السلة",
-            "type": "drag",
+            "title": "اجمع الكرات في السلة",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الجمع إلى السلة.",
+            "equation": "2 + 3 = ؟",
+            "item": "⚽",
+            "leftCount": 2,
+            "operator": "+",
+            "rightCount": 3,
             "target": "سلة الجمع",
-            "items": [
-              "تفاحتان",
-              "ثلاث تفاحات"
+            "choiceItem": "⚽",
+            "options": [
+              "4",
+              "5",
+              "6"
             ],
-            "success": "أحسنت! وجدت المجموع"
+            "correct": "5"
           },
           "assessment": [
             {
@@ -1314,6 +1568,7 @@
         {
           "id": "u3-l5",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "lab",
           "character": "new",
@@ -1348,8 +1603,21 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "راجع الجمع",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الجمع إلى السلة.",
+            "equation": "1 + 1 = ؟",
+            "item": "🍎",
+            "leftCount": 1,
+            "operator": "+",
+            "rightCount": 1,
+            "target": "سلة الجمع",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": "2"
           },
           "assessment": [
             {
@@ -1385,6 +1653,7 @@
           "id": "u4-l1",
           "title": "الطرح ضمن العدد 9",
           "isGoldStandard": true,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "lab",
           "objectives": [
@@ -1406,14 +1675,21 @@
             "correct": "3"
           },
           "game": {
-            "title": "اسحب كرتين إلى سلة المهملات",
-            "type": "drag",
-            "target": "سلة المختبر",
-            "items": [
-              "5 كرات",
-              "سلة مهملات"
+            "title": "اطرح الكرات",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الطرح إلى الصندوق.",
+            "equation": "5 − 2 = ؟",
+            "item": "🔵",
+            "leftCount": 5,
+            "operator": "−",
+            "rightCount": 2,
+            "target": "صندوق الباقي",
+            "options": [
+              "2",
+              "3",
+              "4"
             ],
-            "success": "أحسنت! تبقى 3 كرات"
+            "correct": "3"
           },
           "assessment": [
             {
@@ -1476,6 +1752,7 @@
           "id": "u4-l2",
           "title": "العلاقة بين الجمع والطرح",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "lab",
           "objectives": [
@@ -1486,8 +1763,21 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب العناصر المطروحة",
-            "type": "cards"
+            "title": "اربط الجمع بالطرح",
+            "type": "drag-drop",
+            "prompt": "إذا كان 2 + 3 = 5، اسحب ناتج 5 − 3.",
+            "equation": "5 − 3 = ؟",
+            "item": "🔵",
+            "leftCount": 5,
+            "operator": "−",
+            "rightCount": 3,
+            "target": "صندوق الإجابة",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": "2"
           },
           "assessment": [
             {
@@ -1532,6 +1822,7 @@
           "id": "u4-l3",
           "title": "مراجعة الوحدة",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "farm",
           "themeB": "lab",
           "objectives": [
@@ -1542,8 +1833,21 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "راجع الطرح",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج الطرح إلى الصندوق.",
+            "equation": "4 − 2 = ؟",
+            "item": "🍎",
+            "leftCount": 4,
+            "operator": "−",
+            "rightCount": 2,
+            "target": "صندوق الباقي",
+            "options": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": "2"
           },
           "assessment": [
             {
@@ -1603,6 +1907,7 @@
           "id": "u5-l1",
           "title": "العدد 10 ومكوناته",
           "isGoldStandard": false,
+          "gameType": "counting",
           "themeA": "class",
           "themeB": "sea",
           "objectives": [
@@ -1613,8 +1918,16 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد 10 ومكوناته",
-            "type": "cards"
+            "title": "عدّ أصابع اليدين",
+            "type": "counting",
+            "prompt": "كم إصبعًا في اليدين معًا؟",
+            "visual": "🖐️　🖐️",
+            "options": [
+              "5",
+              "10",
+              "15"
+            ],
+            "correct": "10"
           },
           "assessment": [
             {
@@ -1659,6 +1972,7 @@
           "id": "u5-l2",
           "title": "الأعداد من 11-19",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "class",
           "themeB": "sea",
           "objectives": [
@@ -1669,8 +1983,25 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: الأعداد من 11-19",
-            "type": "cards"
+            "title": "طابق العدد مع العدد التالي",
+            "type": "matching",
+            "prompt": "طابق كل عدد مع العدد الذي يأتي بعده.",
+            "leftLabel": "العدد",
+            "rightLabel": "التالي",
+            "pairs": [
+              {
+                "left": "11",
+                "right": "12"
+              },
+              {
+                "left": "15",
+                "right": "16"
+              },
+              {
+                "left": "18",
+                "right": "19"
+              }
+            ]
           },
           "assessment": [
             {
@@ -1715,6 +2046,7 @@
           "id": "u5-l3",
           "title": "العدد 20 ومكوناته",
           "isGoldStandard": false,
+          "gameType": "drag-drop",
           "themeA": "class",
           "themeB": "sea",
           "objectives": [
@@ -1725,8 +2057,21 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "اسحب عناصر بعدد العدد 20 ومكوناته",
-            "type": "cards"
+            "title": "اجمع العشرتين",
+            "type": "drag-drop",
+            "prompt": "اسحب ناتج 10 + 10 إلى السلة.",
+            "equation": "10 + 10 = ؟",
+            "item": "🟡",
+            "leftCount": 10,
+            "operator": "+",
+            "rightCount": 10,
+            "target": "سلة الجمع",
+            "options": [
+              "15",
+              "20",
+              "25"
+            ],
+            "correct": "20"
           },
           "assessment": [
             {
@@ -1771,6 +2116,7 @@
           "id": "u5-l4",
           "title": "مراجعة الوحدة",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "class",
           "themeB": "sea",
           "objectives": [
@@ -1781,8 +2127,21 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "قارن العددين",
+            "type": "matching",
+            "prompt": "طابق كل عدد مع وصفه مقارنةً بالعدد الآخر.",
+            "leftLabel": "العدد",
+            "rightLabel": "الوصف",
+            "pairs": [
+              {
+                "left": "15",
+                "right": "أصغر من 18"
+              },
+              {
+                "left": "18",
+                "right": "أكبر من 15"
+              }
+            ]
           },
           "assessment": [
             {
@@ -1841,6 +2200,7 @@
           "id": "u6-l1",
           "title": "قياس الطول",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "body",
           "themeB": "city",
           "objectives": [
@@ -1851,8 +2211,25 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: قياس الطول",
-            "type": "cards"
+            "title": "طابق أداة القياس",
+            "type": "matching",
+            "prompt": "طابق كل أداة مع ما نقيسه بها.",
+            "leftLabel": "الأداة",
+            "rightLabel": "نقيس بها",
+            "pairs": [
+              {
+                "left": "📏 المسطرة",
+                "right": "الطول"
+              },
+              {
+                "left": "⚖️ الميزان",
+                "right": "الوزن"
+              },
+              {
+                "left": "🕒 الساعة",
+                "right": "الوقت"
+              }
+            ]
           },
           "assessment": [
             {
@@ -1897,6 +2274,7 @@
           "id": "u6-l2",
           "title": "قياس الزمن",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "body",
           "themeB": "city",
           "objectives": [
@@ -1907,8 +2285,25 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: قياس الزمن",
-            "type": "cards"
+            "title": "طابق الأداة مع وظيفتها",
+            "type": "matching",
+            "prompt": "اختر ما تخبرنا به كل أداة.",
+            "leftLabel": "الأداة",
+            "rightLabel": "وظيفتها",
+            "pairs": [
+              {
+                "left": "🕒 الساعة",
+                "right": "الوقت"
+              },
+              {
+                "left": "📏 المسطرة",
+                "right": "الطول"
+              },
+              {
+                "left": "⚖️ الميزان",
+                "right": "الوزن"
+              }
+            ]
           },
           "assessment": [
             {
@@ -1953,6 +2348,7 @@
           "id": "u6-l3",
           "title": "مراجعة الوحدة",
           "isGoldStandard": false,
+          "gameType": "matching",
           "themeA": "body",
           "themeB": "city",
           "objectives": [
@@ -1963,8 +2359,25 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "نشاط: مراجعة الوحدة",
-            "type": "cards"
+            "title": "راجع أدوات القياس",
+            "type": "matching",
+            "prompt": "طابق كل شيء مع الصفة التي نقيسها.",
+            "leftLabel": "الأداة",
+            "rightLabel": "الصفة",
+            "pairs": [
+              {
+                "left": "📏",
+                "right": "الطول"
+              },
+              {
+                "left": "⚖️",
+                "right": "الوزن"
+              },
+              {
+                "left": "🕒",
+                "right": "الوقت"
+              }
+            ]
           },
           "assessment": [
             {

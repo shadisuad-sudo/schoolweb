@@ -145,3 +145,42 @@ h2 { font-size: 32px; }
 @media (prefers-reduced-motion: reduce) { .viewer-section { animation:none; } }
 @media print { .viewer-page * { visibility:hidden; }.viewer-page .viewer-worksheet,.viewer-page .viewer-worksheet * { visibility:visible; }.viewer-page .viewer-worksheet { position:absolute; inset:0; width:100%; min-height:100vh; box-shadow:none; } }
 .viewer-game-icon { font-size:54px; }.viewer-game-choices { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }.viewer-game-choices button { min-height:100px; max-width:220px; padding:12px; border:0; border-radius:20px; background:#F5F5FF; color:#1A1A3E; font:inherit; font-size:.72rem; font-weight:800; }.viewer-game-feedback { min-height:30px; color:#6B8E23; font-weight:800; }.world-space .viewer-game-feedback { color:#FFD700; }.viewer-moon { cursor:grab; transition:transform 200ms ease; }.viewer-moon.solved { transform:translateY(-20px) scale(1.1); }
+.lesson-game { display:grid; width:100%; gap:12px; padding:16px; border-radius:20px; background:rgba(255,255,255,.92); color:#24324A; font-size:16px; text-align:center; }
+.lesson-game .game-title { margin:0; font-size:23px; }
+.game-prompt { margin:0; font-size:17px; font-weight:700; line-height:1.5; }
+.game-equation { margin:0; color:#4A90D9; font-size:26px; font-weight:800; direction:ltr; }
+.counting-items { display:grid; grid-template-columns:repeat(5,minmax(28px,1fr)); gap:6px; justify-items:center; align-items:center; width:100%; min-height:58px; }
+.game-object { display:grid; place-items:center; min-width:32px; min-height:38px; font-size:34px; line-height:1; }
+.game-visual-text { display:block; font-size:42px; line-height:1.2; }
+.game-empty-basket { display:block; font-size:42px; line-height:1.2; }
+.game-answer-options,.sorting-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.game-choice,.sorting-slot,.game-drop-zone { min-width:0; min-height:58px; padding:8px; border:2px solid #DCE3E9; border-radius:14px; background:#fff; color:#24324A; font:inherit; font-size:18px; font-weight:800; cursor:pointer; touch-action:manipulation; user-select:none; }
+.game-choice.is-selected { border-color:#4A90D9; background:#EAF4FF; }
+.game-choice-items { display:grid; grid-template-columns:repeat(3,minmax(12px,1fr)); justify-items:center; align-items:center; gap:0 2px; }
+.game-choice-items .game-object { min-width:12px; min-height:17px; font-size:14px; }
+.game-choice.is-matched,.sorting-slot.is-filled { border-color:#6B8E23; background:#EEF5E8; color:#4D6C19; }
+.game-choice:disabled,.sorting-slot:disabled { cursor:default; opacity:.72; }
+.game-draggable { cursor:grab; }
+.game-drop-zone { display:grid; align-content:center; justify-items:center; gap:4px; width:100%; min-height:80px; border:3px dashed #6B8E23; background:#F3F8EA; }
+.game-drop-zone strong { font-size:16px; }
+.operation-groups { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; }
+.operation-group { display:grid; grid-template-columns:repeat(5,minmax(18px,1fr)); justify-items:center; align-items:center; gap:2px; width:min(42%,180px); min-height:50px; }
+.operation-group .game-object { min-width:18px; min-height:24px; font-size:20px; }
+.operation-sign { font-size:24px; }
+.matching-board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.matching-column { display:grid; align-content:start; gap:7px; min-width:0; }
+.matching-column h3 { margin:0; font-size:14px; }
+.matching-choice { min-height:54px; overflow-wrap:anywhere; font-size:15px; }
+.sorting-slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.sorting-slot { min-height:54px; font-size:16px; }
+.game-feedback { min-height:24px; margin:0; color:#A25A00; font-size:15px; font-weight:800; }
+.game-feedback.is-correct { color:#4D6C19; }
+.game-feedback.is-wrong { color:#A33A2B; }
+.world-space .lesson-game { background:rgba(255,255,255,.95); color:#24324A; }
+@media (max-width:390px) {
+  .lesson-game { gap:9px; padding:12px; }
+  .lesson-game .game-title { font-size:20px; }
+  .game-prompt { font-size:15px; }
+  .game-choice,.sorting-slot { min-height:52px; padding:6px; }
+  .game-object { min-width:28px; font-size:30px; }
+}

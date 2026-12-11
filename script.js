@@ -2,6 +2,7 @@
   "use strict";
 
   const page = window.location.pathname.split("/").pop() || "index.html";
+  if (page === "lesson-viewer.html") return;
   const storedHome = localStorage.getItem("olive-home") || "home.html";
   let toggle = document.querySelector("[data-home-toggle]");
 
@@ -260,6 +261,239 @@
       if (control.classList.contains("switch")) control.classList.toggle("on");
     });
   });
+})();
+
+window.LessonGames = (function () {
+  "use strict";
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character];
+    });
+  }
+
+  function gameItems(item, count) {
+    const safeCount = Math.max(0, Math.min(20, Number(count) || 0));
+    if (!safeCount) return '<span class="game-empty-basket" aria-label="سلة فارغة">🧺</span>';
+    return Array.from({ length: safeCount }, function () {
+      return '<span class="game-object" aria-hidden="true">' + escapeHtml(item || "⭐") + "</span>";
+    }).join("");
+  }
+
+  function render(lesson) {
+    const game = lesson.game || {};
+    const type = lesson.gameType || game.gameType;
+    const title = escapeHtml(game.title || "لعبة الدرس");
+    const prompt = escapeHtml(game.prompt || game.title || "جرّب اللعبة");
+    let activity = "";
+
+    if (type === "counting") {
+      const options = game.options || [];
+      const visual = game.visual
+        ? '<span class="game-visual-text" aria-hidden="true">' + escapeHtml(game.visual) + "</span>"
+        : gameItems(game.item, game.displayCount ?? game.count);
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="counting-items" role="img" aria-label="' + prompt + '">' +
+        visual +
+        '</div><div class="game-answer-options">' + options.map(function (option) {
+          return '<button type="button" class="game-choice" data-count-answer="' + escapeHtml(option) + '">' + escapeHtml(option) + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "drag-drop") {
+      const hasGroups = Number.isFinite(Number(game.leftCount)) && Number.isFinite(Number(game.rightCount));
+      const groups = hasGroups
+        ? '<div class="operation-groups"><div class="operation-group" aria-label="' + escapeHtml(game.leftCount) + ' عناصر">' + gameItems(game.item, game.leftCount) +
+          '</div><strong class="operation-sign">' + escapeHtml(game.operator || "+") + '</strong><div class="operation-group" aria-label="' +
+          escapeHtml(game.rightCount) + ' عناصر">' + gameItems(game.item, game.rightCount) + "</div></div>"
+        : "";
+      const equation = game.equation ? '<p class="game-equation">' + escapeHtml(game.equation) + "</p>" : "";
+      activity = '<p class="game-prompt">' + prompt + '</p>' + equation + groups +
+        '<button type="button" class="game-drop-zone" data-drop-target><span>' + escapeHtml(game.target || "صندوق الإجابة") +
+        '</span><strong data-drop-result>اسحب الإجابة إلى هنا</strong></button><div class="game-answer-options">' +
+        (game.options || []).map(function (option) {
+          const label = game.choiceItem
+            ? '<span class="game-choice-items">' + gameItems(game.choiceItem, option) + "</span>"
+            : escapeHtml(option);
+          return '<button type="button" class="game-choice game-draggable" aria-label="الإجابة ' + escapeHtml(option) + '" draggable="true" data-drag-choice="' + escapeHtml(option) + '">' + label + "</button>";
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "matching") {
+      const pairs = game.pairs || [];
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="matching-board"><div class="matching-column"><h3>' +
+        escapeHtml(game.leftLabel || "طابق") + "</h3>" + pairs.map(function (pair, index) {
+          return '<button type="button" class="game-choice matching-choice" data-match-side="left" data-match-index="' + index + '">' + escapeHtml(pair.left) + "</button>";
+        }).join("") + '</div><div class="matching-column"><h3>' + escapeHtml(game.rightLabel || "مع") + "</h3>" +
+        pairs.map(function (pair, index) {
+          return '<button type="button" class="game-choice matching-choice" data-match-side="right" data-match-index="' + index + '">' + escapeHtml(pair.right) + "</button>";
+        }).join("") + '</div></div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else if (type === "sorting") {
+      const order = game.order || [];
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="sorting-options">' + (game.items || []).map(function (item) {
+        return '<button type="button" class="game-choice game-draggable" draggable="true" data-sort-choice="' + escapeHtml(item) + '">' + escapeHtml(item) + "</button>";
+      }).join("") + '</div><div class="sorting-slots">' + order.map(function (_, index) {
+        return '<button type="button" class="sorting-slot" data-sort-slot="' + index + '"' + (index ? " disabled" : "") + ">المكان " + (index + 1) + "</button>";
+      }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    } else {
+      activity = '<p class="game-prompt">' + prompt + '</p><div class="game-answer-options"><button type="button" class="game-choice" data-legacy-game-answer="correct">' +
+        title + '</button><button type="button" class="game-choice" data-legacy-game-answer="wrong">خيار آخر</button></div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+
+    return '<div class="lesson-game" data-game-root data-game-type="' + escapeHtml(type || "legacy") + '"><h2 class="game-title">' +
+      title + "</h2>" + activity + "</div>";
+  }
+
+  function bind(root, lesson) {
+    if (!root) return;
+    const game = lesson.game || {};
+    const type = lesson.gameType || game.gameType;
+    const feedback = root.querySelector(".game-feedback");
+    function showFeedback(message, success) {
+      feedback.textContent = message;
+      feedback.classList.toggle("is-correct", success === true);
+      feedback.classList.toggle("is-wrong", success === false);
+    }
+
+    if (type === "counting") {
+      root.querySelectorAll("[data-count-answer]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const correct = String(button.dataset.countAnswer) === String(game.correct);
+          if (correct) {
+            showFeedback("أحسنت! 🌟", true);
+            root.querySelectorAll("[data-count-answer]").forEach(function (answer) { answer.disabled = true; });
+          } else {
+            showFeedback("جرب مرة أخرى", false);
+          }
+        });
+      });
+      return;
+    }
+
+    if (type === "drag-drop") {
+      const target = root.querySelector("[data-drop-target]");
+      const result = root.querySelector("[data-drop-result]");
+      let selectedAnswer = null;
+      function checkAnswer(value) {
+        const correct = String(value) === String(game.correct);
+        if (correct) {
+          result.textContent = String(value);
+          target.disabled = true;
+          root.querySelectorAll("[data-drag-choice]").forEach(function (choice) { choice.disabled = true; });
+          showFeedback("أحسنت! 🌟", true);
+        } else {
+          showFeedback("هذه ليست في المكان الصحيح، جرّب مرة أخرى.", false);
+        }
+      }
+      root.querySelectorAll("[data-drag-choice]").forEach(function (choice) {
+        choice.addEventListener("click", function () {
+          selectedAnswer = choice.dataset.dragChoice;
+          root.querySelectorAll("[data-drag-choice]").forEach(function (item) { item.classList.toggle("is-selected", item === choice); });
+          showFeedback("اضغط صندوق الإجابة أو اسحب البطاقة إليه.", null);
+        });
+        choice.addEventListener("dragstart", function (event) {
+          selectedAnswer = choice.dataset.dragChoice;
+          event.dataTransfer.setData("text/plain", selectedAnswer);
+          event.dataTransfer.effectAllowed = "move";
+        });
+      });
+      target.addEventListener("click", function () {
+        if (selectedAnswer !== null) checkAnswer(selectedAnswer);
+      });
+      target.addEventListener("dragover", function (event) { event.preventDefault(); });
+      target.addEventListener("drop", function (event) {
+        event.preventDefault();
+        checkAnswer(event.dataTransfer.getData("text/plain"));
+      });
+      return;
+    }
+
+    if (type === "matching") {
+      let selectedLeft = null;
+      const matched = new Set();
+      root.querySelectorAll("[data-match-side]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const index = Number(button.dataset.matchIndex);
+          if (matched.has(index)) return;
+          if (button.dataset.matchSide === "left") {
+            selectedLeft = index;
+            root.querySelectorAll('[data-match-side="left"]').forEach(function (item) { item.classList.toggle("is-selected", item === button); });
+            showFeedback("اختر البطاقة المطابقة من المجموعة الثانية.", null);
+            return;
+          }
+          if (selectedLeft === null) {
+            showFeedback("ابدأ باختيار بطاقة من المجموعة الأولى.", false);
+            return;
+          }
+          if (selectedLeft === index) {
+            matched.add(index);
+            root.querySelectorAll('[data-match-index="' + index + '"]').forEach(function (item) {
+              item.classList.add("is-matched");
+              item.classList.remove("is-selected");
+              item.disabled = true;
+            });
+            selectedLeft = null;
+            showFeedback(matched.size === (game.pairs || []).length ? "أحسنت! طابقت كل البطاقات. 🌟" : "أحسنت! هذا تطابق صحيح.", true);
+            return;
+          }
+          root.querySelectorAll('[data-match-side="left"]').forEach(function (item) { item.classList.remove("is-selected"); });
+          selectedLeft = null;
+          showFeedback("جرب مرة أخرى", false);
+        });
+      });
+      return;
+    }
+
+    if (type === "sorting") {
+      const order = game.order || [];
+      let selectedValue = null;
+      let nextSlot = 0;
+      function place(value, slotIndex) {
+        if (slotIndex !== nextSlot || String(value) !== String(order[nextSlot])) {
+          showFeedback("جرب مرة أخرى، وابحث عن العدد المناسب للمكان التالي.", false);
+          return;
+        }
+        const slot = root.querySelector('[data-sort-slot="' + slotIndex + '"]');
+        slot.textContent = String(value);
+        slot.classList.add("is-filled");
+        root.querySelectorAll("[data-sort-choice]").forEach(function (choice) {
+          if (choice.dataset.sortChoice === String(value)) choice.disabled = true;
+        });
+        nextSlot += 1;
+        if (nextSlot < order.length) {
+          root.querySelector('[data-sort-slot="' + nextSlot + '"]').disabled = false;
+          showFeedback("أحسنت! اختر العدد التالي.", true);
+        } else {
+          showFeedback("أحسنت! رتبت الأعداد كلها. 🌟", true);
+        }
+      }
+      root.querySelectorAll("[data-sort-choice]").forEach(function (choice) {
+        choice.addEventListener("click", function () {
+          selectedValue = choice.dataset.sortChoice;
+          root.querySelectorAll("[data-sort-choice]").forEach(function (item) { item.classList.toggle("is-selected", item === choice); });
+          showFeedback("اضغط المكان التالي أو اسحب البطاقة إليه.", null);
+        });
+        choice.addEventListener("dragstart", function (event) {
+          event.dataTransfer.setData("text/plain", choice.dataset.sortChoice);
+          event.dataTransfer.effectAllowed = "move";
+        });
+      });
+      root.querySelectorAll("[data-sort-slot]").forEach(function (slot) {
+        slot.addEventListener("click", function () {
+          if (selectedValue !== null) place(selectedValue, Number(slot.dataset.sortSlot));
+        });
+        slot.addEventListener("dragover", function (event) { event.preventDefault(); });
+        slot.addEventListener("drop", function (event) {
+          event.preventDefault();
+          place(event.dataTransfer.getData("text/plain"), Number(slot.dataset.sortSlot));
+        });
+      });
+      return;
+    }
+
+    root.querySelectorAll("[data-legacy-game-answer]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        showFeedback(button.dataset.legacyGameAnswer === "correct" ? "أحسنت! 🌟" : "جرب مرة أخرى", button.dataset.legacyGameAnswer === "correct");
+      });
+    });
+  }
+
+  return { render: render, bind: bind };
 })();
 
 // محمل بيانات المنهج للصفحات التي تقرأ JSON؛ يعمل عبر خادم static، مع fallback داخل الصفحة عند file://.
