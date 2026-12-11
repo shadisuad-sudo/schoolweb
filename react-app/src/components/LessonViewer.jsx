@@ -42,6 +42,13 @@ function getSafeExternalUrl(value) {
   }
 }
 
+function getSafeExternalUrls(...values) {
+  const urls = values.flatMap((value) => (
+    Array.isArray(value) ? value : [value]
+  )).map(getSafeExternalUrl).filter(Boolean);
+  return [...new Set(urls)];
+}
+
 function getSafeGameFileUrl(value) {
   if (typeof value !== "string") return "";
   if (/^data:text\/html;base64,[a-z0-9+/=]+$/i.test(value)) return value;
@@ -93,16 +100,35 @@ function VideoSection({ lesson }) {
     && video.dataUrl?.startsWith(`data:${video.mimeType};base64,`)
     ? video.dataUrl
     : "";
-  const externalUrl = getSafeExternalUrl(video?.url);
+  const externalUrls = getSafeExternalUrls(lesson.videoUrls, video?.url);
+  const videoOptions = [
+    ...(uploadedSource ? [{ url: uploadedSource, label: video?.title || "فيديو مرفوع", uploaded: true }] : []),
+    ...externalUrls.map((url, index) => ({ url, label: `فيديو ${index + 1}`, uploaded: false })),
+  ];
+  const [selectedUrl, setSelectedUrl] = useState(videoOptions[0]?.url || "");
+  const selectedVideo = videoOptions.find((option) => option.url === selectedUrl) || videoOptions[0];
+  const selectedSource = selectedVideo?.url || "";
+  const selectedUploadedSource = selectedVideo?.uploaded ? selectedSource : "";
+  const externalUrl = selectedVideo?.uploaded ? "" : selectedSource;
   const youtubeUrl = getYouTubeEmbedUrl(externalUrl);
   const directVideo = Boolean(externalUrl && /\.(mp4|webm|ogg)(?:$|[?#])/i.test(externalUrl));
-  const title = video?.title || lesson.title;
+  const title = videoOptions.length > 1 ? selectedVideo?.label : video?.title || lesson.title;
 
   return (
     <div className="video-card">
-      {uploadedSource || directVideo ? (
-        <video className="lesson-video" controls preload="metadata" src={uploadedSource || externalUrl}>
-          <p>يتعذر تشغيل الفيديو. <a href={uploadedSource || externalUrl}>افتحه في نافذة جديدة.</a></p>
+      {videoOptions.length > 1 && (
+        <label className="media-source-selector">
+          اختر الفيديو
+          <select value={selectedVideo?.url || ""} onChange={(event) => setSelectedUrl(event.target.value)}>
+            {videoOptions.map((option) => (
+              <option key={option.url} value={option.url}>{option.label}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {selectedUploadedSource || directVideo ? (
+        <video className="lesson-video" controls preload="metadata" src={selectedUploadedSource || externalUrl}>
+          <p>يتعذر تشغيل الفيديو. <a href={selectedUploadedSource || externalUrl}>افتحه في نافذة جديدة.</a></p>
         </video>
       ) : youtubeUrl ? (
         <iframe
@@ -126,11 +152,10 @@ function VideoSection({ lesson }) {
             إذا لم يعمل المشغل، شاهد الفيديو على YouTube
           </a>
         )}
-        {!uploadedSource && !youtubeUrl && !directVideo && (
-          externalUrl
-            ? <a className="media-open-link" href={externalUrl} target="_blank" rel="noopener noreferrer">افتح الفيديو في نافذة جديدة</a>
-            : <span className="video-note">محتوى الفيديو غير متوفر لهذا الدرس حالياً.</span>
+        {!selectedUploadedSource && !youtubeUrl && !directVideo && externalUrl && (
+          <a className="media-open-link" href={externalUrl} target="_blank" rel="noopener noreferrer">افتح الفيديو في نافذة جديدة</a>
         )}
+        {!selectedSource && <span className="video-note">محتوى الفيديو غير متوفر لهذا الدرس حالياً.</span>}
       </div>
     </div>
   );
@@ -164,11 +189,17 @@ function LessonImages({ images = [] }) {
 
 function withStoredMedia(lesson, media = {}) {
   const videoMimeType = media.videoUrl?.match(/^data:(video\/[^;,]+);base64,/i)?.[1];
-  const videoUrl = getSafeExternalUrl(media.videoUrl);
+  const videoUrls = getSafeExternalUrls(media.videoUrls, media.videoUrl, lesson.videoUrls, lesson.video?.url);
   const worksheetDataUrl = media.worksheetPdfUrl?.startsWith("data:application/pdf;base64,")
     ? media.worksheetPdfUrl
     : "";
-  const worksheetUrl = getSafeExternalUrl(media.worksheetPdfUrl);
+  const worksheetUrls = getSafeExternalUrls(media.worksheetUrls, media.worksheetPdfUrl, lesson.worksheetUrls, lesson.worksheet?.url);
+  const externalGameUrls = getSafeExternalUrls(
+    media.externalGameUrls,
+    media.externalGameUrl,
+    lesson.externalGameUrls,
+    lesson.externalGameUrl,
+  );
   const images = (media.imageUrls || []).map((url, index) => (
     typeof url === "string" && /^data:image\/[a-z0-9.+-]+;base64,/i.test(url)
       ? { name: `صورة مرفقة ${index + 1}`, alt: `صورة الدرس ${index + 1}`, dataUrl: url }
@@ -177,8 +208,8 @@ function withStoredMedia(lesson, media = {}) {
 
   return {
     ...lesson,
-    externalGameUrl: getSafeExternalUrl(media.externalGameUrl)
-      || getSafeExternalUrl(lesson.externalGameUrl),
+    externalGameUrls,
+    externalGameUrl: externalGameUrls[0] || "",
     gameFileUrl: getSafeGameFileUrl(media.gameFileUrl)
       || getSafeGameFileUrl(lesson.gameFileUrl),
     gameFileName: media.gameFileName || lesson.gameFileName || "",
@@ -186,15 +217,21 @@ function withStoredMedia(lesson, media = {}) {
       || getSafePresentationUrl(lesson.presentationUrl),
     presentationFileName: media.presentationFileName || lesson.presentationFileName || "",
     presentationMimeType: media.presentationMimeType || lesson.presentationMimeType || "",
+    videoUrls,
     video: videoMimeType
       ? { title: lesson.title, type: "uploaded", mimeType: videoMimeType, dataUrl: media.videoUrl }
-      : videoUrl
-        ? { title: lesson.title, type: "external", url: videoUrl }
+      : lesson.video?.dataUrl
+        ? lesson.video
+        : videoUrls[0]
+        ? { title: lesson.title, type: "external", url: videoUrls[0] }
         : lesson.video,
+    worksheetUrls,
     worksheet: worksheetDataUrl
       ? { title: `ورقة عمل: ${lesson.title}`, fileName: "worksheet.pdf", dataUrl: worksheetDataUrl }
-      : worksheetUrl
-        ? { title: `ورقة عمل: ${lesson.title}`, url: worksheetUrl }
+      : lesson.worksheet?.dataUrl
+        ? lesson.worksheet
+        : worksheetUrls[0]
+        ? { title: `ورقة عمل: ${lesson.title}`, url: worksheetUrls[0] }
         : lesson.worksheet,
     images: [...(lesson.images || []), ...images],
   };
@@ -206,26 +243,43 @@ function WorksheetSection({ lesson }) {
     && worksheet.dataUrl.startsWith("data:application/pdf;base64,")
     ? worksheet.dataUrl
     : "";
-  const externalUrl = getSafeExternalUrl(worksheet?.url);
-  const source = dataUrl || externalUrl;
+  const externalUrls = getSafeExternalUrls(lesson.worksheetUrls, worksheet?.url);
+  const worksheetOptions = [
+    ...(dataUrl ? [{ url: dataUrl, label: worksheet.fileName || "ورقة العمل المرفقة", download: worksheet.fileName || "worksheet.pdf" }] : []),
+    ...externalUrls.map((url, index) => ({ url, label: `ورقة العمل ${index + 1}` })),
+  ];
+  const preview = worksheetOptions.find((option) => (
+    option.url.startsWith("data:") || /\.pdf(?:$|[?#])/i.test(option.url)
+  ));
 
   return (
     <div className="content-card worksheet-card">
       <span className="worksheet-icon" aria-hidden="true">✏️</span>
       <p className="eyebrow">نشاط بعد اللعب</p>
       <h2>{worksheet?.title || "ورقة عمل الدرس"}</h2>
-      {source ? (
+      {worksheetOptions.length ? (
         <>
-          <a
-            className="media-open-link"
-            href={source}
-            download={dataUrl ? (worksheet.fileName || "worksheet.pdf") : undefined}
-            target={dataUrl ? undefined : "_blank"}
-            rel={dataUrl ? undefined : "noopener noreferrer"}
-          >
-            {dataUrl ? "تنزيل ورقة العمل PDF" : "فتح ورقة العمل"}
-          </a>
-          <iframe className="worksheet-preview" src={source} title={worksheet?.title || "معاينة ورقة العمل"} />
+          <div className="worksheet-links">
+            {worksheetOptions.map((option, index) => (
+              <a
+                className="media-open-link"
+                href={option.url}
+                download={option.download}
+                target={option.download ? undefined : "_blank"}
+                rel={option.download ? undefined : "noopener noreferrer"}
+                key={option.url}
+              >
+                {option.download ? "تنزيل" : "فتح أو تنزيل"} {option.label || `ورقة العمل ${index + 1}`}
+              </a>
+            ))}
+          </div>
+          {preview && (
+            <iframe
+              className="worksheet-preview"
+              src={preview.url}
+              title={worksheet?.title || "معاينة ورقة العمل"}
+            />
+          )}
         </>
       ) : (
         <p>جرّب حل النشاط على ورقة، ثم شارك إجابتك مع معلمك.</p>
@@ -291,10 +345,9 @@ function AssessmentSection({ questions = [] }) {
   );
 }
 
-function PlaySection({ lesson }) {
-  const gameFileUrl = getSafeGameFileUrl(lesson.gameFileUrl);
-  const externalGameUrl = getSafeExternalUrl(lesson.externalGameUrl);
-  const source = gameFileUrl || externalGameUrl;
+function PlaySection({ lesson, gameOption }) {
+  const gameFileUrl = gameOption.type === "file" ? gameOption.url : "";
+  const source = gameOption.url;
   const [loadedGame, setLoadedGame] = useState({ url: "", html: "", error: "" });
 
   useEffect(() => {
@@ -333,7 +386,7 @@ function PlaySection({ lesson }) {
         <span className="game-sparkle" aria-hidden="true">🎮</span>
         <div>
           <p className="eyebrow">{gameFileUrl ? "لعبة HTML مرفوعة" : "لعبة تفاعلية"}</p>
-          <h2>{lesson.gameFileName || lesson.title}</h2>
+          <h2>{gameOption.label || lesson.title}</h2>
         </div>
       </div>
       {isLoading && <p role="status">جارٍ تحميل اللعبة...</p>}
@@ -343,7 +396,7 @@ function PlaySection({ lesson }) {
           className="uploaded-game-frame"
           src={gameFileUrl ? undefined : source}
           srcDoc={gameFileUrl ? loadedGame.html : undefined}
-          title={lesson.gameFileName || `لعبة ${lesson.title}`}
+          title={gameOption.label || `لعبة ${lesson.title}`}
           sandbox="allow-scripts allow-forms allow-popups"
           referrerPolicy="no-referrer"
           loading="lazy"
@@ -357,11 +410,51 @@ function PlaySection({ lesson }) {
 }
 
 function InteractiveGameSection({ lesson, subject }) {
-  const hasUploadedGame = Boolean(getSafeGameFileUrl(lesson.gameFileUrl));
-  const hasExternalGame = Boolean(getSafeExternalUrl(lesson.externalGameUrl));
-  if (hasUploadedGame || hasExternalGame) return <PlaySection lesson={lesson} />;
-  if (lesson.game || lesson.gameType) return <GameEngine lesson={lesson} subject={subject} />;
-  return null;
+  const gameOptions = [];
+  const uploadedGameUrl = getSafeGameFileUrl(lesson.gameFileUrl);
+  if (uploadedGameUrl) {
+    gameOptions.push({
+      key: `file:${uploadedGameUrl}`,
+      type: "file",
+      url: uploadedGameUrl,
+      label: lesson.gameFileName || "لعبة HTML مرفوعة",
+    });
+  }
+  const externalGameUrls = getSafeExternalUrls(lesson.externalGameUrls, lesson.externalGameUrl)
+    .filter((url) => url !== uploadedGameUrl);
+  externalGameUrls.forEach((url, index) => {
+    gameOptions.push({
+      key: `external:${url}`,
+      type: "external",
+      url,
+      label: `لعبة تفاعلية ${index + 1}`,
+    });
+  });
+  if (lesson.game || lesson.gameType) {
+    gameOptions.push({ key: "embedded", type: "embedded", label: "اللعبة المدمجة" });
+  }
+
+  const [selectedKey, setSelectedKey] = useState(gameOptions[0]?.key || "");
+  const selectedOption = gameOptions.find((option) => option.key === selectedKey) || gameOptions[0];
+  if (!selectedOption) return null;
+
+  return (
+    <div className="interactive-game-section">
+      {gameOptions.length > 1 && (
+        <label className="media-source-selector">
+          اختر اللعبة
+          <select value={selectedOption.key} onChange={(event) => setSelectedKey(event.target.value)}>
+            {gameOptions.map((option) => (
+              <option key={option.key} value={option.key}>{option.label}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {selectedOption.type === "embedded"
+        ? <GameEngine lesson={lesson} subject={subject} />
+        : <PlaySection lesson={lesson} gameOption={selectedOption} />}
+    </div>
+  );
 }
 
 function PresentationSection({ lesson }) {
@@ -493,8 +586,14 @@ export default function LessonViewer() {
     && !allLessons.some((item) => item.id === lessonId);
   const lessonKey = `${grade}-${subject}-${lesson.id}`;
   const unit = units.find((item) => item.id === lesson.unitId);
+  const hasInteractiveGame = Boolean(
+    getSafeGameFileUrl(lessonWithMedia.gameFileUrl)
+    || getSafeExternalUrls(lessonWithMedia.externalGameUrls, lessonWithMedia.externalGameUrl).length
+    || lessonWithMedia.game
+    || lessonWithMedia.gameType,
+  );
   const lessonSections = sections.filter((section) => (
-    (section.id !== "game" || getSafeGameFileUrl(lessonWithMedia.gameFileUrl) || getSafeExternalUrl(lessonWithMedia.externalGameUrl) || lessonWithMedia.game || lessonWithMedia.gameType)
+    (section.id !== "game" || hasInteractiveGame)
     && (section.id !== "presentation" || getSafePresentationUrl(lessonWithMedia.presentationUrl))
   ));
   const requestedSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";

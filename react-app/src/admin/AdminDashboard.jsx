@@ -191,6 +191,57 @@ function validateExternalUrl(value, label) {
   return url.href;
 }
 
+function getUrlInputs(urls, legacyUrl = "") {
+  const validUrls = Array.isArray(urls) ? urls.filter((url) => typeof url === "string") : [];
+  if (validUrls.length) return validUrls;
+  return typeof legacyUrl === "string" && legacyUrl ? [legacyUrl] : [""];
+}
+
+function validateUrlInputs(urls, label) {
+  return urls.map((url) => validateExternalUrl(url, label)).filter(Boolean);
+}
+
+function MultipleUrlField({ label, values, onChange, placeholder }) {
+  const inputs = values.length ? values : [""];
+
+  return (
+    <div className="admin-field-wide admin-multiple-links">
+      <span>{label}</span>
+      {inputs.map((value, index) => (
+        <div className="admin-multiple-link-row" key={index}>
+          <input
+            type="url"
+            aria-label={`${label} ${index + 1}`}
+            value={value}
+            onChange={(event) => onChange(inputs.map((item, itemIndex) => (
+              itemIndex === index ? event.target.value : item
+            )))}
+            placeholder={placeholder}
+          />
+          <button
+            type="button"
+            className="admin-delete-button"
+            aria-label={`حذف الرابط ${index + 1} من ${label}`}
+            onClick={() => {
+              const nextInputs = inputs.filter((_, itemIndex) => itemIndex !== index);
+              onChange(nextInputs.length ? nextInputs : [""]);
+            }}
+          >
+            حذف
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="secondary-button admin-add-link"
+        onClick={() => onChange([...inputs, ""])}
+      >
+        إضافة رابط آخر
+      </button>
+    </div>
+  );
+}
+
 function validateGameFileUrl(value) {
   const trimmed = value.trim();
   if (!trimmed) return "";
@@ -290,8 +341,10 @@ function getVideoMimeType(dataUrl) {
 function makeMediaDraft(key, savedMedia = {}) {
   const videoValue = savedMedia.videoUrl || "";
   const isVideoDataUrl = videoValue.startsWith("data:video/");
+  const videoUrls = getUrlInputs(savedMedia.videoUrls, isVideoDataUrl ? "" : videoValue);
   const worksheetValue = savedMedia.worksheetPdfUrl || "";
   const isWorksheetDataUrl = worksheetValue.startsWith("data:application/pdf;");
+  const worksheetUrls = getUrlInputs(savedMedia.worksheetUrls, isWorksheetDataUrl ? "" : worksheetValue);
   const presentationValue = savedMedia.presentationUrl || "";
   const presentationMimeType = presentationValue.match(/^data:(application\/[^;,]+);base64,/i)?.[1]
     || savedMedia.presentationMimeType
@@ -300,7 +353,7 @@ function makeMediaDraft(key, savedMedia = {}) {
 
   return {
     key,
-    externalGameUrl: savedMedia.externalGameUrl || "",
+    externalGameUrls: getUrlInputs(savedMedia.externalGameUrls, savedMedia.externalGameUrl || ""),
     gameFileUrl: savedMedia.gameFileUrl || "",
     gameFileName: savedMedia.gameFileName || "",
     gameFile: null,
@@ -315,7 +368,7 @@ function makeMediaDraft(key, savedMedia = {}) {
       : null,
     presentationFileName: savedMedia.presentationFileName || "",
     presentationMimeType,
-    videoUrl: isVideoDataUrl ? "" : videoValue,
+    videoUrls,
     videoFile: isVideoDataUrl
       ? {
         name: "فيديو محفوظ",
@@ -324,7 +377,7 @@ function makeMediaDraft(key, savedMedia = {}) {
         dataUrl: videoValue,
       }
       : null,
-    worksheetUrl: isWorksheetDataUrl ? "" : worksheetValue,
+    worksheetUrls,
     worksheetFile: isWorksheetDataUrl
       ? {
         name: "ورقة عمل محفوظة.pdf",
@@ -363,7 +416,8 @@ export default function AdminDashboard() {
   const [subject, setSubject] = useState("math");
   const [title, setTitle] = useState("");
   const [objectivesText, setObjectivesText] = useState("");
-  const [videoUrl, setVideoUrl] = useState("");
+  const [videoUrls, setVideoUrls] = useState([""]);
+  const [worksheetUrls, setWorksheetUrls] = useState([""]);
   const [videoAsset, setVideoAsset] = useState(null);
   const [worksheetAsset, setWorksheetAsset] = useState(null);
   const [imageAssets, setImageAssets] = useState([]);
@@ -375,7 +429,7 @@ export default function AdminDashboard() {
   const [presentationFileName, setPresentationFileName] = useState("");
   const [presentationMimeType, setPresentationMimeType] = useState("");
   const [gameType, setGameType] = useState("counting");
-  const [externalGameUrl, setExternalGameUrl] = useState("");
+  const [externalGameUrls, setExternalGameUrls] = useState([""]);
   const [gamePrompt, setGamePrompt] = useState("");
   const [gameAnswer, setGameAnswer] = useState("");
   const [answerOptionsText, setAnswerOptionsText] = useState("1\n2\n3");
@@ -429,7 +483,7 @@ export default function AdminDashboard() {
   const uploadedGameOptions = [...uploadedGameOptionsByUrl.values()]
     .map((option, index) => ({ ...option, id: String(index) }));
   const {
-    externalGameUrl: attachedExternalGameUrl,
+    externalGameUrls: attachedExternalGameUrls,
     gameFile: attachedGameFile,
     gameFileUrl: attachedGameFileUrl,
     gameFileName: attachedGameFileName,
@@ -437,9 +491,9 @@ export default function AdminDashboard() {
     presentationFile: attachedPresentationFile,
     presentationFileName: attachedPresentationFileName,
     presentationMimeType: attachedPresentationMimeType,
-    videoUrl: attachedVideoUrl,
+    videoUrls: attachedVideoUrls,
     videoFile: attachedVideoFile,
-    worksheetUrl: attachedWorksheetUrl,
+    worksheetUrls: attachedWorksheetUrls,
     worksheetFile: attachedWorksheetFile,
     images: attachedImages,
   } = currentAttachmentDraft;
@@ -493,7 +547,6 @@ export default function AdminDashboard() {
           type: file.type,
           dataUrl: await readFileAsDataUrl(file),
         },
-        videoUrl: "",
       });
     } catch (readError) {
       setMediaFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة الفيديو." });
@@ -526,7 +579,6 @@ export default function AdminDashboard() {
           type: file.type,
           dataUrl: await readFileAsDataUrl(file),
         },
-        worksheetUrl: "",
       });
     } catch (readError) {
       setMediaFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة ملف PDF." });
@@ -647,17 +699,22 @@ export default function AdminDashboard() {
       if (isReadingFiles) throw new Error("انتظر حتى يكتمل تجهيز الملفات.");
 
       const mediaKey = getLessonMediaKey(mediaGrade, mediaSubject, selectedMediaLesson.id);
-      const videoUrl = attachedVideoFile
+      const videoUrls = validateUrlInputs(attachedVideoUrls, "الفيديو");
+      const worksheetUrls = validateUrlInputs(attachedWorksheetUrls, "ورقة العمل");
+      const externalGameUrls = validateUrlInputs(attachedExternalGameUrls, "اللعبة الخارجية");
+      const uploadedVideoUrl = attachedVideoFile
         ? (isSupabaseConfigured
           ? await uploadLessonAsset(mediaKey, attachedVideoFile.name, attachedVideoFile.dataUrl)
           : attachedVideoFile.dataUrl)
-        : validateExternalUrl(attachedVideoUrl, "الفيديو");
-      const worksheetPdfUrl = attachedWorksheetFile
+        : "";
+      const uploadedWorksheetUrl = attachedWorksheetFile
         ? (isSupabaseConfigured
           ? await uploadLessonAsset(mediaKey, attachedWorksheetFile.name, attachedWorksheetFile.dataUrl)
           : attachedWorksheetFile.dataUrl)
-        : validateExternalUrl(attachedWorksheetUrl, "ورقة العمل");
-      const externalGameUrl = validateExternalUrl(attachedExternalGameUrl, "اللعبة الخارجية");
+        : "";
+      const videoUrl = uploadedVideoUrl || videoUrls[0] || "";
+      const worksheetPdfUrl = uploadedWorksheetUrl || worksheetUrls[0] || "";
+      const externalGameUrl = externalGameUrls[0] || "";
       const gameFileUrl = attachedGameFile
         ? (isSupabaseConfigured
           ? await uploadLessonAsset(mediaKey, attachedGameFile.name, attachedGameFile.dataUrl)
@@ -669,13 +726,16 @@ export default function AdminDashboard() {
           : attachedPresentationFile.dataUrl)
         : validatePresentationUrl(attachedPresentationUrl);
       const mediaEntry = {
+        externalGameUrls,
         externalGameUrl,
         gameFileUrl,
         gameFileName: attachedGameFile?.name || attachedGameFileName,
         presentationUrl,
         presentationFileName: attachedPresentationFile?.name || attachedPresentationFileName,
         presentationMimeType: attachedPresentationFile?.type || attachedPresentationMimeType,
+        videoUrls,
         videoUrl,
+        worksheetUrls,
         worksheetPdfUrl,
         imageUrls: await Promise.all(attachedImages.map((image) => (
           isSupabaseConfigured && image.dataUrl
@@ -684,7 +744,14 @@ export default function AdminDashboard() {
         ))),
       };
 
-      const hasMedia = externalGameUrl || gameFileUrl || presentationUrl || videoUrl || worksheetPdfUrl || mediaEntry.imageUrls.length;
+      const hasMedia = externalGameUrls.length
+        || gameFileUrl
+        || presentationUrl
+        || videoUrls.length
+        || worksheetUrls.length
+        || uploadedVideoUrl
+        || uploadedWorksheetUrl
+        || mediaEntry.imageUrls.length;
       await saveLessonMediaEntry(mediaKey, mediaGrade, mediaSubject, hasMedia ? mediaEntry : null);
       updateAttachmentDraft({
         gameFile: null,
@@ -726,7 +793,6 @@ export default function AdminDashboard() {
     setIsReadingFiles(true);
     try {
       setVideoAsset({ name: file.name, size: file.size, type: file.type, dataUrl: await readFileAsDataUrl(file) });
-      setVideoUrl("");
     } catch (readError) {
       setFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة الفيديو." });
     } finally {
@@ -854,7 +920,8 @@ export default function AdminDashboard() {
     formRef.current?.reset();
     setTitle("");
     setObjectivesText("");
-    setVideoUrl("");
+    setVideoUrls([""]);
+    setWorksheetUrls([""]);
     setVideoAsset(null);
     setWorksheetAsset(null);
     setImageAssets([]);
@@ -866,7 +933,7 @@ export default function AdminDashboard() {
     setPresentationFileName("");
     setPresentationMimeType("");
     setGameType("counting");
-    setExternalGameUrl("");
+    setExternalGameUrls([""]);
     setGamePrompt("");
     setGameAnswer("");
     setAnswerOptionsText("1\n2\n3");
@@ -893,7 +960,8 @@ export default function AdminDashboard() {
     setSubject(lesson.subject);
     setTitle(lesson.title);
     setObjectivesText((lesson.objectives || []).join("\n"));
-    setVideoUrl(lesson.video?.url || "");
+    setVideoUrls(getUrlInputs(lesson.videoUrls, lesson.video?.url || ""));
+    setWorksheetUrls(getUrlInputs(lesson.worksheetUrls, lesson.worksheet?.url || ""));
     setVideoAsset(lesson.video?.type === "uploaded" && lesson.video.dataUrl
       ? {
         name: lesson.video.fileName || "video",
@@ -937,7 +1005,7 @@ export default function AdminDashboard() {
     setPresentationFileName(lesson.presentationFileName || "");
     setPresentationMimeType(savedPresentationMimeType);
     setGameType(lesson.gameType);
-    setExternalGameUrl(lesson.externalGameUrl || "");
+    setExternalGameUrls(getUrlInputs(lesson.externalGameUrls, lesson.externalGameUrl || ""));
     setGamePrompt(game.prompt || "");
     setGameAnswer(game.correct || "");
     setAnswerOptionsText((game.options || []).join("\n") || "1\n2\n3");
@@ -984,8 +1052,12 @@ export default function AdminDashboard() {
         storyChoiceTwo,
         storyCorrect,
       });
-      const videoHref = videoAsset ? "" : validateExternalUrl(videoUrl, "الفيديو");
-      const externalGameHref = validateExternalUrl(externalGameUrl, "اللعبة الخارجية");
+      const videoHrefs = validateUrlInputs(videoUrls, "الفيديو");
+      const worksheetHrefs = validateUrlInputs(worksheetUrls, "ورقة العمل");
+      const externalGameHrefs = validateUrlInputs(externalGameUrls, "اللعبة الخارجية");
+      const videoHref = videoHrefs[0] || "";
+      const worksheetHref = worksheetHrefs[0] || "";
+      const externalGameHref = externalGameHrefs[0] || "";
       const existingLesson = lessons.find((item) => item.id === editingId);
       if (editingId && !existingLesson) throw new Error("تعذر العثور على الدرس المطلوب تعديله.");
       const id = editingId || getLocalId();
@@ -1026,7 +1098,7 @@ export default function AdminDashboard() {
             }
           : videoHref
             ? { title: title.trim(), type: "external", url: videoHref }
-            : existingLesson?.video,
+            : existingLesson?.video?.url ? undefined : existingLesson?.video,
         worksheet: worksheetAsset
           ? isSupabaseConfigured
             ? { title: `ورقة عمل: ${title.trim()}`, printable: true, url: uploadedWorksheetUrl }
@@ -1037,7 +1109,10 @@ export default function AdminDashboard() {
               size: worksheetAsset.size,
               dataUrl: worksheetAsset.dataUrl,
             }
-          : existingLesson?.worksheet || { title: `ورقة عمل: ${title.trim()}`, printable: true },
+          : worksheetHref
+            ? { title: `ورقة عمل: ${title.trim()}`, printable: true, url: worksheetHref }
+            : existingLesson?.worksheet?.url ? { title: `ورقة عمل: ${title.trim()}`, printable: true } : existingLesson?.worksheet
+              || { title: `ورقة عمل: ${title.trim()}`, printable: true },
         images: uploadedImages.map(({ name, size, dataUrl, url }) => ({
           name,
           alt: name,
@@ -1045,6 +1120,9 @@ export default function AdminDashboard() {
           ...(isSupabaseConfigured && dataUrl ? { url } : { dataUrl, url }),
         })),
         externalGameUrl: externalGameHref,
+        externalGameUrls: externalGameHrefs,
+        videoUrls: videoHrefs,
+        worksheetUrls: worksheetHrefs,
         gameFileUrl: uploadedGameFileUrl,
         gameFileName: gameAsset?.name || gameFileName,
         presentationUrl: uploadedPresentationUrl,
@@ -1187,15 +1265,12 @@ export default function AdminDashboard() {
           )}
 
           <div className="admin-fields-grid admin-attachment-fields">
-            <label className="admin-field-wide">
-              رابط لعبة تفاعلية HTTPS (اختياري)
-              <input
-                type="url"
-                value={attachedExternalGameUrl}
-                onChange={(event) => updateAttachmentDraft({ externalGameUrl: event.target.value })}
-                placeholder="https://wordwall.net/embed/..."
-              />
-            </label>
+            <MultipleUrlField
+              label="روابط الألعاب التفاعلية HTTPS (اختياري)"
+              values={attachedExternalGameUrls}
+              onChange={(values) => updateAttachmentDraft({ externalGameUrls: values })}
+              placeholder="https://wordwall.net/embed/..."
+            />
             <label className="admin-field-wide">
               اختيار لعبة HTML مرفوعة
               <select
@@ -1255,22 +1330,12 @@ export default function AdminDashboard() {
                 disabled={isReadingFiles}
               />
             </label>
-            <label className="admin-field-wide">
-              رابط فيديو HTTPS أو YouTube
-              <input
-                type="url"
-                value={attachedVideoUrl}
-                onChange={(event) => {
-                  const nextUrl = event.target.value;
-                  updateAttachmentDraft({ videoUrl: nextUrl, ...(nextUrl ? { videoFile: null } : {}) });
-                  if (nextUrl) {
-                    if (attachedVideoInputRef.current) attachedVideoInputRef.current.value = "";
-                  }
-                }}
-                placeholder="https://youtu.be/..."
-              />
-              {attachedVideoFile && <small>ملف مرتبط: {attachedVideoFile.name}</small>}
-            </label>
+            <MultipleUrlField
+              label="روابط الفيديو HTTPS أو YouTube"
+              values={attachedVideoUrls}
+              onChange={(values) => updateAttachmentDraft({ videoUrls: values })}
+              placeholder="https://youtu.be/..."
+            />
             <label>
               أو اختر ملف فيديو (حتى 1MB)
               <input
@@ -1279,23 +1344,14 @@ export default function AdminDashboard() {
                 accept="video/*"
                 onChange={handleAttachedVideoFile}
               />
+              {attachedVideoFile && <small>ملف مرتبط: {attachedVideoFile.name}</small>}
             </label>
-            <label className="admin-field-wide">
-              رابط ورقة عمل PDF HTTPS (اختياري)
-              <input
-                type="url"
-                value={attachedWorksheetUrl}
-                onChange={(event) => {
-                  const nextUrl = event.target.value;
-                  updateAttachmentDraft({ worksheetUrl: nextUrl, ...(nextUrl ? { worksheetFile: null } : {}) });
-                  if (nextUrl) {
-                    if (attachedWorksheetInputRef.current) attachedWorksheetInputRef.current.value = "";
-                  }
-                }}
-                placeholder="https://example.com/worksheet.pdf"
-              />
-              {attachedWorksheetFile && <small>ملف مرتبط: {attachedWorksheetFile.name}</small>}
-            </label>
+            <MultipleUrlField
+              label="روابط أوراق العمل PDF HTTPS (اختياري)"
+              values={attachedWorksheetUrls}
+              onChange={(values) => updateAttachmentDraft({ worksheetUrls: values })}
+              placeholder="https://example.com/worksheet.pdf"
+            />
             <label>
               أو اختر ورقة عمل PDF (حتى 1MB)
               <input
@@ -1304,6 +1360,7 @@ export default function AdminDashboard() {
                 accept="application/pdf,.pdf"
                 onChange={handleAttachedWorksheetFile}
               />
+              {attachedWorksheetFile && <small>ملف مرتبط: {attachedWorksheetFile.name}</small>}
             </label>
             <label className="admin-field-wide">
               صور الدرس (حتى {MAX_IMAGES} صور)
@@ -1328,35 +1385,35 @@ export default function AdminDashboard() {
             </ul>
           )}
 
-          {(attachedVideoFile || attachedVideoUrl) && (
+          {(attachedVideoFile || attachedVideoUrls.some(Boolean)) && (
             <button
               type="button"
               className="admin-delete-button admin-clear-attachment"
               onClick={() => {
-                updateAttachmentDraft({ videoFile: null, videoUrl: "" });
+                updateAttachmentDraft({ videoFile: null, videoUrls: [""] });
                 if (attachedVideoInputRef.current) attachedVideoInputRef.current.value = "";
               }}
             >
               إزالة الفيديو المرتبط
             </button>
           )}
-          {(attachedWorksheetFile || attachedWorksheetUrl) && (
+          {(attachedWorksheetFile || attachedWorksheetUrls.some(Boolean)) && (
             <button
               type="button"
               className="admin-delete-button admin-clear-attachment"
               onClick={() => {
-                updateAttachmentDraft({ worksheetFile: null, worksheetUrl: "" });
+                updateAttachmentDraft({ worksheetFile: null, worksheetUrls: [""] });
                 if (attachedWorksheetInputRef.current) attachedWorksheetInputRef.current.value = "";
               }}
             >
               إزالة ورقة العمل المرتبطة
             </button>
           )}
-          {attachedExternalGameUrl && (
+          {attachedExternalGameUrls.some(Boolean) && (
             <button
               type="button"
               className="admin-delete-button admin-clear-attachment"
-              onClick={() => updateAttachmentDraft({ externalGameUrl: "" })}
+              onClick={() => updateAttachmentDraft({ externalGameUrls: [""] })}
             >
               إزالة رابط اللعبة الخارجية
             </button>
@@ -1435,24 +1492,23 @@ export default function AdminDashboard() {
         <section className="admin-form-section">
           <h2>المواد المرفقة</h2>
           <div className="admin-fields-grid">
-            <label className="admin-field-wide">
-              رابط فيديو HTTPS أو YouTube
-              <input
-                type="url"
-                value={videoUrl}
-                onChange={(event) => {
-                  setVideoUrl(event.target.value);
-                  if (event.target.value) setVideoAsset(null);
-                  if (videoInputRef.current) videoInputRef.current.value = "";
-                }}
-                placeholder="https://youtu.be/..."
-              />
-            </label>
+            <MultipleUrlField
+              label="روابط الفيديو HTTPS أو YouTube"
+              values={videoUrls}
+              onChange={setVideoUrls}
+              placeholder="https://youtu.be/..."
+            />
             <label>
               أو اختر ملف فيديو (حتى 1MB)
               <input ref={videoInputRef} type="file" accept="video/*" onChange={handleVideoFile} />
               {videoAsset && <small>جاهز: {videoAsset.name}</small>}
             </label>
+            <MultipleUrlField
+              label="روابط أوراق العمل PDF HTTPS (اختياري)"
+              values={worksheetUrls}
+              onChange={setWorksheetUrls}
+              placeholder="https://example.com/worksheet.pdf"
+            />
             <label>
               ورقة عمل PDF (حتى 1MB)
               <input ref={worksheetInputRef} type="file" accept="application/pdf,.pdf" onChange={handleWorksheetFile} />
@@ -1565,15 +1621,12 @@ export default function AdminDashboard() {
               سؤال أو تعليمات اللعبة
               <input value={gamePrompt} onChange={(event) => setGamePrompt(event.target.value)} placeholder="مثال: كم نجمة في السماء؟" />
             </label>
-            <label className="admin-field-wide">
-              رابط لعبة تفاعلية (URL، اختياري)
-              <input
-                type="url"
-                value={externalGameUrl}
-                onChange={(event) => setExternalGameUrl(event.target.value)}
-                placeholder="https://wordwall.net/embed/..."
-              />
-            </label>
+            <MultipleUrlField
+              label="روابط ألعاب تفاعلية HTTPS (اختياري)"
+              values={externalGameUrls}
+              onChange={setExternalGameUrls}
+              placeholder="https://wordwall.net/embed/..."
+            />
             {gameType === "counting" && (
               <>
                 <label>

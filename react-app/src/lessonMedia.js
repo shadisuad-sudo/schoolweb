@@ -27,13 +27,19 @@ export function readLessonMedia() {
       && typeof entry === "object"
       && !Array.isArray(entry)
       && (entry.externalGameUrl === undefined || typeof entry.externalGameUrl === "string")
+      && (entry.externalGameUrls === undefined
+        || (Array.isArray(entry.externalGameUrls) && entry.externalGameUrls.every((url) => typeof url === "string")))
       && (entry.gameFileUrl === undefined || typeof entry.gameFileUrl === "string")
       && (entry.gameFileName === undefined || typeof entry.gameFileName === "string")
       && (entry.presentationUrl === undefined || typeof entry.presentationUrl === "string")
       && (entry.presentationFileName === undefined || typeof entry.presentationFileName === "string")
       && (entry.presentationMimeType === undefined || typeof entry.presentationMimeType === "string")
       && (entry.videoUrl === undefined || typeof entry.videoUrl === "string")
+      && (entry.videoUrls === undefined
+        || (Array.isArray(entry.videoUrls) && entry.videoUrls.every((url) => typeof url === "string")))
       && (entry.worksheetPdfUrl === undefined || typeof entry.worksheetPdfUrl === "string")
+      && (entry.worksheetUrls === undefined
+        || (Array.isArray(entry.worksheetUrls) && entry.worksheetUrls.every((url) => typeof url === "string")))
       && (entry.imageUrls === undefined
         || (Array.isArray(entry.imageUrls) && entry.imageUrls.every((url) => typeof url === "string")))
     ));
@@ -75,7 +81,10 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
       grade: Number(grade),
       subject,
       title: id,
-      external_game_url: media.externalGameUrl || null,
+      external_game_url: media.externalGameUrls?.[0] || media.externalGameUrl || null,
+      external_game_urls: media.externalGameUrls || (media.externalGameUrl ? [media.externalGameUrl] : []),
+      video_urls: media.videoUrls || [],
+      worksheet_urls: media.worksheetUrls || [],
       game_file_url: media.gameFileUrl || null,
       presentation_url: media.presentationUrl || null,
       lesson_data: { media_key: id },
@@ -91,13 +100,18 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
     return;
   }
   let { error } = await query;
-  if (media && isMissingSupabaseColumnError(error, "presentation_url")) {
-    const record = { ...row };
-    delete record.presentation_url;
-    const compatibleQuery = existingRow
+  if (media) {
+    const compatibleRow = { ...row };
+    const save = (record) => existingRow
       ? supabase.from("lessons").update(record).eq("id", existingRow.id)
       : supabase.from("lessons").insert({ ...record, id: createRecordId() });
-    ({ error } = await compatibleQuery);
+    const optionalColumns = ["video_urls", "worksheet_urls", "external_game_urls", "presentation_url"];
+    while (error) {
+      const missingColumn = optionalColumns.find((column) => isMissingSupabaseColumnError(error, column));
+      if (!missingColumn) break;
+      delete compatibleRow[missingColumn];
+      ({ error } = await save(compatibleRow));
+    }
   }
   if (error) throw error;
   window.dispatchEvent(new Event(LESSON_MEDIA_EVENT));
@@ -106,14 +120,19 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
 async function loadLessonMedia() {
   if (!isSupabaseConfigured) return readLessonMedia();
 
-  const { data, error } = await supabase.from("lessons").select("id, lesson_data, media, external_game_url, game_file_url");
+  const { data, error } = await supabase.from("lessons").select("*");
   if (error) throw error;
   return Object.fromEntries(data
     .filter((row) => row.media)
     .map((row) => [row.lesson_data?.media_key || row.id, {
       ...row.media,
       externalGameUrl: row.external_game_url ?? row.media.externalGameUrl ?? "",
+      externalGameUrls: row.external_game_urls?.length
+        ? row.external_game_urls
+        : row.media.externalGameUrls ?? (row.external_game_url ? [row.external_game_url] : []),
       gameFileUrl: row.game_file_url ?? row.media.gameFileUrl ?? "",
+      videoUrls: row.video_urls?.length ? row.video_urls : row.media.videoUrls ?? [],
+      worksheetUrls: row.worksheet_urls?.length ? row.worksheet_urls : row.media.worksheetUrls ?? [],
       presentationUrl: row.media.presentationUrl ?? "",
     }]));
 }

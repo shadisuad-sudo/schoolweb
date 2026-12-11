@@ -41,6 +41,9 @@
      subject text,
      title text,
      external_game_url text,
+     external_game_urls text[] not null default '{}',
+     video_urls text[] not null default '{}',
+     worksheet_urls text[] not null default '{}',
      game_file_url text,
      presentation_url text,
      lesson_data jsonb,
@@ -50,6 +53,15 @@
 
    alter table public.lessons
      add column if not exists external_game_url text;
+
+   alter table public.lessons
+     add column if not exists external_game_urls text[] not null default '{}';
+
+   alter table public.lessons
+     add column if not exists video_urls text[] not null default '{}';
+
+   alter table public.lessons
+     add column if not exists worksheet_urls text[] not null default '{}';
 
    alter table public.lessons
      add column if not exists game_file_url text;
@@ -73,13 +85,22 @@
      with check (bucket_id = 'lesson-assets');
    ```
 
-   يحفظ التطبيق رابط اللعبة الخارجية في `external_game_url`، ورابط ملف HTML في `game_file_url`، ورابط العرض في `presentation_url`. تعمل أوامر `ALTER TABLE` بأمان على الجداول الموجودة مسبقاً. تُعرض ملفات HTML داخل إطار معزول عن الصفحة.
+   يحفظ التطبيق الروابط المتعددة في `video_urls` و`worksheet_urls` و`external_game_urls`، مع إبقاء أعمدة الروابط المفردة لتوافق البيانات والإصدارات الأقدم. أما رابط ملف HTML فيحفظ في `game_file_url` ورابط العرض في `presentation_url`. تعمل أوامر `ALTER TABLE` بأمان على الجداول الموجودة مسبقاً. تُعرض ملفات HTML داخل إطار معزول عن الصفحة.
 
    إذا كان الجدول وسياسات الوصول موجودة مسبقاً، نفّذ هذا التحديث وحده من **SQL Editor** لتجنب إعادة إنشاء السياسات:
 
    ```sql
    alter table public.lessons
      add column if not exists game_file_url text;
+
+   alter table public.lessons
+     add column if not exists external_game_urls text[] not null default '{}';
+
+   alter table public.lessons
+     add column if not exists video_urls text[] not null default '{}';
+
+   alter table public.lessons
+     add column if not exists worksheet_urls text[] not null default '{}';
 
    alter table public.lessons
      add column if not exists presentation_url text;

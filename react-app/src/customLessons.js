@@ -41,6 +41,9 @@ function lessonRow(lesson) {
     subject: lesson.subject,
     title: lesson.title,
     external_game_url: lesson.externalGameUrl || null,
+    external_game_urls: lesson.externalGameUrls || (lesson.externalGameUrl ? [lesson.externalGameUrl] : []),
+    video_urls: lesson.videoUrls || [],
+    worksheet_urls: lesson.worksheetUrls || [],
     game_file_url: lesson.gameFileUrl || null,
     presentation_url: lesson.presentationUrl || null,
     lesson_data: lesson,
@@ -57,13 +60,16 @@ export async function saveCustomLesson(lesson, isNew) {
   }
 
   const row = lessonRow(lesson);
+  const compatibleRow = { ...row };
   const save = (record) => isNew
     ? supabase.from("lessons").insert(record)
     : supabase.from("lessons").update(record).eq("id", lesson.id);
-  let { error } = await save(row);
-  if (isMissingSupabaseColumnError(error, "presentation_url")) {
-    const compatibleRow = { ...row };
-    delete compatibleRow.presentation_url;
+  let { error } = await save(compatibleRow);
+  const optionalColumns = ["video_urls", "worksheet_urls", "external_game_urls", "presentation_url"];
+  while (error) {
+    const missingColumn = optionalColumns.find((column) => isMissingSupabaseColumnError(error, column));
+    if (!missingColumn) break;
+    delete compatibleRow[missingColumn];
     ({ error } = await save(compatibleRow));
   }
   if (error) throw error;
@@ -96,6 +102,11 @@ async function loadCustomLessons() {
       ...row.lesson_data,
       id: row.id,
       externalGameUrl: row.external_game_url ?? row.lesson_data.externalGameUrl ?? "",
+      externalGameUrls: row.external_game_urls?.length
+        ? row.external_game_urls
+        : row.lesson_data.externalGameUrls ?? (row.external_game_url ? [row.external_game_url] : []),
+      videoUrls: row.video_urls?.length ? row.video_urls : row.lesson_data.videoUrls ?? [],
+      worksheetUrls: row.worksheet_urls?.length ? row.worksheet_urls : row.lesson_data.worksheetUrls ?? [],
       gameFileUrl: row.game_file_url ?? row.lesson_data.gameFileUrl ?? "",
       presentationUrl: row.presentation_url ?? row.lesson_data.presentationUrl ?? "",
     }));

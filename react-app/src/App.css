@@ -109,6 +109,11 @@
 .admin-fields-grid textarea { min-height: 94px; resize: vertical; }
 .admin-fields-grid label small { color: #4b7c2d; font-size: 11px; }
 .admin-field-wide { grid-column: 1 / -1; }
+.admin-multiple-links { display: grid; align-content: start; gap: 8px; min-width: 0; color: #465563; font-size: 13px; font-weight: 800; line-height: 1.5; }
+.admin-multiple-link-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.admin-multiple-link-row input { flex: 1; }
+.admin-multiple-link-row .admin-delete-button { min-height: 40px; }
+.admin-add-link { justify-self: start; }
 .admin-selected-lesson { margin: 15px 0; padding: 14px 16px; border: 1px solid #dce8d1; border-radius: 14px; background: #f5f9f0; }
 .admin-selected-lesson h3 { margin: 0 0 7px; color: var(--ink); font-size: 16px; }
 .admin-selected-lesson ul { display: grid; gap: 5px; margin: 0; padding-inline-start: 20px; color: #536273; font-size: 13px; line-height: 1.6; }
@@ -175,6 +180,9 @@
 .video-illustration { display: grid; flex: 0 0 78px; place-items: center; height: 78px; border-radius: 24px; background: #fff; font-size: 40px; }
 .lesson-video,.lesson-video-embed { flex: 1 1 58%; width: min(100%, 560px); min-width: 0; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #17212b; }
 .lesson-video { height: auto; }
+.media-source-selector { display: grid; gap: 7px; width: min(100%, 320px); color: #465563; font-size: 13px; font-weight: 800; }
+.media-source-selector select { width: 100%; min-width: 0; min-height: 42px; padding: 8px 10px; border: 1px solid #d9e1d4; border-radius: 11px; background: #fff; color: var(--ink); font: inherit; }
+.interactive-game-section { display: grid; gap: 12px; }
 .external-game-card { display:grid; gap:12px; padding:16px; border:1px solid rgba(218,227,207,.8); border-radius:24px; background:var(--card); box-shadow:var(--shadow); }
 .external-game-heading { display:flex; align-items:center; gap:10px; }
 .external-game-heading h2 { margin:0; font-size:18px; }
@@ -188,6 +196,7 @@
 .video-card p:not(.eyebrow),.worksheet-card p:not(.eyebrow) { color: #5f6e7c; font-size: 13px; line-height: 1.7; }
 .video-note { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; }
 .media-open-link { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 12px; border: 1px solid #c9dce8; border-radius: 11px; background: #fff; color: #285d7b; font-size: 13px; font-weight: 800; text-decoration: none; }
+.worksheet-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .lesson-images { margin-top: 20px; }
 .lesson-images h3 { margin: 0 0 10px; font-size: 16px; }
 .lesson-image-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
