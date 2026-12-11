@@ -101,6 +101,7 @@
 .admin-form { display: grid; gap: 15px; }
 .admin-form-section,.admin-lessons-section { padding: 20px; border: 1px solid #e0e7d9; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
 .admin-form-section h2,.admin-lessons-section h2 { margin: 0 0 14px; font-size: 19px; }
+.admin-form-help { margin: -5px 0 15px; color: #5f6e7c; font-size: 13px; line-height: 1.7; }
 .admin-fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .admin-fields-grid label { display: grid; align-content: start; gap: 7px; min-width: 0; color: #465563; font-size: 13px; font-weight: 800; line-height: 1.5; }
 .admin-fields-grid input,.admin-fields-grid select,.admin-fields-grid textarea { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid #d9e1d4; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 500; }
@@ -108,6 +109,12 @@
 .admin-fields-grid textarea { min-height: 94px; resize: vertical; }
 .admin-fields-grid label small { color: #4b7c2d; font-size: 11px; }
 .admin-field-wide { grid-column: 1 / -1; }
+.admin-selected-lesson { margin: 15px 0; padding: 14px 16px; border: 1px solid #dce8d1; border-radius: 14px; background: #f5f9f0; }
+.admin-selected-lesson h3 { margin: 0 0 7px; color: var(--ink); font-size: 16px; }
+.admin-selected-lesson ul { display: grid; gap: 5px; margin: 0; padding-inline-start: 20px; color: #536273; font-size: 13px; line-height: 1.6; }
+.admin-attached-images { display: grid; gap: 7px; margin: 12px 0; padding: 0; list-style: none; }
+.admin-attached-images li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid #e1e8d9; border-radius: 10px; color: #465563; font-size: 12px; }
+.admin-clear-attachment { margin: 5px 0 5px 8px; }
 .admin-file-meter { margin: 13px 0 0; color: #5f6e7c; font-size: 12px; font-weight: 800; }
 .admin-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .admin-submit { justify-self: start; min-width: 150px; }

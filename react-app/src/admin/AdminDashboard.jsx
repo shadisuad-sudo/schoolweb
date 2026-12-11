@@ -1,7 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { gradeOptions, subjectOptions } from "../curricula.js";
+import {
+  getAvailableGrades,
+  getCurriculum,
+  getUnits,
+  gradeOptions,
+  subjectOptions,
+} from "../curricula.js";
 import { readCustomLessons, useCustomLessons, writeCustomLessons } from "../customLessons.js";
+import {
+  getLessonMediaKey,
+  readLessonMedia,
+  useLessonMedia,
+  writeLessonMedia,
+} from "../lessonMedia.js";
 
 const MAX_FILE_BYTES = 1_000_000;
 const MAX_LESSON_ASSETS_BYTES = 1_500_000;
@@ -186,16 +198,68 @@ function getStoredAssetSize(asset) {
   return Math.floor(encoded.length * 3 / 4);
 }
 
+function getCurriculumLessons(grade, subject) {
+  const curriculum = getCurriculum(grade, subject);
+  return curriculum
+    ? getUnits(curriculum).flatMap((unit) => unit.lessons.map((lesson) => ({
+      ...lesson,
+      unitTitle: unit.title,
+    })))
+    : [];
+}
+
+function getVideoMimeType(dataUrl) {
+  return dataUrl?.match(/^data:(video\/[^;,]+);base64,/i)?.[1] || "video/mp4";
+}
+
+function makeMediaDraft(key, savedMedia = {}) {
+  const videoValue = savedMedia.videoUrl || "";
+  const isVideoDataUrl = videoValue.startsWith("data:video/");
+  const worksheetValue = savedMedia.worksheetPdfUrl || "";
+  const isWorksheetDataUrl = worksheetValue.startsWith("data:application/pdf;");
+
+  return {
+    key,
+    videoUrl: isVideoDataUrl ? "" : videoValue,
+    videoFile: isVideoDataUrl
+      ? {
+        name: "فيديو محفوظ",
+        size: getStoredAssetSize({ dataUrl: videoValue }),
+        type: getVideoMimeType(videoValue),
+        dataUrl: videoValue,
+      }
+      : null,
+    worksheetUrl: isWorksheetDataUrl ? "" : worksheetValue,
+    worksheetFile: isWorksheetDataUrl
+      ? {
+        name: "ورقة عمل محفوظة.pdf",
+        size: getStoredAssetSize({ dataUrl: worksheetValue }),
+        type: "application/pdf",
+        dataUrl: worksheetValue,
+      }
+      : null,
+    images: (savedMedia.imageUrls || []).map((dataUrl, index) => ({
+      name: `صورة ${index + 1}`,
+      size: getStoredAssetSize({ dataUrl }),
+      dataUrl,
+    })),
+  };
+}
+
 function formatSize(bytes) {
   return bytes === 0 ? "0 كيلوبايت" : `${Math.max(1, Math.round(bytes / 1024))} كيلوبايت`;
 }
 
 export default function AdminDashboard() {
   const { lessons, error: storageError } = useCustomLessons();
+  const { media: savedLessonMedia, error: mediaStorageError, loaded: mediaStorageLoaded } = useLessonMedia();
   const formRef = useRef(null);
   const videoInputRef = useRef(null);
   const worksheetInputRef = useRef(null);
   const imagesInputRef = useRef(null);
+  const attachedVideoInputRef = useRef(null);
+  const attachedWorksheetInputRef = useRef(null);
+  const attachedImagesInputRef = useRef(null);
   const [grade, setGrade] = useState(1);
   const [subject, setSubject] = useState("math");
   const [title, setTitle] = useState("");
@@ -219,10 +283,196 @@ export default function AdminDashboard() {
   const [editingId, setEditingId] = useState(null);
   const [isReadingFiles, setIsReadingFiles] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [mediaGrade, setMediaGrade] = useState(3);
+  const [mediaSubject, setMediaSubject] = useState("science");
+  const [selectedMediaLessonId, setSelectedMediaLessonId] = useState(
+    () => getCurriculumLessons(3, "science")[0]?.id || "",
+  );
+  const [attachmentDraft, setAttachmentDraft] = useState(null);
+  const [mediaFeedback, setMediaFeedback] = useState(null);
+
+  const mediaGrades = getAvailableGrades(mediaSubject);
+  const curriculumLessons = getCurriculumLessons(mediaGrade, mediaSubject);
+  const selectedMediaLesson = curriculumLessons.find((lesson) => lesson.id === selectedMediaLessonId);
+  const selectedMediaKey = selectedMediaLesson
+    ? getLessonMediaKey(mediaGrade, mediaSubject, selectedMediaLesson.id)
+    : "";
+  const selectedSavedMedia = selectedMediaKey ? savedLessonMedia[selectedMediaKey] : null;
+  const savedMediaForSelectedLesson = selectedSavedMedia || savedLessonMedia[selectedMediaLessonId] || {};
+  const currentAttachmentDraft = attachmentDraft?.key === selectedMediaKey
+    ? attachmentDraft
+    : makeMediaDraft(selectedMediaKey, savedMediaForSelectedLesson);
+  const {
+    videoUrl: attachedVideoUrl,
+    videoFile: attachedVideoFile,
+    worksheetUrl: attachedWorksheetUrl,
+    worksheetFile: attachedWorksheetFile,
+    images: attachedImages,
+  } = currentAttachmentDraft;
+
+  function updateAttachmentDraft(update) {
+    setAttachmentDraft((current) => {
+      const base = current?.key === selectedMediaKey
+        ? current
+        : makeMediaDraft(selectedMediaKey, savedMediaForSelectedLesson);
+      return {
+        ...base,
+        ...(typeof update === "function" ? update(base) : update),
+        key: selectedMediaKey,
+      };
+    });
+  }
+
+  function clearAttachedFileInputs() {
+    if (attachedVideoInputRef.current) attachedVideoInputRef.current.value = "";
+    if (attachedWorksheetInputRef.current) attachedWorksheetInputRef.current.value = "";
+    if (attachedImagesInputRef.current) attachedImagesInputRef.current.value = "";
+  }
 
   useEffect(() => {
     document.title = "لوحة التحكم | رحلة التعلّم";
   }, []);
+
+  async function handleAttachedVideoFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setMediaFeedback(null);
+    if (!file.type.startsWith("video/")) {
+      setMediaFeedback({ type: "error", text: "اختر ملف فيديو بصيغة يدعمها المتصفح." });
+      event.target.value = "";
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES
+      || mediaSize(null, attachedWorksheetFile, attachedImages) + file.size > MAX_LESSON_ASSETS_BYTES) {
+      setMediaFeedback({ type: "error", text: "اختر فيديو أصغر من 1MB، ومجموع الملفات لا يتجاوز 1.5MB." });
+      event.target.value = "";
+      return;
+    }
+    setIsReadingFiles(true);
+    try {
+      updateAttachmentDraft({
+        videoFile: {
+          name: file.name,
+          size: file.size,
+          type: file.type,
+          dataUrl: await readFileAsDataUrl(file),
+        },
+        videoUrl: "",
+      });
+    } catch (readError) {
+      setMediaFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة الفيديو." });
+    } finally {
+      setIsReadingFiles(false);
+    }
+  }
+
+  async function handleAttachedWorksheetFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setMediaFeedback(null);
+    if (file.type !== "application/pdf") {
+      setMediaFeedback({ type: "error", text: "يجب أن تكون ورقة العمل ملف PDF." });
+      event.target.value = "";
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES
+      || mediaSize(attachedVideoFile, null, attachedImages) + file.size > MAX_LESSON_ASSETS_BYTES) {
+      setMediaFeedback({ type: "error", text: "اختر ملف PDF أصغر من 1MB، ومجموع الملفات لا يتجاوز 1.5MB." });
+      event.target.value = "";
+      return;
+    }
+    setIsReadingFiles(true);
+    try {
+      updateAttachmentDraft({
+        worksheetFile: {
+          name: file.name,
+          size: file.size,
+          type: file.type,
+          dataUrl: await readFileAsDataUrl(file),
+        },
+        worksheetUrl: "",
+      });
+    } catch (readError) {
+      setMediaFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة ملف PDF." });
+    } finally {
+      setIsReadingFiles(false);
+    }
+  }
+
+  async function handleAttachedImageFiles(event) {
+    const files = [...(event.target.files || [])];
+    if (!files.length) return;
+    setMediaFeedback(null);
+    if (attachedImages.length + files.length > MAX_IMAGES) {
+      setMediaFeedback({ type: "error", text: `يمكن إرفاق ${MAX_IMAGES} صور كحد أقصى للدرس.` });
+      event.target.value = "";
+      return;
+    }
+    const acceptedImageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+    if (files.some((file) => !acceptedImageTypes.includes(file.type))) {
+      setMediaFeedback({ type: "error", text: "استخدم صور PNG أو JPEG أو WebP أو GIF." });
+      event.target.value = "";
+      return;
+    }
+    if (files.some((file) => file.size > MAX_FILE_BYTES)
+      || mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages)
+        + files.reduce((total, file) => total + file.size, 0) > MAX_LESSON_ASSETS_BYTES) {
+      setMediaFeedback({ type: "error", text: "كل ملف يجب أن يكون أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
+      event.target.value = "";
+      return;
+    }
+    setIsReadingFiles(true);
+    try {
+      const newImages = await Promise.all(files.map(async (file) => ({
+        name: file.name,
+        size: file.size,
+        dataUrl: await readFileAsDataUrl(file),
+      })));
+      updateAttachmentDraft((current) => ({ images: [...current.images, ...newImages] }));
+    } catch (readError) {
+      setMediaFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة الصور." });
+    } finally {
+      setIsReadingFiles(false);
+    }
+  }
+
+  function removeAttachedImage(index) {
+    updateAttachmentDraft((current) => ({
+      images: current.images.filter((_, imageIndex) => imageIndex !== index),
+    }));
+  }
+
+  function saveAttachedMedia(event) {
+    event.preventDefault();
+    setMediaFeedback(null);
+    try {
+      if (!selectedMediaLesson) throw new Error("اختر درساً من المنهج أولاً.");
+      if (isReadingFiles) throw new Error("انتظر حتى يكتمل تجهيز الملفات.");
+
+      const videoUrl = attachedVideoFile?.dataUrl || validateExternalUrl(attachedVideoUrl, "الفيديو");
+      const worksheetPdfUrl = attachedWorksheetFile?.dataUrl
+        || validateExternalUrl(attachedWorksheetUrl, "ورقة العمل");
+      const currentMedia = readLessonMedia();
+      const updatedMedia = { ...currentMedia };
+      const mediaKey = getLessonMediaKey(mediaGrade, mediaSubject, selectedMediaLesson.id);
+      const mediaEntry = {
+        videoUrl,
+        worksheetPdfUrl,
+        imageUrls: attachedImages.map((image) => image.dataUrl),
+      };
+
+      if (videoUrl || worksheetPdfUrl || mediaEntry.imageUrls.length) {
+        updatedMedia[mediaKey] = mediaEntry;
+      } else {
+        delete updatedMedia[mediaKey];
+      }
+
+      writeLessonMedia(updatedMedia);
+      setMediaFeedback({ type: "success", text: `تم حفظ الوسائط لدرس «${selectedMediaLesson.title}».` });
+    } catch (saveError) {
+      setMediaFeedback({ type: "error", text: saveError instanceof Error ? saveError.message : "تعذر حفظ الوسائط." });
+    }
+  }
 
   async function handleVideoFile(event) {
     const file = event.target.files?.[0];
@@ -475,6 +725,7 @@ export default function AdminDashboard() {
   }
 
   const selectedAssetSize = mediaSize(videoAsset, worksheetAsset, imageAssets);
+  const selectedAttachmentSize = mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages);
 
   return (
     <main className="admin-shell" dir="rtl">
@@ -482,7 +733,7 @@ export default function AdminDashboard() {
         <div>
           <p className="eyebrow">إدارة المحتوى · تخزين محلي</p>
           <h1>لوحة تحكم الدروس</h1>
-          <p>أضف درساً تجريبياً يظهر بجانب المناهج الثابتة، في هذا المتصفح فقط.</p>
+          <p>أرفق وسائط بدروس المنهج أو أضف درساً جديداً محلياً في هذا المتصفح.</p>
         </div>
         <span className="admin-local-badge">محلي فقط</span>
       </header>
@@ -491,6 +742,191 @@ export default function AdminDashboard() {
         لا تُرفع الملفات إلى خادم؛ تحفظ في تخزين المتصفح. الحد الأقصى للملف 1MB ولمجموع ملفات الدرس 1.5MB.
         استخدم رابط فيديو خارجي للفيديوهات الكبيرة، وتجنب الملفات الخاصة على جهاز مشترك.
       </div>
+
+      <form className="admin-form admin-media-form" onSubmit={saveAttachedMedia}>
+        <section className="admin-form-section">
+          <h2>إرفاق وسائط بدرس من المنهج</h2>
+          <p className="admin-form-help">اختر درساً ثابتاً لإضافة الوسائط إليه دون إنشاء نسخة جديدة أو تعديل ملفات المنهج.</p>
+          {mediaStorageError && <p className="admin-feedback is-error" role="alert">{mediaStorageError}</p>}
+          {mediaFeedback && <p className={`admin-feedback is-${mediaFeedback.type}`} role="status">{mediaFeedback.text}</p>}
+
+          <div className="admin-fields-grid">
+            <label>
+              الصف
+              <select
+                aria-label="صف الدرس الموجود"
+                value={mediaGrade}
+                onChange={(event) => {
+                  const nextGrade = Number(event.target.value);
+                  setMediaGrade(nextGrade);
+                  setSelectedMediaLessonId(getCurriculumLessons(nextGrade, mediaSubject)[0]?.id || "");
+                  setAttachmentDraft(null);
+                  clearAttachedFileInputs();
+                  setMediaFeedback(null);
+                }}
+                disabled={isReadingFiles}
+              >
+                {mediaGrades.map((gradeOption) => (
+                  <option key={gradeOption} value={gradeOption}>الصف {gradeOptions.find((option) => option.value === gradeOption)?.label}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              المادة
+              <select
+                aria-label="مادة الدرس الموجود"
+                value={mediaSubject}
+                onChange={(event) => {
+                  const nextSubject = event.target.value;
+                  const nextGrade = getAvailableGrades(nextSubject)[0] || 1;
+                  setMediaSubject(nextSubject);
+                  setMediaGrade(nextGrade);
+                  setSelectedMediaLessonId(getCurriculumLessons(nextGrade, nextSubject)[0]?.id || "");
+                  setAttachmentDraft(null);
+                  clearAttachedFileInputs();
+                  setMediaFeedback(null);
+                }}
+                disabled={isReadingFiles}
+              >
+                {subjectOptions.map((option) => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </label>
+            <label className="admin-field-wide">
+              اختر درساً موجوداً
+              <select
+                aria-label="اختر درساً موجوداً"
+                value={selectedMediaLessonId}
+                onChange={(event) => {
+                  setSelectedMediaLessonId(event.target.value);
+                  setAttachmentDraft(null);
+                  clearAttachedFileInputs();
+                  setMediaFeedback(null);
+                }}
+                disabled={!curriculumLessons.length || !mediaStorageLoaded || isReadingFiles}
+              >
+                {curriculumLessons.map((lesson) => (
+                  <option key={lesson.id} value={lesson.id}>{lesson.title} · {lesson.unitTitle}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          {selectedMediaLesson && (
+            <div className="admin-selected-lesson">
+              <h3>{selectedMediaLesson.title}</h3>
+              <ul>
+                {(selectedMediaLesson.objectives || []).map((objective) => <li key={objective}>{objective}</li>)}
+              </ul>
+            </div>
+          )}
+
+          <div className="admin-fields-grid admin-attachment-fields">
+            <label className="admin-field-wide">
+              رابط فيديو HTTPS أو YouTube
+              <input
+                type="url"
+                value={attachedVideoUrl}
+                onChange={(event) => {
+                  const nextUrl = event.target.value;
+                  updateAttachmentDraft({ videoUrl: nextUrl, ...(nextUrl ? { videoFile: null } : {}) });
+                  if (nextUrl) {
+                    if (attachedVideoInputRef.current) attachedVideoInputRef.current.value = "";
+                  }
+                }}
+                placeholder="https://youtu.be/..."
+              />
+              {attachedVideoFile && <small>ملف مرتبط: {attachedVideoFile.name}</small>}
+            </label>
+            <label>
+              أو اختر ملف فيديو (حتى 1MB)
+              <input
+                ref={attachedVideoInputRef}
+                type="file"
+                accept="video/*"
+                onChange={handleAttachedVideoFile}
+              />
+            </label>
+            <label className="admin-field-wide">
+              رابط ورقة عمل PDF HTTPS (اختياري)
+              <input
+                type="url"
+                value={attachedWorksheetUrl}
+                onChange={(event) => {
+                  const nextUrl = event.target.value;
+                  updateAttachmentDraft({ worksheetUrl: nextUrl, ...(nextUrl ? { worksheetFile: null } : {}) });
+                  if (nextUrl) {
+                    if (attachedWorksheetInputRef.current) attachedWorksheetInputRef.current.value = "";
+                  }
+                }}
+                placeholder="https://example.com/worksheet.pdf"
+              />
+              {attachedWorksheetFile && <small>ملف مرتبط: {attachedWorksheetFile.name}</small>}
+            </label>
+            <label>
+              أو اختر ورقة عمل PDF (حتى 1MB)
+              <input
+                ref={attachedWorksheetInputRef}
+                type="file"
+                accept="application/pdf,.pdf"
+                onChange={handleAttachedWorksheetFile}
+              />
+            </label>
+            <label className="admin-field-wide">
+              صور الدرس (حتى {MAX_IMAGES} صور)
+              <input
+                ref={attachedImagesInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                multiple
+                onChange={handleAttachedImageFiles}
+              />
+            </label>
+          </div>
+
+          {attachedImages.length > 0 && (
+            <ul className="admin-attached-images">
+              {attachedImages.map((image, index) => (
+                <li key={`${image.name}-${index}`}>
+                  <span>{image.name}</span>
+                  <button type="button" className="admin-delete-button" onClick={() => removeAttachedImage(index)}>إزالة</button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {(attachedVideoFile || attachedVideoUrl) && (
+            <button
+              type="button"
+              className="admin-delete-button admin-clear-attachment"
+              onClick={() => {
+                updateAttachmentDraft({ videoFile: null, videoUrl: "" });
+                if (attachedVideoInputRef.current) attachedVideoInputRef.current.value = "";
+              }}
+            >
+              إزالة الفيديو المرتبط
+            </button>
+          )}
+          {(attachedWorksheetFile || attachedWorksheetUrl) && (
+            <button
+              type="button"
+              className="admin-delete-button admin-clear-attachment"
+              onClick={() => {
+                updateAttachmentDraft({ worksheetFile: null, worksheetUrl: "" });
+                if (attachedWorksheetInputRef.current) attachedWorksheetInputRef.current.value = "";
+              }}
+            >
+              إزالة ورقة العمل المرتبطة
+            </button>
+          )}
+
+          <p className="admin-file-meter">حجم الملفات المرتبطة: {formatSize(selectedAttachmentSize)} من {formatSize(MAX_LESSON_ASSETS_BYTES)}</p>
+          <button type="submit" className="primary-button admin-submit" disabled={!selectedMediaLesson || isReadingFiles || !mediaStorageLoaded || Boolean(mediaStorageError)}>
+            حفظ وسائط الدرس المحدد
+          </button>
+        </section>
+      </form>
 
       {storageError && <p className="admin-feedback is-error" role="alert">{storageError}</p>}
       {feedback && <p className={`admin-feedback is-${feedback.type}`} role="status">{feedback.text}</p>}

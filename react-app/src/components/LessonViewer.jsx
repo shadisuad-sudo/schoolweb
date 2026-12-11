@@ -12,6 +12,7 @@ import {
   getUnits,
 } from "../curricula.js";
 import { useCustomLessons } from "../customLessons.js";
+import { getLessonMediaKey, useLessonMedia } from "../lessonMedia.js";
 const sections = [
   { id: "warmup", label: "التهيئة", icon: "🎬" },
   { id: "objectives", label: "الأهداف", icon: "🎯" },
@@ -99,7 +100,8 @@ function VideoSection({ lesson }) {
 
 function LessonImages({ images = [] }) {
   const safeImages = images.filter((image) => (
-    typeof image?.dataUrl === "string" && /^data:image\/[a-z0-9.+-]+;base64,/i.test(image.dataUrl)
+    (typeof image?.dataUrl === "string" && /^data:image\/[a-z0-9.+-]+;base64,/i.test(image.dataUrl))
+    || Boolean(getSafeExternalUrl(image?.url))
   ));
   if (!safeImages.length) return null;
 
@@ -109,13 +111,46 @@ function LessonImages({ images = [] }) {
       <div className="lesson-image-gallery">
         {safeImages.map((image, index) => (
           <figure key={`${image.name || "image"}-${index}`}>
-            <img src={image.dataUrl} alt={image.alt || image.name || `صورة الدرس ${index + 1}`} loading="lazy" />
+            <img
+              src={image.dataUrl || getSafeExternalUrl(image.url)}
+              alt={image.alt || image.name || `صورة الدرس ${index + 1}`}
+              loading="lazy"
+            />
             {image.name && <figcaption>{image.name}</figcaption>}
           </figure>
         ))}
       </div>
     </div>
   );
+}
+
+function withStoredMedia(lesson, media = {}) {
+  const videoMimeType = media.videoUrl?.match(/^data:(video\/[^;,]+);base64,/i)?.[1];
+  const videoUrl = getSafeExternalUrl(media.videoUrl);
+  const worksheetDataUrl = media.worksheetPdfUrl?.startsWith("data:application/pdf;base64,")
+    ? media.worksheetPdfUrl
+    : "";
+  const worksheetUrl = getSafeExternalUrl(media.worksheetPdfUrl);
+  const images = (media.imageUrls || []).map((url, index) => (
+    typeof url === "string" && /^data:image\/[a-z0-9.+-]+;base64,/i.test(url)
+      ? { name: `صورة مرفقة ${index + 1}`, alt: `صورة الدرس ${index + 1}`, dataUrl: url }
+      : { name: `صورة مرفقة ${index + 1}`, alt: `صورة الدرس ${index + 1}`, url }
+  ));
+
+  return {
+    ...lesson,
+    video: videoMimeType
+      ? { title: lesson.title, type: "uploaded", mimeType: videoMimeType, dataUrl: media.videoUrl }
+      : videoUrl
+        ? { title: lesson.title, type: "external", url: videoUrl }
+        : lesson.video,
+    worksheet: worksheetDataUrl
+      ? { title: `ورقة عمل: ${lesson.title}`, fileName: "worksheet.pdf", dataUrl: worksheetDataUrl }
+      : worksheetUrl
+        ? { title: `ورقة عمل: ${lesson.title}`, url: worksheetUrl }
+        : lesson.worksheet,
+    images: [...(lesson.images || []), ...images],
+  };
 }
 
 function WorksheetSection({ lesson }) {
@@ -236,6 +271,7 @@ export default function LessonViewer() {
   const subject = Object.hasOwn(curriculaBySubject, subjectParam) ? subjectParam : "math";
   const gradeParam = Number(searchParams.get("grade") || "1");
   const { lessons: customLessons, error: customLessonsError, loaded: customLessonsLoaded } = useCustomLessons();
+  const { media: savedLessonMedia, error: lessonMediaError } = useLessonMedia();
   const availableGrades = [...new Set([
     ...getAvailableGrades(subject),
     ...customLessons.filter((item) => item.subject === subject).map((item) => item.grade),
@@ -268,6 +304,11 @@ export default function LessonViewer() {
   ];
   const currentIndex = allLessons.findIndex((lesson) => lesson.id === lessonId);
   const lesson = allLessons[currentIndex >= 0 ? currentIndex : 0];
+  const lessonMediaKey = getLessonMediaKey(grade, subject, lesson.id);
+  const lessonWithMedia = withStoredMedia(
+    lesson,
+    savedLessonMedia[lessonMediaKey] || savedLessonMedia[lesson.id],
+  );
   const isCustomRouteLoading = lessonId.startsWith("custom-") && !customLessonsLoaded;
   const lessonKey = `${grade}-${subject}-${lesson.id}`;
   const unit = units.find((item) => item.id === lesson.unitId);
@@ -301,6 +342,7 @@ export default function LessonViewer() {
   return (
     <main className="app-shell" dir="rtl">
       {customLessonsError && <p className="admin-feedback is-error" role="alert">{customLessonsError}</p>}
+      {lessonMediaError && <p className="admin-feedback is-error" role="alert">{lessonMediaError}</p>}
       <div className="lesson-progress" aria-label={`الدرس ${currentIndex + 1} من ${allLessons.length}`}>
         <span style={{ width: `${((currentIndex + 1) / allLessons.length) * 100}%` }} />
       </div>
@@ -346,7 +388,7 @@ export default function LessonViewer() {
             transition={{ duration: 0.18 }}
             aria-label={sections.find((section) => section.id === activeSection)?.label}
           >
-            <SectionContent active={activeSection} lesson={lesson} subject={subject} />
+            <SectionContent active={activeSection} lesson={lessonWithMedia} subject={subject} />
           </motion.section>
         </AnimatePresence>
       </div>
