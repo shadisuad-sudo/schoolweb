@@ -1,0 +1,36 @@
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+const isValidSupabaseUrl = (value) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname.endsWith(".supabase.co");
+  } catch {
+    return false;
+  }
+};
+
+export const isSupabaseConfigured = Boolean(
+  supabaseUrl
+  && isValidSupabaseUrl(supabaseUrl)
+  && supabaseAnonKey
+  && !supabaseAnonKey.includes("ضع_المفتاح_العام_هنا"),
+);
+export const supabase = isSupabaseConfigured ? createClient(supabaseUrl, supabaseAnonKey) : null;
+
+export async function uploadLessonAsset(lessonId, fileName, dataUrl) {
+  if (!supabase) throw new Error("إعداد Supabase غير مكتمل.");
+
+  const blob = await fetch(dataUrl).then((response) => response.blob());
+  const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "-");
+  const uniqueId = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const path = `${lessonId}/${uniqueId}-${safeName}`;
+  const { error } = await supabase.storage
+    .from("lesson-assets")
+    .upload(path, blob, { contentType: blob.type || undefined, upsert: false });
+  if (error) throw error;
+
+  const { data } = supabase.storage.from("lesson-assets").getPublicUrl(path);
+  return data.publicUrl;
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { isSupabaseConfigured, supabase } from "./supabaseClient.js";
 
 export const CUSTOM_LESSONS_KEY = "custom_lessons";
 export const CUSTOM_LESSONS_EVENT = "schoolweb:custom-lessons-updated";
@@ -33,6 +34,54 @@ export function writeCustomLessons(lessons) {
   window.dispatchEvent(new Event(CUSTOM_LESSONS_EVENT));
 }
 
+function lessonRow(lesson) {
+  return {
+    id: lesson.id,
+    grade: lesson.grade,
+    subject: lesson.subject,
+    title: lesson.title,
+    lesson_data: lesson,
+  };
+}
+
+export async function saveCustomLesson(lesson, isNew) {
+  if (!isSupabaseConfigured) {
+    const lessons = readCustomLessons();
+    writeCustomLessons(isNew
+      ? [lesson, ...lessons]
+      : lessons.map((item) => (item.id === lesson.id ? lesson : item)));
+    return;
+  }
+
+  const query = isNew
+    ? supabase.from("lessons").insert(lessonRow(lesson))
+    : supabase.from("lessons").update(lessonRow(lesson)).eq("id", lesson.id);
+  const { error } = await query;
+  if (error) throw error;
+  window.dispatchEvent(new Event(CUSTOM_LESSONS_EVENT));
+}
+
+export async function removeCustomLesson(id) {
+  if (!isSupabaseConfigured) {
+    writeCustomLessons(readCustomLessons().filter((lesson) => lesson.id !== id));
+    return;
+  }
+
+  const { error } = await supabase.from("lessons").delete().eq("id", id);
+  if (error) throw error;
+  window.dispatchEvent(new Event(CUSTOM_LESSONS_EVENT));
+}
+
+async function loadCustomLessons() {
+  if (!isSupabaseConfigured) return readCustomLessons();
+
+  const { data, error } = await supabase.from("lessons").select("*").order("created_at", { ascending: false });
+  if (error) throw error;
+  return data
+    .map((row) => row.lesson_data)
+    .filter((lesson) => lesson && typeof lesson === "object");
+}
+
 export function hasCustomLessonsFor(lessons, grade, subject) {
   return lessons.some((lesson) => lesson.grade === Number(grade) && lesson.subject === subject);
 }
@@ -43,14 +92,23 @@ export function useCustomLessons() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    function refresh() {
+    let active = true;
+    async function refresh() {
       try {
-        setLessons(readCustomLessons());
+        const nextLessons = await loadCustomLessons();
+        if (!active) return;
+        setLessons(nextLessons);
         setError("");
       } catch (readError) {
+        if (!active) return;
+        try {
+          setLessons(readCustomLessons());
+        } catch {
+          setLessons([]);
+        }
         setError(readError instanceof Error ? readError.message : "تعذرت قراءة الدروس المحلية.");
       } finally {
-        setLoaded(true);
+        if (active) setLoaded(true);
       }
     }
 
@@ -58,6 +116,7 @@ export function useCustomLessons() {
     window.addEventListener("storage", refresh);
     window.addEventListener(CUSTOM_LESSONS_EVENT, refresh);
     return () => {
+      active = false;
       window.removeEventListener("storage", refresh);
       window.removeEventListener(CUSTOM_LESSONS_EVENT, refresh);
     };

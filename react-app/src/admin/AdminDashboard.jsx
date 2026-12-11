@@ -7,13 +7,13 @@ import {
   gradeOptions,
   subjectOptions,
 } from "../curricula.js";
-import { readCustomLessons, useCustomLessons, writeCustomLessons } from "../customLessons.js";
+import { removeCustomLesson, saveCustomLesson, useCustomLessons } from "../customLessons.js";
 import {
   getLessonMediaKey,
-  readLessonMedia,
+  saveLessonMediaEntry,
   useLessonMedia,
-  writeLessonMedia,
 } from "../lessonMedia.js";
+import { isSupabaseConfigured, uploadLessonAsset } from "../supabaseClient.js";
 
 const MAX_FILE_BYTES = 1_000_000;
 const MAX_LESSON_ASSETS_BYTES = 1_500_000;
@@ -238,10 +238,10 @@ function makeMediaDraft(key, savedMedia = {}) {
         dataUrl: worksheetValue,
       }
       : null,
-    images: (savedMedia.imageUrls || []).map((dataUrl, index) => ({
+    images: (savedMedia.imageUrls || []).map((url, index) => ({
       name: `صورة ${index + 1}`,
-      size: getStoredAssetSize({ dataUrl }),
-      dataUrl,
+      size: url.startsWith("data:") ? getStoredAssetSize({ dataUrl: url }) : 0,
+      ...(url.startsWith("data:") ? { dataUrl: url } : { url }),
     })),
   };
 }
@@ -442,33 +442,40 @@ export default function AdminDashboard() {
     }));
   }
 
-  function saveAttachedMedia(event) {
+  async function saveAttachedMedia(event) {
     event.preventDefault();
     setMediaFeedback(null);
     try {
       if (!selectedMediaLesson) throw new Error("اختر درساً من المنهج أولاً.");
       if (isReadingFiles) throw new Error("انتظر حتى يكتمل تجهيز الملفات.");
 
-      const videoUrl = attachedVideoFile?.dataUrl || validateExternalUrl(attachedVideoUrl, "الفيديو");
-      const worksheetPdfUrl = attachedWorksheetFile?.dataUrl
-        || validateExternalUrl(attachedWorksheetUrl, "ورقة العمل");
-      const currentMedia = readLessonMedia();
-      const updatedMedia = { ...currentMedia };
       const mediaKey = getLessonMediaKey(mediaGrade, mediaSubject, selectedMediaLesson.id);
+      const videoUrl = attachedVideoFile
+        ? (isSupabaseConfigured
+          ? await uploadLessonAsset(mediaKey, attachedVideoFile.name, attachedVideoFile.dataUrl)
+          : attachedVideoFile.dataUrl)
+        : validateExternalUrl(attachedVideoUrl, "الفيديو");
+      const worksheetPdfUrl = attachedWorksheetFile
+        ? (isSupabaseConfigured
+          ? await uploadLessonAsset(mediaKey, attachedWorksheetFile.name, attachedWorksheetFile.dataUrl)
+          : attachedWorksheetFile.dataUrl)
+        : validateExternalUrl(attachedWorksheetUrl, "ورقة العمل");
       const mediaEntry = {
         videoUrl,
         worksheetPdfUrl,
-        imageUrls: attachedImages.map((image) => image.dataUrl),
+        imageUrls: await Promise.all(attachedImages.map((image) => (
+          isSupabaseConfigured && image.dataUrl
+            ? uploadLessonAsset(mediaKey, image.name, image.dataUrl)
+            : image.dataUrl || image.url
+        ))),
       };
 
-      if (videoUrl || worksheetPdfUrl || mediaEntry.imageUrls.length) {
-        updatedMedia[mediaKey] = mediaEntry;
-      } else {
-        delete updatedMedia[mediaKey];
-      }
-
-      writeLessonMedia(updatedMedia);
-      setMediaFeedback({ type: "success", text: `تم حفظ الوسائط لدرس «${selectedMediaLesson.title}».` });
+      const hasMedia = videoUrl || worksheetPdfUrl || mediaEntry.imageUrls.length;
+      await saveLessonMediaEntry(mediaKey, mediaGrade, mediaSubject, hasMedia ? mediaEntry : null);
+      setMediaFeedback({
+        type: "success",
+        text: `تم حفظ الوسائط ${isSupabaseConfigured ? "في Supabase" : "محلياً"} لدرس «${selectedMediaLesson.title}».`,
+      });
     } catch (saveError) {
       setMediaFeedback({ type: "error", text: saveError instanceof Error ? saveError.message : "تعذر حفظ الوسائط." });
     }
@@ -593,7 +600,7 @@ export default function AdminDashboard() {
     setSubject(lesson.subject);
     setTitle(lesson.title);
     setObjectivesText((lesson.objectives || []).join("\n"));
-    setVideoUrl(lesson.video?.type === "external" ? lesson.video.url : "");
+    setVideoUrl(lesson.video?.url || "");
     setVideoAsset(lesson.video?.type === "uploaded" && lesson.video.dataUrl
       ? {
         name: lesson.video.fileName || "video",
@@ -615,6 +622,7 @@ export default function AdminDashboard() {
       size: getStoredAssetSize(image),
       type: "image/png",
       dataUrl: image.dataUrl,
+      url: image.url,
     })));
     setGameType(lesson.gameType);
     setGamePrompt(game.prompt || "");
@@ -638,7 +646,7 @@ export default function AdminDashboard() {
     setFeedback(null);
   }
 
-  function saveLesson(event) {
+  async function saveLesson(event) {
     event.preventDefault();
     setFeedback(null);
     try {
@@ -664,48 +672,69 @@ export default function AdminDashboard() {
         storyCorrect,
       });
       const videoHref = videoAsset ? "" : validateExternalUrl(videoUrl, "الفيديو");
-      const currentLessons = readCustomLessons();
-      const existingLesson = currentLessons.find((item) => item.id === editingId);
+      const existingLesson = lessons.find((item) => item.id === editingId);
       if (editingId && !existingLesson) throw new Error("تعذر العثور على الدرس المطلوب تعديله.");
+      const id = editingId || getLocalId();
+      const uploadedVideoUrl = videoAsset && isSupabaseConfigured
+        ? await uploadLessonAsset(id, videoAsset.name, videoAsset.dataUrl)
+        : "";
+      const uploadedWorksheetUrl = worksheetAsset && isSupabaseConfigured
+        ? await uploadLessonAsset(id, worksheetAsset.name, worksheetAsset.dataUrl)
+        : "";
+      const uploadedImages = await Promise.all(imageAssets.map(async (image) => ({
+        ...image,
+        url: image.dataUrl && isSupabaseConfigured
+          ? await uploadLessonAsset(id, image.name, image.dataUrl)
+          : image.url,
+      })));
       const lesson = {
-        id: editingId || getLocalId(),
+        id,
         grade: Number(grade),
         subject,
         title: title.trim(),
         objectives,
         video: videoAsset
-          ? {
-            title: title.trim(),
-            type: "uploaded",
-            fileName: videoAsset.name,
-            size: videoAsset.size,
-            mimeType: videoAsset.type,
-            dataUrl: videoAsset.dataUrl,
-          }
+          ? isSupabaseConfigured
+            ? { title: title.trim(), type: "external", url: uploadedVideoUrl }
+            : {
+              title: title.trim(),
+              type: "uploaded",
+              fileName: videoAsset.name,
+              size: videoAsset.size,
+              mimeType: videoAsset.type,
+              dataUrl: videoAsset.dataUrl,
+            }
           : videoHref
             ? { title: title.trim(), type: "external", url: videoHref }
-            : undefined,
+            : existingLesson?.video,
         worksheet: worksheetAsset
-          ? {
-            title: `ورقة عمل: ${title.trim()}`,
-            printable: true,
-            fileName: worksheetAsset.name,
-            size: worksheetAsset.size,
-            dataUrl: worksheetAsset.dataUrl,
-          }
-          : { title: `ورقة عمل: ${title.trim()}`, printable: true },
-        images: imageAssets.map(({ name, size, dataUrl }) => ({ name, alt: name, size, dataUrl })),
+          ? isSupabaseConfigured
+            ? { title: `ورقة عمل: ${title.trim()}`, printable: true, url: uploadedWorksheetUrl }
+            : {
+              title: `ورقة عمل: ${title.trim()}`,
+              printable: true,
+              fileName: worksheetAsset.name,
+              size: worksheetAsset.size,
+              dataUrl: worksheetAsset.dataUrl,
+            }
+          : existingLesson?.worksheet || { title: `ورقة عمل: ${title.trim()}`, printable: true },
+        images: uploadedImages.map(({ name, size, dataUrl, url }) => ({
+          name,
+          alt: name,
+          size,
+          ...(isSupabaseConfigured && dataUrl ? { url } : { dataUrl, url }),
+        })),
         gameType,
         game,
         assessment: [],
         createdAt: existingLesson?.createdAt || new Date().toISOString(),
       };
-      writeCustomLessons(editingId
-        ? currentLessons.map((item) => (item.id === editingId ? lesson : item))
-        : [lesson, ...currentLessons]);
+      await saveCustomLesson(lesson, !editingId);
       setFeedback({
         type: "success",
-        text: editingId ? "تم تحديث الدرس محلياً." : "تم حفظ الدرس محلياً. سيظهر في قائمة دروس الصف والمادة.",
+        text: editingId
+          ? `تم تحديث الدرس ${isSupabaseConfigured ? "في Supabase" : "محلياً"}.`
+          : `تم حفظ الدرس ${isSupabaseConfigured ? "في Supabase" : "محلياً"}، وسيظهر في قائمة دروس الصف والمادة.`,
       });
       resetForm();
       setEditingId(null);
@@ -714,11 +743,11 @@ export default function AdminDashboard() {
     }
   }
 
-  function deleteLesson(id) {
+  async function deleteLesson(id) {
     try {
-      writeCustomLessons(readCustomLessons().filter((lesson) => lesson.id !== id));
+      await removeCustomLesson(id);
       if (id === editingId) cancelEditing();
-      setFeedback({ type: "success", text: "تم حذف الدرس من هذا المتصفح." });
+      setFeedback({ type: "success", text: `تم حذف الدرس ${isSupabaseConfigured ? "من Supabase" : "من هذا المتصفح"}.` });
     } catch (deleteError) {
       setFeedback({ type: "error", text: deleteError instanceof Error ? deleteError.message : "تعذر حذف الدرس." });
     }
@@ -731,11 +760,11 @@ export default function AdminDashboard() {
     <main className="admin-shell" dir="rtl">
       <header className="admin-heading">
         <div>
-          <p className="eyebrow">إدارة المحتوى · تخزين محلي</p>
+          <p className="eyebrow">إدارة المحتوى · {isSupabaseConfigured ? "Supabase" : "تخزين محلي"}</p>
           <h1>لوحة تحكم الدروس</h1>
-          <p>أرفق وسائط بدروس المنهج أو أضف درساً جديداً محلياً في هذا المتصفح.</p>
+          <p>أرفق وسائط بدروس المنهج أو أضف درساً جديداً.</p>
         </div>
-        <span className="admin-local-badge">محلي فقط</span>
+        <span className="admin-local-badge">{isSupabaseConfigured ? "Supabase" : "محلي فقط"}</span>
       </header>
 
       <div className="admin-notice" role="note">

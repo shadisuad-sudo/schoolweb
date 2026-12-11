@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { isSupabaseConfigured, supabase } from "./supabaseClient.js";
 
 export const LESSON_MEDIA_KEY = "lesson_media";
 export const LESSON_MEDIA_EVENT = "schoolweb:lesson-media-updated";
@@ -40,20 +41,60 @@ export function writeLessonMedia(media) {
   window.dispatchEvent(new Event(LESSON_MEDIA_EVENT));
 }
 
+export async function saveLessonMediaEntry(id, grade, subject, media) {
+  if (!isSupabaseConfigured) {
+    const storedMedia = readLessonMedia();
+    if (media) storedMedia[id] = media;
+    else delete storedMedia[id];
+    writeLessonMedia(storedMedia);
+    return;
+  }
+
+  const query = media
+    ? supabase.from("lessons").upsert({
+      id,
+      grade: Number(grade),
+      subject,
+      lesson_data: null,
+      media,
+    })
+    : supabase.from("lessons").delete().eq("id", id);
+  const { error } = await query;
+  if (error) throw error;
+  window.dispatchEvent(new Event(LESSON_MEDIA_EVENT));
+}
+
+async function loadLessonMedia() {
+  if (!isSupabaseConfigured) return readLessonMedia();
+
+  const { data, error } = await supabase.from("lessons").select("id, media");
+  if (error) throw error;
+  return Object.fromEntries(data.filter((row) => row.media).map((row) => [row.id, row.media]));
+}
+
 export function useLessonMedia() {
   const [media, setMedia] = useState({});
   const [error, setError] = useState("");
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    function refresh() {
+    let active = true;
+    async function refresh() {
       try {
-        setMedia(readLessonMedia());
+        const nextMedia = await loadLessonMedia();
+        if (!active) return;
+        setMedia(nextMedia);
         setError("");
       } catch (readError) {
+        if (!active) return;
+        try {
+          setMedia(readLessonMedia());
+        } catch {
+          setMedia({});
+        }
         setError(readError instanceof Error ? readError.message : "تعذرت قراءة وسائط الدروس المحلية.");
       } finally {
-        setLoaded(true);
+        if (active) setLoaded(true);
       }
     }
 
@@ -61,6 +102,7 @@ export function useLessonMedia() {
     window.addEventListener("storage", refresh);
     window.addEventListener(LESSON_MEDIA_EVENT, refresh);
     return () => {
+      active = false;
       window.removeEventListener("storage", refresh);
       window.removeEventListener(LESSON_MEDIA_EVENT, refresh);
     };
