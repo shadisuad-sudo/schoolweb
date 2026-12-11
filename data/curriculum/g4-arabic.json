@@ -1,0 +1,197 @@
+{
+  "grade": 4,
+  "subject": "arabic",
+  "title": "اللغة العربية للصف الرابع",
+  "totalLessons": 6,
+  "source": "عربي/الصف الرابع/الصف الرابع الفصل الاول والثاني.pdf",
+  "units": [
+    {
+      "id": "u1-arabic",
+      "title": "قصص الفصل الأول",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u1-arabic-l1",
+          "title": "السمكة والحرية",
+          "objectives": ["أوازن بين الحرية والمسؤولية.", "أختار بيئة مناسبة للكائن الحي."],
+          "video": {"title": "السمكة والحرية", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "سمكة تبحث عن موطن",
+            "prompt": "ساعد ليلى على رعاية سمكتها بطريقة مسؤولة.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "سمكة في الحوض", "illustration": "🐠🏠", "imageDescription": "سمكة في حوض منزلي", "text": "لاحظت ليلى أن سمكتها تحتاج إلى مساحة أوسع وماء نظيف. أرادت أن تمنحها الحرية، لكنها تذكرت أن لكل كائن بيئة مناسبة.", "question": "ماذا تفعل ليلى؟", "choices": [
+                {"id": "ask-expert", "label": "تسأل شخصاً بالغاً عن موطن مناسب", "nextSceneId": "care", "feedback": "طلب المشورة يساعد على حماية السمكة."},
+                {"id": "release-river", "label": "تطلق السمكة في أي جدول قريب", "nextSceneId": "warning", "feedback": "ليس كل مكان مناسباً؛ قد تتضرر السمكة أو البيئة."}
+              ]},
+              {"id": "warning", "title": "نفكر قبل أن نطلق", "illustration": "🐠🌊❔", "imageDescription": "سمكة قرب ماء طبيعي", "text": "تذكرت ليلى أن السمكة المنزلية قد لا تعيش بأمان في ماء لا تعرفه.", "question": "ما الخطوة المسؤولة؟", "choices": [
+                {"id": "call-adult", "label": "تطلب من أسرتها التواصل مع مختص", "nextSceneId": "care", "feedback": "التصرف المسؤول يحمي الكائن والبيئة."},
+                {"id": "prepare-habitat", "label": "تتعلم مع أسرتها عن حوض أوسع", "nextSceneId": "care", "feedback": "التعلم قبل القرار يساعد على رعاية أفضل."}
+              ]},
+              {"id": "care", "title": "رعاية أفضل", "illustration": "🐠🌿💧", "imageDescription": "سمكة في حوض واسع ونظيف", "text": "اتبعت ليلى إرشادات شخص بالغ، وهيأت للسمكة مكاناً أنظف وأوسع يناسب حاجتها.", "question": "كيف تتابع ليلى رعايتها؟", "choices": [
+                {"id": "check-water", "label": "تتابع نظافة الماء مع أسرتها", "nextSceneId": "ending", "feedback": "الرعاية المستمرة جزء من المسؤولية."},
+                {"id": "observe-fish", "label": "تراقب السمكة وتتعلم حاجاتها", "nextSceneId": "ending", "feedback": "الملاحظة تساعدنا على فهم الكائنات."}
+              ]},
+              {"id": "ending", "title": "حرية مع مسؤولية", "illustration": "🐠⭐🌱", "imageDescription": "سمكة سليمة في بيئتها المناسبة", "text": "فرحت ليلى بسمكتها، وفهمت أن الحرية الحقيقية تحتاج إلى رعاية واحترام للبيئة.", "isEnding": true, "reward": "أحسنت! اخترت الحرية المسؤولة."}
+            ]
+          },
+          "assessment": [{"question": "ماذا نفعل قبل نقل حيوان إلى موطن جديد؟", "correct": "نسأل شخصاً مختصاً"}],
+          "worksheet": {"title": "اكتب طريقتين لرعاية حيوان أليف.", "printable": true}
+        },
+        {
+          "id": "u1-arabic-l2",
+          "title": "جولة في أسواق القدس",
+          "objectives": ["أستدل على الاتجاهات باستعمال معالم المكان.", "أتعامل باحترام مع البائعين والمتسوقين."],
+          "video": {"title": "جولة في أسواق القدس", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "سوق القدس القديم",
+            "prompt": "رافق سليم وأسرته في جولة منظمة وآمنة في السوق.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "بوابة السوق", "illustration": "🏘️🧺", "imageDescription": "مدخل سوق قديم ومحال صغيرة", "text": "دخل سليم السوق مع أسرته، واتفقوا على البقاء معاً وملاحظة المعالم حولهم.", "question": "كيف يتذكر طريق العودة؟", "choices": [
+                {"id": "notice-landmark", "label": "يتذكر البوابة والنافورة القريبة", "nextSceneId": "shops", "feedback": "ملاحظة المعالم تساعد على معرفة الطريق."},
+                {"id": "walk-alone", "label": "ينطلق وحده بين الأزقة", "nextSceneId": "lost", "feedback": "الأفضل أن يبقى مع أسرته في مكان مزدحم."}
+              ]},
+              {"id": "lost", "title": "نبقى معاً", "illustration": "🧒👨‍👩‍👦📍", "imageDescription": "طفل بجانب أسرته قرب علامة واضحة", "text": "توقف سليم قرب علامة ظاهرة، وأخبر أسرته بما حدث بدلاً من متابعة السير وحده.", "question": "كيف يتصرف؟", "choices": [
+                {"id": "ask-family", "label": "ينادي أسرته ويبقى في مكانه", "nextSceneId": "shops", "feedback": "البقاء في مكان واضح وطلب المساعدة تصرف آمن."},
+                {"id": "describe-landmark", "label": "يصف المعلم القريب لشخص بالغ موثوق", "nextSceneId": "shops", "feedback": "وصف المكان يساعد الأسرة على الاجتماع."}
+              ]},
+              {"id": "shops", "title": "تسوق باحترام", "illustration": "🧵🫒🧺", "imageDescription": "دكاكين سوق تعرض أقمشة وزيتوناً", "text": "شاهد سليم بضائع متنوعة، واستمع إلى أسرته وهي تسأل البائع بلطف عن حاجتها.", "question": "كيف يشارك في الجولة؟", "choices": [
+                {"id": "thank-seller", "label": "يشكر البائع ويحافظ على ترتيب المكان", "nextSceneId": "ending", "feedback": "الكلمة الطيبة والاحترام مهمان في كل مكان."},
+                {"id": "choose-local", "label": "يسأل عن منتج محلي مع أسرته", "nextSceneId": "ending", "feedback": "السؤال بأدب يجعل التسوق تجربة مفيدة."}
+              ]},
+              {"id": "ending", "title": "جولة جميلة", "illustration": "🏘️🧺⭐", "imageDescription": "أسرة سعيدة في السوق", "text": "أنهت الأسرة جولتها معاً، وعاد سليم وهو يتذكر معالم السوق وأهمية احترام الآخرين.", "isEnding": true, "reward": "أحسنت! تجولت بأمان واحترام."}
+            ]
+          },
+          "assessment": [{"question": "ما الذي يساعدنا على تذكر الطريق؟", "correct": "المعالم"}],
+          "worksheet": {"title": "ارسم معلماً يساعدك على وصف الطريق.", "printable": true}
+        },
+        {
+          "id": "u1-arabic-l3",
+          "title": "الإطفائي الشجاع",
+          "objectives": ["أتعرف دور الإطفائي في حماية الناس.", "أختار سلوكاً آمناً عند رؤية دخان أو نار."],
+          "video": {"title": "الإطفائي الشجاع", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "فريق السلامة",
+            "prompt": "ساعد مروان على التصرف بهدوء وطلب مساعدة الكبار.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "رائحة غريبة", "illustration": "🏠👦💨", "imageDescription": "طفل يلاحظ دخاناً خفيفاً من بعيد", "text": "لاحظ مروان رائحة دخان قرب المطبخ، وكان أحد أفراد أسرته في المنزل.", "question": "ما التصرف الآمن؟", "choices": [
+                {"id": "tell-adult", "label": "يخبر الشخص البالغ فوراً ويبتعد", "nextSceneId": "adult", "feedback": "إخبار بالغ والابتعاد خطوة آمنة."},
+                {"id": "investigate", "label": "يذهب وحده ليتحقق من مصدر الدخان", "nextSceneId": "warning", "feedback": "لا تقترب من النار أو الدخان؛ اطلب مساعدة بالغ."}
+              ]},
+              {"id": "warning", "title": "ابتعد واطلب المساعدة", "illustration": "🚪👦🧑", "imageDescription": "طفل يبتعد إلى مكان آمن مع بالغ", "text": "تذكر مروان تعليمات السلامة، فابتعد عن المكان وأخبر بالغاً موثوقاً.", "question": "ماذا يفعل بعد ذلك؟", "choices": [
+                {"id": "stay-safe", "label": "يبقى مع البالغ في مكان آمن", "nextSceneId": "adult", "feedback": "اتباع تعليمات البالغ يحافظ على السلامة."},
+                {"id": "call-help", "label": "يدع البالغ يتصل بجهة الطوارئ عند الحاجة", "nextSceneId": "adult", "feedback": "الكبار يعرفون كيف يطلبون المساعدة المناسبة."}
+              ]},
+              {"id": "adult", "title": "فريق الإطفاء", "illustration": "🚒🧑‍🚒⭐", "imageDescription": "إطفائيون يصلون لمساعدة الأسرة", "text": "تولى الكبار الموقف، ووصل فريق الإطفاء للمساعدة. بقي مروان بعيداً واتبع التعليمات.", "question": "ما الذي يميز عمل الإطفائي؟", "choices": [
+                {"id": "thank-firefighters", "label": "الشجاعة والعمل ضمن فريق", "nextSceneId": "ending", "feedback": "الإطفائي الشجاع يعمل بحذر مع فريقه."},
+                {"id": "follow-rules", "label": "التدرب واتباع قواعد السلامة", "nextSceneId": "ending", "feedback": "التدريب والسلامة أساس هذا العمل."}
+              ]},
+              {"id": "ending", "title": "سلامة أولاً", "illustration": "🏠💛🚒", "imageDescription": "الأسرة آمنة وفريق الإطفاء يغادر", "text": "اطمأنت الأسرة، وشكروا فريق الإطفاء على عمله.", "isEnding": true, "reward": "أحسنت! تذكرت أن السلامة وطلب المساعدة أولاً."}
+            ]
+          },
+          "assessment": [{"question": "ماذا تفعل إذا رأيت دخاناً؟", "correct": "أخبر بالغاً وأبتعد"}],
+          "worksheet": {"title": "اكتب قاعدة سلامة تعلمتها من القصة.", "printable": true}
+        },
+        {
+          "id": "u1-arabic-l4",
+          "title": "الفضل لمعلمتي",
+          "objectives": ["أعبر عن تقديري لجهود المعلمة.", "أشارك في التعلم باحترام وتعاون."],
+          "video": {"title": "الفضل لمعلمتي", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رسالة شكر",
+            "prompt": "ساعد الصف على إعداد مفاجأة بسيطة لمعلمتهم بالتعاون.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "فكرة الصف", "illustration": "🏫📚", "imageDescription": "صف دراسي وكتب", "text": "أراد الطلاب أن يعبروا عن شكرهم لمعلمتهم على مساعدتها لهم في التعلم.", "question": "كيف يبدؤون؟", "choices": [
+                {"id": "plan-card", "label": "يتفقون على بطاقة شكر من كلماتهم", "nextSceneId": "prepare", "feedback": "التعبير الصادق عن الامتنان جميل."},
+                {"id": "ask-class", "label": "يسألون زملاءهم عن أفكار مناسبة", "nextSceneId": "ideas", "feedback": "الاستماع إلى أفكار الجميع تعاون."}
+              ]},
+              {"id": "ideas", "title": "أفكار متنوعة", "illustration": "💡📝", "imageDescription": "طلاب يكتبون أفكاراً على ورقة", "text": "اقترح الطلاب كتابة جمل قصيرة ورسم لوحة صغيرة للصف.", "question": "كيف يختارون الفكرة؟", "choices": [
+                {"id": "choose-together", "label": "يختارون فكرة يشارك فيها الجميع", "nextSceneId": "prepare", "feedback": "المشاركة تجعل العمل أقرب إلى الجميع."},
+                {"id": "write-kind", "label": "يكتبون كلمات لطيفة وصادقة", "nextSceneId": "prepare", "feedback": "الكلمة الصادقة تصل إلى القلب."}
+              ]},
+              {"id": "prepare", "title": "عمل جماعي", "illustration": "🖍️🧒👧", "imageDescription": "طلاب يعدون بطاقة ورسماً", "text": "كتب الطلاب كلماتهم ورتبوا الصف، ثم اتفقوا على تقديم البطاقة بعد انتهاء الدرس.", "question": "كيف يقدمونها؟", "choices": [
+                {"id": "say-thanks", "label": "يشكرون المعلمة بأدب", "nextSceneId": "ending", "feedback": "الاحترام يجعل الشكر أجمل."},
+                {"id": "share-credit", "label": "يذكرون أن الجميع شارك في إعدادها", "nextSceneId": "ending", "feedback": "نسب الفضل إلى الفريق تصرف منصف."}
+              ]},
+              {"id": "ending", "title": "فرحة في الصف", "illustration": "📚💐⭐", "imageDescription": "معلمة وطلاب سعداء", "text": "فرحت المعلمة ببطاقة الصف، وشجعتهم على مواصلة التعلم والتعاون.", "isEnding": true, "reward": "أحسنت! عبرت عن الامتنان باحترام."}
+            ]
+          },
+          "assessment": [{"question": "كيف نعبر عن تقديرنا للمعلمة؟", "correct": "بالشكر والاحترام"}],
+          "worksheet": {"title": "اكتب رسالة شكر قصيرة لمعلمتك.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u2-arabic",
+      "title": "قصص الفصل الثاني",
+      "semester": "second",
+      "lessons": [
+        {
+          "id": "u2-arabic-l1",
+          "title": "الكوفية",
+          "objectives": ["أعبر عن اعتزازي بالتراث.", "أستمع باحترام إلى قصص الأسرة."],
+          "video": {"title": "الكوفية", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "حكاية الكوفية",
+            "prompt": "ساعد آدم على اكتشاف قصة قطعة تراثية عزيزة على أسرته.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "صندوق الجد", "illustration": "📦🧣", "imageDescription": "كوفية مطوية في صندوق", "text": "وجد آدم كوفية قديمة في صندوق جده، فسأل عن النقوش والألوان التي عليها.", "question": "كيف يعرف قصتها؟", "choices": [
+                {"id": "ask-grandpa", "label": "يطلب من جده أن يحكي له عنها", "nextSceneId": "story", "feedback": "الاستماع إلى الكبار يساعدنا على معرفة تاريخ الأشياء."},
+                {"id": "look-carefully", "label": "يتأمل نقوشها ويحافظ عليها", "nextSceneId": "discover", "feedback": "الملاحظة بداية جيدة، ثم نسأل عن المعنى."}
+              ]},
+              {"id": "discover", "title": "نقوش ومعانٍ", "illustration": "🧣🔍", "imageDescription": "طفل يتأمل نقش الكوفية", "text": "لاحظ آدم تكرار أشكال جميلة، ثم جلس بجانب جده ليسأله عنها.", "question": "ماذا يفعل آدم؟", "choices": [
+                {"id": "listen", "label": "ينصت إلى حكاية جده", "nextSceneId": "story", "feedback": "الإنصات يساعد على فهم الحكاية."},
+                {"id": "ask-kindly", "label": "يسأل عن طريقة العناية بها", "nextSceneId": "story", "feedback": "السؤال بأدب يحفظ المعرفة والتراث."}
+              ]},
+              {"id": "story", "title": "ذكرى عائلية", "illustration": "👴🧣👦", "imageDescription": "جد يحكي لحفيده عن الكوفية", "text": "حكى الجد أن الكوفية تذكره بأفراد أسرته وأيام جميلة عاشوها معاً.", "question": "كيف يحافظ آدم على الذكرى؟", "choices": [
+                {"id": "fold-care", "label": "يطويها برفق ويعيدها إلى مكانها", "nextSceneId": "ending", "feedback": "العناية بالموروث تحفظه للأجيال."},
+                {"id": "record-story", "label": "يكتب ما تعلمه من جده", "nextSceneId": "ending", "feedback": "تدوين الحكايات يساعد على تذكرها."}
+              ]},
+              {"id": "ending", "title": "تراث نعتز به", "illustration": "🧣⭐💛", "imageDescription": "كوفية محفوظة بعناية", "text": "احتفظ آدم بالكوفية وبالحكاية التي سمعها من جده.", "isEnding": true, "reward": "أحسنت! احترمت تراث أسرتك."}
+            ]
+          },
+          "assessment": [{"question": "كيف نتعرف إلى حكايات الأشياء القديمة؟", "correct": "نسأل الكبار وننصت إليهم"}],
+          "worksheet": {"title": "ارسم شيئاً تراثياً تعرفه واكتب اسمه.", "printable": true}
+        },
+        {
+          "id": "u2-arabic-l2",
+          "title": "هذه الشمس",
+          "objectives": ["أذكر فائدة لضوء الشمس.", "أختار سلوكاً يحمي العينين في النهار."],
+          "video": {"title": "هذه الشمس", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "رحلة صباح مشمس",
+            "prompt": "رافق نورا في يوم مشمس وتعلم كيف تستفيد من الضوء بأمان.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "صباح جديد", "illustration": "☀️🌱", "imageDescription": "شمس تضيء نبتة", "text": "استيقظت نورا في يوم مشمس، ولاحظت أن ضوء الشمس يملأ الحديقة.", "question": "ماذا تستفيد النباتات من الشمس؟", "choices": [
+                {"id": "observe-plants", "label": "تساعدها على النمو", "nextSceneId": "garden", "feedback": "الضوء من حاجات كثير من النباتات."},
+                {"id": "look-at-sun", "label": "تنظر مباشرة إلى الشمس", "nextSceneId": "safe-choice", "feedback": "لا ننظر مباشرة إلى الشمس؛ نحمي أعيننا."}
+              ]},
+              {"id": "safe-choice", "title": "نحمي أعيننا", "illustration": "🧢👀☀️", "imageDescription": "طفلة ترتدي قبعة في مكان مظلل", "text": "تذكرت نورا نصيحة أسرتها، فابتعدت عن النظر إلى الشمس وجلست في الظل.", "question": "كيف تتابع يومها؟", "choices": [
+                {"id": "go-shade", "label": "ترتدي قبعة وتبقى مع أسرتها", "nextSceneId": "garden", "feedback": "القبعة والظل يساعدان على الحماية."},
+                {"id": "observe-shadow", "label": "تلاحظ الظلال من مكان آمن", "nextSceneId": "garden", "feedback": "يمكننا ملاحظة أثر الشمس دون النظر إليها مباشرة."}
+              ]},
+              {"id": "garden", "title": "ضوء وفائدة", "illustration": "🌻🌿☀️", "imageDescription": "أزهار تنمو تحت ضوء الشمس", "text": "رأت نورا أزهاراً تتفتح، وتذكرت أن للشمس فوائد كثيرة وأن علينا حماية أعيننا.", "question": "ما النشاط المناسب؟", "choices": [
+                {"id": "draw-sun", "label": "ترسم الشمس والحديقة", "nextSceneId": "ending", "feedback": "الرسم طريقة جميلة لتسجيل ما تعلمته."},
+                {"id": "tell-family", "label": "تخبر أسرتها بفائدة الضوء", "nextSceneId": "ending", "feedback": "مشاركة المعرفة تجعلها أوضح."}
+              ]},
+              {"id": "ending", "title": "يوم مشرق وآمن", "illustration": "🌞🌼⭐", "imageDescription": "حديقة مضيئة وطفلة في الظل", "text": "استمتعت نورا بالحديقة، واستفادت من ضوء النهار مع حماية عينيها.", "isEnding": true, "reward": "أحسنت! استفدت من الشمس بأمان."}
+            ]
+          },
+          "assessment": [{"question": "هل ننظر مباشرة إلى الشمس؟", "correct": "لا"}],
+          "worksheet": {"title": "ارسم فائدة للشمس وطريقة لحماية العينين.", "printable": true}
+        }
+      ]
+    }
+  ]
+}

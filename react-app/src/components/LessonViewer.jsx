@@ -6,6 +6,8 @@ import gradeTwoCurriculum from "../../../data/curriculum/g2-math.json";
 import gradeThreeCurriculum from "../../../data/curriculum/g3-math.json";
 import gradeFourCurriculum from "../../../data/curriculum/g4-math.json";
 import gradeOneArabicCurriculum from "../../../data/curriculum/g1-arabic.json";
+import gradeThreeArabicCurriculum from "../../../data/curriculum/g3-arabic.json";
+import gradeFourArabicCurriculum from "../../../data/curriculum/g4-arabic.json";
 import GameEngine from "./GameEngine.jsx";
 
 const curricula = {
@@ -13,6 +15,11 @@ const curricula = {
   2: gradeTwoCurriculum,
   3: gradeThreeCurriculum,
   4: gradeFourCurriculum,
+};
+const arabicCurricula = {
+  1: gradeOneArabicCurriculum,
+  3: gradeThreeArabicCurriculum,
+  4: gradeFourArabicCurriculum,
 };
 const gradeNames = ["", "الأول", "الثاني", "الثالث", "الرابع"];
 const sections = [
@@ -132,9 +139,11 @@ export default function LessonViewer() {
   const subjectParam = searchParams.get("subject") || "math";
   const subject = subjectParam === "arabic" ? "arabic" : "math";
   const gradeParam = Number(searchParams.get("grade") || "1");
-  const grade = subject === "arabic" ? 1 : Object.hasOwn(curricula, gradeParam) ? gradeParam : 1;
-  const curriculum = subject === "arabic" ? gradeOneArabicCurriculum : curricula[grade];
+  const availableCurricula = subject === "arabic" ? arabicCurricula : curricula;
+  const grade = Object.hasOwn(availableCurricula, gradeParam) ? gradeParam : 1;
+  const curriculum = availableCurricula[grade];
   const subjectName = subject === "arabic" ? "اللغة العربية" : "رياضيات";
+  const gradeOptions = Object.keys(availableCurricula).map(Number);
   const [sectionState, setSectionState] = useState({ lessonId: "u1-l1", section: "game" });
   const units = useMemo(() => getUnits(curriculum), [curriculum]);
   const allLessons = useMemo(() => getLessons(curriculum), [curriculum]);
@@ -149,8 +158,8 @@ export default function LessonViewer() {
   };
   const changeGrade = (event) => {
     const selectedGrade = Number(event.target.value);
-    const firstLesson = getLessons(curricula[selectedGrade])[0];
-    if (firstLesson) navigate(lessonPath(firstLesson.id, selectedGrade, "math"));
+    const firstLesson = getLessons(availableCurricula[selectedGrade])[0];
+    if (firstLesson) navigate(lessonPath(firstLesson.id, selectedGrade));
   };
 
   useEffect(() => {
@@ -177,15 +186,11 @@ export default function LessonViewer() {
           <span>رحلة التعلّم</span>
           <strong>{subjectName} الصف {gradeNames[grade]}</strong>
         </div>
-        {subject === "math" ? (
-          <select className="grade-pill grade-selector" aria-label="اختر الصف" value={grade} onChange={changeGrade}>
-            {[1, 2, 3, 4].map((gradeOption) => (
-              <option key={gradeOption} value={gradeOption}>الصف {gradeOption}</option>
-            ))}
-          </select>
-        ) : (
-          <span className="grade-pill">الصف الأول</span>
-        )}
+        <select className="grade-pill grade-selector" aria-label="اختر الصف" value={grade} onChange={changeGrade}>
+          {gradeOptions.map((gradeOption) => (
+            <option key={gradeOption} value={gradeOption}>الصف {gradeOption}</option>
+          ))}
+        </select>
       </header>
 
       <div className="lesson-progress" aria-label={`الدرس ${currentIndex + 1} من ${allLessons.length}`}>

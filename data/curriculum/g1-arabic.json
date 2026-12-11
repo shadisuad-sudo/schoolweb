@@ -2,7 +2,7 @@
   "grade": 1,
   "subject": "arabic",
   "title": "اللغة العربية للصف الأول",
-  "totalLessons": 1,
+  "totalLessons": 5,
   "source": "عربي/الصف الاول/اللغة العربية الصف الاول الفصل الاول والثاني.pdf",
   "units": [
     {
@@ -115,6 +115,122 @@
             "title": "ارسم طريقة تساعد بها على توفير الماء.",
             "printable": true
           }
+        },
+        {
+          "id": "u1-arabic-l2",
+          "title": "وطني أجمل",
+          "objectives": ["أعبر عن حب وطني بسلوك نافع.", "أشارك في المحافظة على نظافة الحي."],
+          "video": {"title": "وطني أجمل", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "يوم جميل في الحي",
+            "prompt": "ساعد ليان وأصدقاءها على جعل الحديقة مكاناً أجمل للجميع.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "حديقة الحي", "illustration": "🏡🌳", "imageDescription": "بيوت وحديقة خضراء", "text": "خرجت ليان مع أصدقائها إلى الحديقة، فرأت أوراقاً وأغلفة متناثرة قرب الأزهار.", "question": "كيف يبدأ الأصدقاء؟", "choices": [
+                {"id": "clean", "label": "يجمعون النفايات في كيس", "nextSceneId": "clean", "feedback": "مبادرة جميلة؛ النظافة تجعل المكان أجمل."},
+                {"id": "ignore", "label": "يتركون المكان كما هو", "nextSceneId": "messy", "feedback": "ما زالت الحديقة تحتاج إلى مساعدة الأصدقاء."}
+              ]},
+              {"id": "clean", "title": "أصدقاء متعاونون", "illustration": "🧤🧹", "imageDescription": "أصدقاء ينظفون الحديقة", "text": "بدأ الأصدقاء بجمع الأوراق والأغلفة، ووضعوا كل شيء في المكان المخصص.", "question": "كيف يواصلون العمل؟", "choices": [
+                {"id": "flowers", "label": "يرتبون الأحواض حول الزهور", "nextSceneId": "ending", "feedback": "أحسنتم؛ الاعتناء بالحديقة عمل نافع."},
+                {"id": "invite", "label": "يدعون زملاءهم للمشاركة", "nextSceneId": "ending", "feedback": "العمل معاً يجعل الأثر أكبر."}
+              ]},
+              {"id": "messy", "title": "فرصة أخرى", "illustration": "🍃🗑️", "imageDescription": "أوراق وأغلفة قرب سلة", "text": "لاحظت ليان أن الحديقة ستبقى غير مرتبة إن لم يساعد أحد. قررت أن تبدأ بنفسها.", "question": "ماذا تفعل؟", "choices": [
+                {"id": "ask-bag", "label": "تطلب كيساً من أسرتها وتجمع الأوراق", "nextSceneId": "clean", "feedback": "طلب المساعدة تصرف مسؤول."},
+                {"id": "use-bin", "label": "تضع الأغلفة في سلة المهملات", "nextSceneId": "clean", "feedback": "اختيار صحيح؛ مكان النفايات هو السلة."}
+              ]},
+              {"id": "ending", "title": "وطني أجمل", "illustration": "🌳🌼⭐", "imageDescription": "حديقة نظيفة ومزهرة", "text": "صارت الحديقة نظيفة، وفرح أهل الحي بمشاركة الأطفال.", "isEnding": true, "reward": "أحسنت! خدمت وطنك بالمحافظة على المكان."}
+            ]
+          },
+          "assessment": [{"question": "كيف نحافظ على نظافة الحديقة؟", "correct": "نضع النفايات في السلة"}],
+          "worksheet": {"title": "ارسم عملاً يجعل حيك أجمل.", "printable": true}
+        },
+        {
+          "id": "u1-arabic-l3",
+          "title": "الفراشة والنحلة",
+          "objectives": ["أذكر فائدة التعاون.", "أتعرف دور الحشرات في مساعدة الأزهار."],
+          "video": {"title": "الفراشة والنحلة", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "زهرة للجميع",
+            "prompt": "رافق الفراشة والنحلة في حديقة مليئة بالأزهار.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "حديقة الربيع", "illustration": "🦋🐝🌷", "imageDescription": "فراشة ونحلة قرب زهرة", "text": "وصلت فراشة ونحلة إلى حديقة صغيرة. وجدتا زهرتين متفتحتين، ورأت كل واحدة أن الأخرى تحتاج إلى المساعدة.", "question": "كيف تتصرفان؟", "choices": [
+                {"id": "share", "label": "تتشاركان زيارة الأزهار", "nextSceneId": "together", "feedback": "التعاون يجعل الرحلة أجمل."},
+                {"id": "separate", "label": "تبحث كل واحدة عن طريق آمن", "nextSceneId": "apart", "feedback": "يمكن لكل واحدة أن تختار طريقها، ثم تلتقيا للمساعدة."}
+              ]},
+              {"id": "together", "title": "عمل مشترك", "illustration": "🌼🦋🐝", "imageDescription": "فراشة ونحلة تزوران الأزهار", "text": "زارت الفراشة زهرة، ثم دلّت النحلة على زهرة أخرى. ساعدتا الأزهار وهما تبحثان عن الرحيق.", "question": "ما الخطوة التالية؟", "choices": [
+                {"id": "visit-nearby", "label": "تزوران الأزهار القريبة بالتناوب", "nextSceneId": "ending", "feedback": "عمل منظم وتعاون لطيف."},
+                {"id": "invite-friends", "label": "تدعوان حشرات أخرى إلى الحديقة", "nextSceneId": "ending", "feedback": "مشاركة الخير تسعد الجميع."}
+              ]},
+              {"id": "apart", "title": "لقاء عند الزهرة", "illustration": "🌺🐝🦋", "imageDescription": "الحشرتان تلتقيان قرب زهرة", "text": "وجدت كل واحدة زهرة، ثم التقتا عند زهرة ثالثة وتبادلتَا الخبرة عن الطريق.", "question": "كيف تتابعان؟", "choices": [
+                {"id": "take-turns", "label": "تتناوبان على زيارة الأزهار", "nextSceneId": "together", "feedback": "تبادل الأدوار يساعدهما على التعاون."},
+                {"id": "guide-bee", "label": "ترشد الفراشة النحلة إلى زهرة جديدة", "nextSceneId": "together", "feedback": "الإرشاد والمساعدة سلوك جميل."}
+              ]},
+              {"id": "ending", "title": "حديقة مزهرة", "illustration": "🌷🌼🌻✨", "imageDescription": "أزهار متعددة في الحديقة", "text": "تعاونت الفراشة والنحلة، وامتلأت الحديقة بالأزهار الجميلة.", "isEnding": true, "reward": "أحسنت! اكتشفت أن التعاون ينفع الجميع."}
+            ]
+          },
+          "assessment": [{"question": "ماذا نتعلم من الفراشة والنحلة؟", "correct": "التعاون"}],
+          "worksheet": {"title": "ارسم زهرة تزورها فراشة ونحلة.", "printable": true}
+        },
+        {
+          "id": "u1-arabic-l4",
+          "title": "القرد الطماع",
+          "objectives": ["أصف أثر الطمع.", "أختار سلوك المشاركة."],
+          "video": {"title": "القرد الطماع", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "سلة الموز",
+            "prompt": "ساعد القرد سامر على الاختيار بين أخذ كل شيء ومشاركة أصدقائه.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "موز ناضج", "illustration": "🐒🍌", "imageDescription": "قرد يرى موزاً ناضجاً", "text": "وجد سامر سلة موز في البستان، وكان أصدقاؤه قريبين منه بعد اللعب.", "question": "ماذا يختار سامر؟", "choices": [
+                {"id": "take-all", "label": "يحمل السلة كلها لنفسه", "nextSceneId": "heavy", "feedback": "السلة ثقيلة، والأصدقاء لم يحصلوا على شيء."},
+                {"id": "share-first", "label": "يسأل أصدقاءه إن كانوا يريدون المشاركة", "nextSceneId": "share", "feedback": "المشاركة تجعل الفرح أكبر."}
+              ]},
+              {"id": "heavy", "title": "سلة ثقيلة", "illustration": "🐒🧺🍌", "imageDescription": "قرد يحمل سلة ثقيلة", "text": "حاول سامر حمل الموز كله، فتعب ولم يستطع الوصول إلى أصدقائه.", "question": "كيف يصلح الأمر؟", "choices": [
+                {"id": "return-some", "label": "يعيد بعض الموز إلى السلة", "nextSceneId": "share", "feedback": "اختيار حكيم؛ ليس من العدل أخذ كل شيء."},
+                {"id": "call-friends", "label": "يدعو أصدقاءه لحمل السلة وتقسيمها", "nextSceneId": "share", "feedback": "التعاون والمشاركة يساعدان الجميع."}
+              ]},
+              {"id": "share", "title": "قسمة عادلة", "illustration": "🐒🐿️🧺", "imageDescription": "أصدقاء يتقاسمون الموز", "text": "جلس سامر وأصدقاؤه، واتفقوا أن يأخذ كل واحد حاجته.", "question": "كيف ينهون يومهم؟", "choices": [
+                {"id": "thank-friends", "label": "يشكرون بعضهم ويجمعون بقايا الطعام", "nextSceneId": "ending", "feedback": "الامتنان والمحافظة على النعمة سلوكان جميلان."},
+                {"id": "play-together", "label": "يلعبون معاً بعد المشاركة", "nextSceneId": "ending", "feedback": "فرحتهم صارت أكبر لأنهم شاركوا."}
+              ]},
+              {"id": "ending", "title": "فرح الأصدقاء", "illustration": "🐒🐿️🍌⭐", "imageDescription": "أصدقاء سعداء بعد مشاركة الطعام", "text": "تعلم سامر أن المشاركة أطيب من الاستئثار بكل شيء.", "isEnding": true, "reward": "أحسنت! اخترت سلوك المشاركة."}
+            ]
+          },
+          "assessment": [{"question": "ما السلوك الذي يجعل الأصدقاء سعداء؟", "correct": "المشاركة"}],
+          "worksheet": {"title": "ارسم شيئاً تحب أن تشاركه مع أصدقائك.", "printable": true}
+        },
+        {
+          "id": "u1-arabic-l5",
+          "title": "نساعد الكبير",
+          "objectives": ["أتعامل باحترام مع كبار السن.", "أختار طريقة آمنة لتقديم المساعدة."],
+          "video": {"title": "نساعد الكبير", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "مساعدة الجدة أمينة",
+            "prompt": "ساعد يزن على تقديم المساعدة باحترام وأمان.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "في طريق العودة", "illustration": "👵🧺🏠", "imageDescription": "جدة تحمل سلة قرب منزلها", "text": "رأى يزن جدته أمينة تحمل سلة خفيفة وهي تقترب من باب المنزل.", "question": "كيف يبدأ يزن؟", "choices": [
+                {"id": "ask-help", "label": "يسألها بلطف إن كانت تحتاج إلى مساعدة", "nextSceneId": "help", "feedback": "الاستئذان والحديث اللطيف بداية محترمة."},
+                {"id": "tell-family", "label": "ينادي أحد أفراد أسرته ليساعدهما", "nextSceneId": "family", "feedback": "طلب مساعدة شخص بالغ خيار آمن."}
+              ]},
+              {"id": "help", "title": "مساعدة باحترام", "illustration": "🙂🧺", "imageDescription": "طفل يساعد جدته في حمل السلة", "text": "ابتسمت الجدة ووافقت. حمل يزن طرف السلة وسار بجانبها بهدوء.", "question": "ما الأفضل في الطريق؟", "choices": [
+                {"id": "walk-slow", "label": "يمشي بجانبها دون استعجال", "nextSceneId": "ending", "feedback": "مراعاة سرعة الجدة تصرف لطيف."},
+                {"id": "clear-path", "label": "يتأكد أن الطريق خالٍ من العوائق", "nextSceneId": "ending", "feedback": "الانتباه للطريق يجعل المساعدة آمنة."}
+              ]},
+              {"id": "family", "title": "نتعاون في البيت", "illustration": "👨‍👩‍👧‍👵", "imageDescription": "أفراد أسرة يستقبلون الجدة", "text": "جاءت أم يزن، وساعدت الجدة على الوصول إلى البيت بأمان.", "question": "كيف يشارك يزن؟", "choices": [
+                {"id": "open-door", "label": "يفتح الباب ويترك الممر خالياً", "nextSceneId": "help", "feedback": "تهيئة الطريق جزء من المساعدة."},
+                {"id": "greet-grandma", "label": "يرحب بجدته ويسألها عما تحتاج", "nextSceneId": "help", "feedback": "الكلمة الطيبة تجعل المساعدة أجمل."}
+              ]},
+              {"id": "ending", "title": "كلمة شكر", "illustration": "🏠💛👵", "imageDescription": "الجدة تشكر حفيدها", "text": "شكرت الجدة يزن وأسرته، وشعر الجميع بالسعادة.", "isEnding": true, "reward": "أحسنت! ساعدت باحترام وأمان."}
+            ]
+          },
+          "assessment": [{"question": "كيف نبدأ مساعدة شخص كبير؟", "correct": "نسأله بلطف"}],
+          "worksheet": {"title": "اكتب أو ارسم طريقة تحترم بها كبار السن.", "printable": true}
         }
       ]
     }

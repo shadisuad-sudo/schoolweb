@@ -1,0 +1,200 @@
+{
+  "grade": 3,
+  "subject": "arabic",
+  "title": "اللغة العربية للصف الثالث",
+  "totalLessons": 6,
+  "sources": [
+    "عربي/الصف الثالث/الصف الثالث الفصل الاول.pdf",
+    "عربي/الصف الثالث/الصف الثالث الفصل الثاني.pdf"
+  ],
+  "units": [
+    {
+      "id": "u1-arabic",
+      "title": "قصص الفصل الأول",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u1-arabic-l1",
+          "title": "الأرنب والسلحفاة",
+          "objectives": ["أستنتج أثر المثابرة.", "أختار سلوكاً رياضياً عادلاً."],
+          "video": {"title": "الأرنب والسلحفاة", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "سباق الأصدقاء",
+            "prompt": "رافق الأرنب والسلحفاة في سباق يتعلم فيه كل منهما من الآخر.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "خط البداية", "illustration": "🐇🐢🏁", "imageDescription": "أرنب وسلحفاة عند خط البداية", "text": "اتفق الأرنب والسلحفاة على سباق قصير في طريق الحديقة. اتفقا أيضاً على أن يبقى السباق آمناً وممتعاً.", "question": "كيف يستعد الأرنب؟", "choices": [
+                {"id": "rush", "label": "ينطلق بسرعة من دون خطة", "nextSceneId": "rush", "feedback": "السرعة وحدها لا تكفي؛ عليه أن ينتبه للطريق."},
+                {"id": "plan", "label": "يختار سرعة مناسبة وينتبه للطريق", "nextSceneId": "steady", "feedback": "التخطيط والانتباه يساعدان على الاستمرار."}
+              ]},
+              {"id": "rush", "title": "استراحة قصيرة", "illustration": "🐇🌳", "imageDescription": "أرنب يستريح تحت شجرة", "text": "تعب الأرنب من الانطلاق السريع، فجلس قليلاً. مرّت السلحفاة بهدوء وشجعته على متابعة السباق.", "question": "ماذا يفعل الأرنب؟", "choices": [
+                {"id": "slow-down", "label": "يهدأ ويتابع بخطوات ثابتة", "nextSceneId": "steady", "feedback": "أحسنت؛ المثابرة تعني أن نواصل بهدوء."},
+                {"id": "thank-turtle", "label": "يشكر السلحفاة ويطلب أن يكملا معاً", "nextSceneId": "steady", "feedback": "الروح الرياضية تجعل اللعب أجمل."}
+              ]},
+              {"id": "steady", "title": "خطوات ثابتة", "illustration": "🐢🌿🐇", "imageDescription": "أرنب وسلحفاة يتقدمان معاً", "text": "تابع الصديقان الطريق، وكل واحد منهما يشجع الآخر حتى اقتربا من النهاية.", "question": "كيف يصلان إلى خط النهاية؟", "choices": [
+                {"id": "finish-together", "label": "يتابعان باحترام حتى النهاية", "nextSceneId": "ending", "feedback": "الاحترام والمثابرة صفتان جميلتان."},
+                {"id": "cheer", "label": "يشجع كل منهما الآخر", "nextSceneId": "ending", "feedback": "التشجيع يزيد الأصدقاء قوة."}
+              ]},
+              {"id": "ending", "title": "فوز الصداقة", "illustration": "🐇🐢⭐", "imageDescription": "الأرنب والسلحفاة سعيدان بعد السباق", "text": "انتهى السباق بفرح، وتعلّم الصديقان أن المثابرة والروح الرياضية أهم من التفاخر.", "isEnding": true, "reward": "أحسنت! اخترت المثابرة والاحترام."}
+            ]
+          },
+          "assessment": [{"question": "ما السلوك الذي يساعدنا على إكمال العمل؟", "correct": "المثابرة"}],
+          "worksheet": {"title": "اكتب صفة أعجبتك في الأرنب أو السلحفاة.", "printable": true}
+        },
+        {
+          "id": "u1-arabic-l2",
+          "title": "الفأرة والثعبان",
+          "objectives": ["أصف موقفاً يحتاج إلى الحذر.", "أختار طلب المساعدة عند الخطر."],
+          "video": {"title": "الفأرة والثعبان", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "الفأرة الحذرة",
+            "prompt": "ساعد الفأرة على حماية نفسها وإيصال المساعدة إلى عش قريب.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "صوت قرب العش", "illustration": "🐭🪺🌿", "imageDescription": "فأرة قرب عش بين الأعشاب", "text": "سمعت فأرة صغيرة صوتاً قرب عش طائر، فرأت ثعباناً على مسافة منها.", "question": "ما التصرف الأكثر أماناً؟", "choices": [
+                {"id": "keep-distance", "label": "تبقى بعيدة وتنادي البستاني", "nextSceneId": "safe", "feedback": "الابتعاد وطلب مساعدة شخص بالغ قرار حكيم."},
+                {"id": "go-close", "label": "تقترب وحدها لتفحص المكان", "nextSceneId": "warning", "feedback": "الاقتراب من حيوان لا نعرفه قد يكون خطراً."}
+              ]},
+              {"id": "warning", "title": "تتذكر الحذر", "illustration": "🐭↩️🐍", "imageDescription": "فأرة تبتعد عن ثعبان", "text": "لاحظت الفأرة حركة الثعبان، فتراجعت بسرعة إلى مكان آمن.", "question": "ماذا تفعل بعد ذلك؟", "choices": [
+                {"id": "call-gardener", "label": "تنادي البستاني من بعيد", "nextSceneId": "safe", "feedback": "أحسنت؛ طلبت المساعدة من مكان آمن."},
+                {"id": "warn-birds", "label": "تحذر الطيور بصوتها ثم تبتعد", "nextSceneId": "safe", "feedback": "التنبيه مع الابتعاد يساعد على السلامة."}
+              ]},
+              {"id": "safe", "title": "مساعدة من بعيد", "illustration": "🧑‍🌾🪺", "imageDescription": "بستاني يطمئن على عش الطائر", "text": "وصل البستاني، وتأكد من أن الطيور بخير، ثم أبقى الحيوانات في أماكنها الطبيعية.", "question": "كيف تنهي الفأرة الموقف؟", "choices": [
+                {"id": "return-home", "label": "تعود إلى جحرها بهدوء", "nextSceneId": "ending", "feedback": "الابتعاد بعد وصول المساعدة تصرف سليم."},
+                {"id": "watch-safe", "label": "تراقب من مكان آمن", "nextSceneId": "ending", "feedback": "اختارت الفأرة السلامة ولم تقترب."}
+              ]},
+              {"id": "ending", "title": "سلامة الجميع", "illustration": "🐭🐦🌳", "imageDescription": "فأرة وطائر في حديقة آمنة", "text": "عاد الهدوء إلى الحديقة، وتعلمت الفأرة أن الحذر وطلب المساعدة يحميان الجميع.", "isEnding": true, "reward": "أحسنت! اخترت التصرف الآمن."}
+            ]
+          },
+          "assessment": [{"question": "ماذا نفعل إذا رأينا موقفاً خطراً؟", "correct": "نبتعد ونطلب المساعدة"}],
+          "worksheet": {"title": "ارسم علامة تذكّرنا بالابتعاد عن الخطر.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u2-arabic",
+      "title": "قصص الفصل الثاني",
+      "semester": "second",
+      "lessons": [
+        {
+          "id": "u2-arabic-l1",
+          "title": "حيفا والنورس",
+          "objectives": ["أصف مشهداً من الساحل.", "أقترح عملاً يحافظ على نظافة الشاطئ."],
+          "video": {"title": "حيفا والنورس", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "يوم على الساحل",
+            "prompt": "ساعد نورساً صغيراً وأصدقاءه على جعل الشاطئ آمناً ونظيفاً.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "شاطئ حيفا", "illustration": "🌊🐦🏖️", "imageDescription": "نورس يحلق فوق شاطئ", "text": "طار نورس فوق الشاطئ، ورأى مجموعة من الأطفال تستعد للعب قرب الماء.", "question": "ما الذي يلاحظه النورس؟", "choices": [
+                {"id": "see-litter", "label": "غلافاً خفيفاً قرب الرمل", "nextSceneId": "litter", "feedback": "الانتباه للتفاصيل يساعدنا على حماية الشاطئ."},
+                {"id": "see-clean", "label": "سلة مهملات بجانب مكان الجلوس", "nextSceneId": "clean", "feedback": "وجود السلة يسهّل إبقاء المكان نظيفاً."}
+              ]},
+              {"id": "litter", "title": "نحافظ على الشاطئ", "illustration": "🧴🌊", "imageDescription": "غلاف على الرمل قرب البحر", "text": "لاحظ الأطفال الغلاف، فابتعدوا عن الماء وأخبروا الشخص البالغ معهم.", "question": "كيف يساعدون؟", "choices": [
+                {"id": "adult-clean", "label": "يطلبون من بالغ جمعه بأمان", "nextSceneId": "clean", "feedback": "طلب المساعدة مناسب، خصوصاً قرب الماء."},
+                {"id": "use-bin", "label": "يضعون أغراضهم في السلة", "nextSceneId": "clean", "feedback": "السلة مكان النفايات، لا البحر."}
+              ]},
+              {"id": "clean", "title": "مكان للعب", "illustration": "🧒🧺🐦", "imageDescription": "أطفال يضعون النفايات في السلة", "text": "صار الرمل أنظف، وبقيت الطيور قادرة على البحث عن طعامها الطبيعي.", "question": "كيف يواصل الأطفال؟", "choices": [
+                {"id": "take-waste", "label": "يتأكدون من جمع أغراضهم قبل المغادرة", "nextSceneId": "ending", "feedback": "ترك المكان نظيفاً مسؤولية الجميع."},
+                {"id": "tell-friends", "label": "يذكرون أصدقاءهم باستخدام السلة", "nextSceneId": "ending", "feedback": "النصيحة اللطيفة تساعد على نشر السلوك الجيد."}
+              ]},
+              {"id": "ending", "title": "نورس سعيد", "illustration": "🐦🌊✨", "imageDescription": "نورس يطير فوق شاطئ نظيف", "text": "حلّق النورس فوق الساحل النظيف، واستمتع الأطفال بيومهم بأمان.", "isEnding": true, "reward": "أحسنت! ساعدت على حماية الشاطئ."}
+            ]
+          },
+          "assessment": [{"question": "أين نضع النفايات عند زيارة الشاطئ؟", "correct": "في سلة المهملات"}],
+          "worksheet": {"title": "ارسم شاطئاً نظيفاً واكتب سلوكاً يحافظ عليه.", "printable": true}
+        },
+        {
+          "id": "u2-arabic-l2",
+          "title": "يوم الشجرة",
+          "objectives": ["أصف خطوات العناية بشجرة صغيرة.", "أشارك في نشاط بيئي آمن."],
+          "video": {"title": "يوم الشجرة", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "شتلة المدرسة",
+            "prompt": "رافق الصف في زراعة شتلة والعناية بها.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "شتلة جديدة", "illustration": "🧑‍🏫🌱", "imageDescription": "معلمة وطلاب مع شتلة", "text": "أحضرت المعلمة شتلة صغيرة إلى ساحة المدرسة، وطلبت من الصف أن يختار لها مكاناً مناسباً.", "question": "ما المكان الأفضل؟", "choices": [
+                {"id": "sun-space", "label": "مكان ترابي تصل إليه الشمس", "nextSceneId": "plant", "feedback": "اختيار مناسب لنبتة تحتاج إلى التربة والضوء."},
+                {"id": "walkway", "label": "وسط الممر الذي يمشي فيه الطلاب", "nextSceneId": "choose-again", "feedback": "لنختَر مكاناً لا يعيق حركة الطلاب."}
+              ]},
+              {"id": "choose-again", "title": "مكان آمن", "illustration": "🚶🌳", "imageDescription": "ممر مدرسي خالٍ قرب مساحة ترابية", "text": "فكر الطلاب في سلامة زملائهم، ثم بحثوا عن مساحة ترابية بجانب الساحة.", "question": "كيف يجهزون المكان؟", "choices": [
+                {"id": "ask-teacher", "label": "يستأذنون المعلمة قبل الحفر", "nextSceneId": "plant", "feedback": "الاستئذان والعمل مع المعلمة يحافظان على السلامة."},
+                {"id": "pick-spot", "label": "يختارون بقعة بعيدة عن الممر", "nextSceneId": "plant", "feedback": "أحسنتم؛ تركتم الممر آمناً."}
+              ]},
+              {"id": "plant", "title": "نزرع ونعتني", "illustration": "🪴💧☀️", "imageDescription": "شتلة مزروعة في تربة مع ماء وشمس", "text": "وضع الطلاب الشتلة في التربة، وسقوها بقدر مناسب، واتفقوا على متابعة نموها.", "question": "ما الخطوة التالية؟", "choices": [
+                {"id": "care-roster", "label": "يتناوبون على العناية بها", "nextSceneId": "ending", "feedback": "المتابعة المنتظمة تساعد الشتلة على النمو."},
+                {"id": "protect-tree", "label": "يذكرون زملاءهم بعدم إيذائها", "nextSceneId": "ending", "feedback": "حماية الشجرة مسؤولية مشتركة."}
+              ]},
+              {"id": "ending", "title": "شجرة تكبر", "illustration": "🌳🌼⭐", "imageDescription": "شجرة صغيرة في ساحة المدرسة", "text": "كبرت الشتلة مع عناية الطلاب، وصارت ساحة المدرسة أجمل.", "isEnding": true, "reward": "أحسنت! شاركت في رعاية شجرة."}
+            ]
+          },
+          "assessment": [{"question": "اذكر عملاً يساعد على نمو الشتلة.", "correct": "سقيها بقدر مناسب"}],
+          "worksheet": {"title": "ارسم شجرة ودوّن طريقة للعناية بها.", "printable": true}
+        },
+        {
+          "id": "u2-arabic-l3",
+          "title": "الراعي والذئب",
+          "objectives": ["أميز بين الخبر الصادق والخبر غير الدقيق.", "أتصرف بهدوء وأطلب مساعدة شخص بالغ."],
+          "video": {"title": "الراعي والذئب", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "خبر الراعي",
+            "prompt": "ساعد الراعي الصغير على رعاية القطيع وإيصال الأخبار بصدق.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "في المرعى", "illustration": "🧒🐑🌿", "imageDescription": "راع صغير يراقب قطيعاً", "text": "كان سامي يساعد أسرته في مراقبة القطيع من مكان آمن. لمح حركة بين الأشجار ولم يعرف سببها.", "question": "ماذا يفعل سامي؟", "choices": [
+                {"id": "tell-truth", "label": "يخبر أسرته بما رآه من دون تخمين", "nextSceneId": "check", "feedback": "وصف ما نراه بصدق يساعد الآخرين."},
+                {"id": "make-alarm", "label": "يصرخ بخبر لا يعرف صحته", "nextSceneId": "confusion", "feedback": "الأخبار غير المؤكدة قد تقلق الناس."}
+              ]},
+              {"id": "confusion", "title": "نهدأ ونتحقق", "illustration": "🧒👨‍🌾🐑", "imageDescription": "راع يتحدث مع شخص بالغ", "text": "جاء أحد أفراد الأسرة ليساعد سامي على التحقق من الأمر، وبقي الجميع قرب المكان الآمن.", "question": "كيف يوضح سامي ما حدث؟", "choices": [
+                {"id": "describe", "label": "يصف الحركة التي شاهدها فقط", "nextSceneId": "check", "feedback": "الوصف الدقيق أفضل من التخمين."},
+                {"id": "ask-adult", "label": "يسأل الشخص البالغ كيف يتابعان", "nextSceneId": "check", "feedback": "طلب التوجيه يساعد على التصرف بهدوء."}
+              ]},
+              {"id": "check", "title": "رعاية القطيع", "illustration": "🐑🛖🌤️", "imageDescription": "قطيع قرب حظيرة آمنة", "text": "تحقق الراعي مع أسرته من القطيع، فوجده بخير. أعادوا الحيوانات إلى الحظيرة قبل المساء.", "question": "كيف يحافظ سامي على الثقة؟", "choices": [
+                {"id": "report-facts", "label": "يخبر أسرته بما تأكد منه", "nextSceneId": "ending", "feedback": "الصدق يجعل الآخرين يثقون بنا."},
+                {"id": "stay-watch", "label": "يتبع تعليمات أسرته ويراقب من مكان آمن", "nextSceneId": "ending", "feedback": "الهدوء واتباع الإرشادات يحميان القطيع."}
+              ]},
+              {"id": "ending", "title": "راعي مسؤول", "illustration": "🧒🐑⭐", "imageDescription": "الراعي مع قطيعه في أمان", "text": "تعلم سامي أن الصدق والتحقق وطلب المساعدة تجعل الرعاية أفضل.", "isEnding": true, "reward": "أحسنت! اخترت الصدق والمسؤولية."}
+            ]
+          },
+          "assessment": [{"question": "ما الذي نبني به ثقة الآخرين؟", "correct": "الصدق"}],
+          "worksheet": {"title": "اكتب جملة عن أهمية الصدق.", "printable": true}
+        },
+        {
+          "id": "u2-arabic-l4",
+          "title": "قمح بلادي",
+          "objectives": ["أرتب مراحل وصول القمح إلى الخبز.", "أقدر جهود المزارعين."],
+          "video": {"title": "قمح بلادي", "type": "placeholder"},
+          "gameType": "interactive_story",
+          "game": {
+            "title": "من بذرة إلى رغيف",
+            "prompt": "رافق مريم في التعرف إلى رحلة القمح وجهود المزارعين.",
+            "startSceneId": "start",
+            "scenes": [
+              {"id": "start", "title": "حبة صغيرة", "illustration": "🌾🌱", "imageDescription": "سنابل قمح وبذرة", "text": "زارت مريم مزرعة قمح مع أسرتها، وأراها المزارع بذوراً صغيرة ستزرع في التربة.", "question": "ما بداية الرحلة؟", "choices": [
+                {"id": "plant-seed", "label": "تزرع البذور في تربة مناسبة", "nextSceneId": "field", "feedback": "كل رحلة تبدأ بخطوة؛ هنا تبدأ بالبذرة."},
+                {"id": "ask-farmer", "label": "تسأل المزارع كيف يعتني بالبذور", "nextSceneId": "learn", "feedback": "السؤال يساعدنا على فهم عمل المزارع."}
+              ]},
+              {"id": "learn", "title": "نتعلم من المزارع", "illustration": "🧑‍🌾🌱💧", "imageDescription": "مزارع يشرح العناية بالبذور", "text": "شرح المزارع أن النباتات تحتاج إلى تربة وعناية وماء مناسب، وأن العمل يحتاج إلى صبر.", "question": "كيف تساعد مريم؟", "choices": [
+                {"id": "care-field", "label": "تراقب نمو النبات من دون إيذائه", "nextSceneId": "field", "feedback": "الملاحظة والعناية تساعدان على التعلم."},
+                {"id": "thank-farmer", "label": "تشكر المزارع على جهده", "nextSceneId": "field", "feedback": "تقدير جهد العاملين سلوك جميل."}
+              ]},
+              {"id": "field", "title": "سنابل ذهبية", "illustration": "🌾☀️", "imageDescription": "حقل قمح ناضج تحت الشمس", "text": "بعد أن نمت السنابل وحان وقت الحصاد، نُقل القمح ليطحن ويصبح دقيقاً.", "question": "ماذا يحدث بعد طحن القمح؟", "choices": [
+                {"id": "make-bread", "label": "يستخدم الدقيق في إعداد الخبز", "nextSceneId": "ending", "feedback": "أحسنت؛ هكذا يصل جزء من القمح إلى مائدتنا."},
+                {"id": "save-grain", "label": "يحفظ جزءاً من الحبوب للزراعة", "nextSceneId": "ending", "feedback": "التخطيط يحافظ على البذور للموسم القادم."}
+              ]},
+              {"id": "ending", "title": "نقدر نعمة الغذاء", "illustration": "🍞🌾⭐", "imageDescription": "خبز وسنابل قمح", "text": "فهمت مريم أن الخبز يصل إلى المائدة بعد عمل كثير، فقررت ألا تهدر الطعام.", "isEnding": true, "reward": "أحسنت! قدّرت جهود المزارعين والطعام."}
+            ]
+          },
+          "assessment": [{"question": "من يعتني بالقمح في الحقل؟", "correct": "المزارع"}],
+          "worksheet": {"title": "ارسم مراحل القمح من البذرة إلى الخبز.", "printable": true}
+        }
+      ]
+    }
+  ]
+}
