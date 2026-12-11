@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import curriculum from "../../../data/curriculum/g1-math.json";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import gradeOneCurriculum from "../../../data/curriculum/g1-math.json";
+import gradeThreeCurriculum from "../../../data/curriculum/g3-math.json";
 import GameEngine from "./GameEngine.jsx";
 
 const sections = [
@@ -107,33 +108,49 @@ function SectionContent({ active, lesson }) {
 export default function LessonViewer() {
   const { lessonId = "u1-l1" } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const grade = searchParams.get("grade") === "3" ? "3" : "1";
+  const curriculum = grade === "3" ? gradeThreeCurriculum : gradeOneCurriculum;
   const [sectionState, setSectionState] = useState({ lessonId: "u1-l1", section: "game" });
-  const allLessons = useMemo(() => curriculum.units.flatMap((unit) => unit.lessons.map((lesson) => ({ ...lesson, unitTitle: unit.title, unitId: unit.id }))), []);
+  const allLessons = useMemo(() => curriculum.units.flatMap((unit) => unit.lessons.map((lesson) => ({ ...lesson, unitTitle: unit.title, unitId: unit.id }))), [curriculum]);
   const currentIndex = allLessons.findIndex((lesson) => lesson.id === lessonId);
   const lesson = allLessons[currentIndex >= 0 ? currentIndex : 0];
   const unit = curriculum.units.find((item) => item.id === lesson.unitId);
   const activeSection = sectionState.lessonId === lesson.id ? sectionState.section : "game";
   const setActiveSection = (section) => setSectionState({ lessonId: lesson.id, section });
+  const lessonPath = (id, selectedGrade = grade) => `/lesson/${id}${selectedGrade === "3" ? "?grade=3" : ""}`;
 
   useEffect(() => {
-    if (lessonId !== lesson.id) navigate(`/lesson/${lesson.id}`, { replace: true });
-  }, [lesson.id, lessonId, navigate]);
+    document.title = `رياضيات الصف ${grade === "3" ? "الثالث" : "الأول"} | رحلة التعلّم`;
+  }, [grade]);
 
-  const changeLesson = (event) => navigate(`/lesson/${event.target.value}`);
+  useEffect(() => {
+    if (lessonId !== lesson.id) {
+      navigate(`/lesson/${lesson.id}${grade === "3" ? "?grade=3" : ""}`, { replace: true });
+    }
+  }, [grade, lesson.id, lessonId, navigate]);
+
+  const changeLesson = (event) => navigate(lessonPath(event.target.value));
   const moveLesson = (offset) => {
     const next = allLessons[currentIndex + offset];
-    if (next) navigate(`/lesson/${next.id}`);
+    if (next) navigate(lessonPath(next.id));
   };
 
   return (
     <main className="app-shell" dir="rtl">
       <header className="topbar">
-        <Link className="brand-mark" to="/" aria-label="العودة لبداية المنهج">🌱</Link>
+        <Link className="brand-mark" to={lessonPath("u1-l1")} aria-label="العودة لأول درس في الصف">🌱</Link>
         <div className="brand-copy">
           <span>رحلة التعلّم</span>
-          <strong>رياضيات الصف الأول</strong>
+          <strong>رياضيات الصف {grade === "3" ? "الثالث" : "الأول"}</strong>
         </div>
-        <span className="grade-pill">الصف ١</span>
+        <Link
+          className="grade-pill"
+          to={lessonPath("u1-l1", grade === "3" ? "1" : "3")}
+          aria-label={`التبديل إلى الصف ${grade === "3" ? "الأول" : "الثالث"}`}
+        >
+          الصف {grade === "3" ? "٣" : "١"} ↔
+        </Link>
       </header>
 
       <div className="lesson-progress" aria-label={`الدرس ${currentIndex + 1} من ${allLessons.length}`}>
