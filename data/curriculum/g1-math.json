@@ -331,7 +331,7 @@
           "id": "u1-l5",
           "title": "العدد خمسة",
           "isGoldStandard": false,
-          "gameType": "counting",
+          "gameType": "adventure",
           "themeA": "home",
           "themeB": "space",
           "objectives": [
@@ -343,16 +343,27 @@
             "type": "placeholder"
           },
           "game": {
-            "title": "عدّ أصابع اليد",
-            "type": "counting",
-            "prompt": "كم إصبعًا في اليد الواحدة؟",
-            "visual": "🖐️",
-            "options": [
-              "4",
-              "5",
-              "6"
-            ],
-            "correct": "5"
+            "title": "مغامرة العدد خمسة",
+            "type": "adventure",
+            "prompt": "أجب عن تحديات العدد خمسة لفتح محطات الطريق.",
+            "finishLabel": "كنز العدد خمسة",
+            "stations": [
+              {
+                "question": "كم إصبعًا في اليد الواحدة؟",
+                "options": ["4", "5", "6"],
+                "correct": "5"
+              },
+              {
+                "question": "أي مجموعة تمثل خمسة أشياء؟",
+                "options": ["٤ نجوم", "٥ نجوم", "٦ نجوم"],
+                "correct": "٥ نجوم"
+              },
+              {
+                "question": "اختر الرقم الذي يمثل خمسة.",
+                "options": ["٣", "٥", "٧"],
+                "correct": "٥"
+              }
+            ]
           },
           "assessment": [
             {

@@ -49,8 +49,22 @@
           "isPlaceholder": true,
           "objectives": ["أتعرف بعض شروط إنبات البذور.", "أتابع تغير البذرة بالملاحظة."],
           "video": {"title": "الإنبات وشروطه", "type": "placeholder"},
-          "gameType": "matching",
-          "game": {"title": "رحلة الإنبات", "prompt": "طابق شرط الإنبات بما يساعده.", "leftLabel": "الشرط", "rightLabel": "أثره", "pairs": [{"left": "الماء", "right": "يساعد البذرة على بدء النمو"}, {"left": "الهواء", "right": "يوفر الأكسجين للبذرة"}, {"left": "الدفء المناسب", "right": "يساعد على حدوث الإنبات"}]},
+          "gameType": "lab",
+          "game": {
+            "title": "مختبر إنبات البذور",
+            "type": "lab",
+            "prompt": "أضف شروط الإنبات الأساسية ثم شاهد البذرة تنبت.",
+            "requiredIngredients": ["seed", "water", "air", "warmth"],
+            "optionalIngredients": ["soil"],
+            "ingredients": [
+              {"id": "seed", "label": "بذرة", "icon": "🌰"},
+              {"id": "water", "label": "ماء", "icon": "💧"},
+              {"id": "air", "label": "هواء", "icon": "💨"},
+              {"id": "warmth", "label": "دفء مناسب", "icon": "🌡️"},
+              {"id": "soil", "label": "تربة", "icon": "🟤"},
+              {"id": "stone", "label": "حجر", "icon": "🪨"}
+            ]
+          },
           "assessment": [{"question": "اذكر شرطاً يساعد البذرة على الإنبات.", "correct": "الماء أو الهواء أو الدفء المناسب"}],
           "worksheet": {"title": "ارسم مراحل إنبات بذرة.", "printable": true}
         },
