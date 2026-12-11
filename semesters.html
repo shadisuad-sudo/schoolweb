@@ -39,12 +39,15 @@
     (() => {
       const query = new URLSearchParams(location.search);
       const grade = query.get("grade") || localStorage.getItem("selected-grade") || "1";
-      const gradeName = grade === "2" ? "الثاني" : "الأول";
+      const gradeName = { "1": "الأول", "2": "الثاني", "3": "الثالث" }[grade] || "الأول";
       document.querySelector("#grade-name").textContent = gradeName;
       document.querySelector("#page-title").textContent = `رياضيات — الصف ${gradeName}`;
       document.querySelector("#semester-first").href = `units.html?grade=${grade}&semester=first`;
       document.querySelector("#semester-second").href = `units.html?grade=${grade}&semester=second`;
-      if (grade === "2") {
+      if (grade === "3") {
+        document.querySelector("#first-semester-units").textContent = "الوحدات ١–٥";
+        document.querySelector("#semester-second").hidden = true;
+      } else if (grade === "2") {
         document.querySelector("#first-semester-units").textContent = "الوحدات 1–5";
         document.querySelector("#semester-second small").textContent = "الوحدات 6–11";
       } else {

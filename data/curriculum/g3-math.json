@@ -1,0 +1,265 @@
+{
+  "grade": 3,
+  "subject": "رياضيات",
+  "title": "رياضيات الصف الثالث - الفصل الأول",
+  "semester": "first",
+  "source": "رياضيات/الصف الثالث/الصف الثالث-الجزء الاول.pdf",
+  "totalLessons": 22,
+  "units": [
+    {
+      "id": "u1",
+      "title": "الأعداد ضمن ٩٩٩٩",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "الأعداد ضمن ٩٩٩٩",
+          "gameType": "build_city",
+          "objectives": ["أمثل الأعداد ضمن ٩٩٩٩", "أكون العدد باستعمال المنازل"],
+          "game": {"title": "بناء المدينة", "prompt": "ابنِ العدد ٣٤٥٢ بوضع مباني المنازل في أحيائها.", "targetValue": 3452},
+          "assessment": [],
+          "video": {"title": "الأعداد ضمن ٩٩٩٩", "type": "placeholder"},
+          "worksheet": {"title": "كوّن عدداً من أربعة منازل", "printable": true}
+        },
+        {
+          "id": "u1-l2",
+          "title": "القيمة المنزلية",
+          "gameType": "place_value_blocks",
+          "objectives": ["أحدد قيمة الرقم بحسب منزلته", "أمثل العدد بقطع القيمة المنزلية"],
+          "game": {"title": "قطع المنازل", "prompt": "اسحب قطع المنازل إلى الحي المناسب لتمثيل ٤٢٠٦.", "targetValue": 4206, "places": [{"key":"1000","label":"الألوف","icon":"🏢"},{"key":"100","label":"المئات","icon":"🟦"},{"key":"10","label":"العشرات","icon":"🟩"},{"key":"1","label":"الآحاد","icon":"🟨"}]},
+          "assessment": [],
+          "video": {"title": "القيمة المنزلية", "type": "placeholder"},
+          "worksheet": {"title": "حلل عدداً إلى منازله", "printable": true}
+        },
+        {
+          "id": "u1-l3",
+          "title": "المقارنة بين الأعداد ضمن ٩٩٩٩",
+          "gameType": "compare_numberline",
+          "objectives": ["أقارن بين عددين", "أحدد موقع العدد على خط الأعداد"],
+          "game": {"title": "مؤشر خط الأعداد", "prompt": "حرّك المؤشر حتى يصل إلى العدد ٧٢٠٠.", "min":0,"max":9999,"step":1,"start":5000,"correct":7200},
+          "assessment": [],
+          "video": {"title": "المقارنة بين الأعداد", "type": "placeholder"},
+          "worksheet": {"title": "رتب الأعداد من الأصغر إلى الأكبر", "printable": true}
+        },
+        {
+          "id": "u1-l4",
+          "title": "التقريب",
+          "gameType": "rounding_slider",
+          "objectives": ["أقرب العدد إلى أقرب عشرة", "أقدر قيمة العدد بالتقريب"],
+          "game": {"title": "مزلقة التقريب", "prompt": "قرّب العدد ٣٤٥٢ إلى أقرب عشرة.", "instruction":"حرّك المنزلق إلى أقرب عشرة.", "min":3400,"max":3500,"step":1,"start":3452,"correct":3450},
+          "assessment": [],
+          "video": {"title": "التقريب", "type": "placeholder"},
+          "worksheet": {"title": "قرّب الأعداد إلى أقرب عشرة", "printable": true}
+        },
+        {
+          "id": "u1-l5",
+          "title": "مراجعة",
+          "gameType": "number_sort",
+          "objectives": ["أراجع قراءة الأعداد ومنازلها", "أرتب الأعداد تصاعدياً"],
+          "game": {"title": "قطار الأعداد", "prompt": "رتب البطاقات من الأصغر إلى الأكبر.", "pieces":["١٢٤٠","١٤٢٠","٢٠٤١"],"order":["١٢٤٠","١٤٢٠","٢٠٤١"]},
+          "assessment": [],
+          "video": {"title": "مراجعة الوحدة الأولى", "type": "placeholder"},
+          "worksheet": {"title": "تدريبات الأعداد", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "جمع الأعداد ضمن ٩٩٩٩ وطرحها",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "جمع عددين ضمن ٩٩٩٩ دون حمل",
+          "gameType": "addition_build",
+          "objectives": ["أجمع عددين دون حمل", "أمثل الجمع بتجميع المنازل"],
+          "game": {"title":"ورشة تركيب المجموع","prompt":"ركّب أجزاء المجموع ١٢٣٤ + ٢٤٣٠.","equation":"١٢٣٤ + ٢٤٣٠","pieces":["٣٠٠٠","٦٠٠","٦٠","٤"],"order":["٣٠٠٠","٦٠٠","٦٠","٤"]},
+          "assessment": [],
+          "video": {"title": "الجمع دون حمل", "type": "placeholder"},
+          "worksheet": {"title": "اجمع دون حمل", "printable": true}
+        },
+        {
+          "id": "u2-l2",
+          "title": "جمع عددين ضمن ٩٩٩٩ مع الحمل",
+          "gameType": "interactive_scale",
+          "objectives": ["أجمع مع إعادة التجميع", "أوازن أجزاء العدد للوصول إلى المجموع"],
+          "game": {"title":"الميزان","prompt":"اسحب الأوزان إلى الكفة اليسرى حتى تساوي وزن ١٢٥.","targetValue":125,"pieces":["100","20","5"]},
+          "assessment": [],
+          "video": {"title": "الجمع مع الحمل", "type": "placeholder"},
+          "worksheet": {"title": "اجمع مع الحمل", "printable": true}
+        },
+        {
+          "id": "u2-l3",
+          "title": "طرح عددين ضمن ٩٩٩٩ دون استلاف",
+          "gameType": "subtraction_build",
+          "objectives": ["أطرح دون استلاف", "أحدد الفرق على خط الأعداد"],
+          "game": {"title":"رحلة الطرح","prompt":"ابدأ من الصفر وحرّك المؤشر إلى الفرق ٢٤٠٠.","instruction":"المؤشر يمثل ناتج الطرح.","min":0,"max":5000,"start":800,"correct":2400},
+          "assessment": [],
+          "video": {"title": "الطرح دون استلاف", "type": "placeholder"},
+          "worksheet": {"title": "اطرح دون استلاف", "printable": true}
+        },
+        {
+          "id": "u2-l4",
+          "title": "طرح عددين ضمن ٩٩٩٩ مع الاستلاف",
+          "gameType": "regrouping_build",
+          "objectives": ["أعيد تجميع المنازل عند الطرح", "أبني الفرق من مكوناته"],
+          "game": {"title":"مكعبات إعادة التجميع","prompt":"استخدم قطع المنازل لتكوين الفرق ٣٤٨٦ - ١٢٤٣.","equation":"٣٤٨٦ - ١٢٤٣ = ؟","pieces":["٢٠٠٠","٢٠٠","٤٠","٣"],"order":["٢٠٠٠","٢٠٠","٤٠","٣"]},
+          "assessment": [],
+          "video": {"title": "الطرح مع الاستلاف", "type": "placeholder"},
+          "worksheet": {"title": "اطرح مع الاستلاف", "printable": true}
+        },
+        {
+          "id": "u2-l5",
+          "title": "مراجعة",
+          "gameType": "operation_match",
+          "objectives": ["أراجع الجمع والطرح", "أركب الأعداد الناتجة من العمليات"],
+          "game": {"title":"محطة العمليات","prompt":"رتب القيم لتكوين نواتج العمليات.","pieces":["٤٥٠","١٢٠٠","٣٥"],"order":["٤٥٠","١٢٠٠","٣٥"]},
+          "assessment": [],
+          "video": {"title": "مراجعة الوحدة الثانية", "type": "placeholder"},
+          "worksheet": {"title": "تدريبات الجمع والطرح", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "الأعداد ضمن ٩٩٩٩٩",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "الأعداد ضمن ٩٩٩٩٩",
+          "gameType": "build_city_large",
+          "objectives": ["أمثل الأعداد ضمن ٩٩٩٩٩", "أقرأ أعداداً من خمس منازل"],
+          "game": {"title":"مدينة المنازل الخمس","prompt":"ابنِ العدد ٤٢٣٠٦ في أحياء المدينة.","targetValue":42306},
+          "assessment": [],
+          "video": {"title": "الأعداد ضمن ٩٩٩٩٩", "type": "placeholder"},
+          "worksheet": {"title": "كوّن أعداداً من خمس منازل", "printable": true}
+        },
+        {
+          "id": "u3-l2",
+          "title": "القيمة المنزلية والصورة الموسعة",
+          "gameType": "expanded_number",
+          "objectives": ["أحدد القيمة المنزلية للأرقام", "أكتب العدد بالصورة الموسعة"],
+          "game": {"title":"مصنع الصورة الموسعة","prompt":"اسحب الأجزاء لتكوين الصورة الموسعة للعدد ٥٢٣٤١.","equation":"٥٢٣٤١ = ؟","pieces":["٥٠٠٠٠","٢٠٠٠","٣٠٠","٤٠","١"],"order":["٥٠٠٠٠","٢٠٠٠","٣٠٠","٤٠","١"]},
+          "assessment": [],
+          "video": {"title": "الصورة الموسعة", "type": "placeholder"},
+          "worksheet": {"title": "اكتب الأعداد بالصورة الموسعة", "printable": true}
+        },
+        {
+          "id": "u3-l3",
+          "title": "مقارنة الأعداد",
+          "gameType": "number_line_race",
+          "objectives": ["أقارن أعداداً من خمس منازل", "أحدد موقع العدد على خط الأعداد"],
+          "game": {"title":"سباق خط الأعداد","prompt":"قدّم العربة إلى العدد ٧٥٠٠٠.","instruction":"اسحب المؤشر على خط الأعداد.","min":0,"max":99999,"step":1,"start":25000,"correct":75000},
+          "assessment": [],
+          "video": {"title": "مقارنة الأعداد", "type": "placeholder"},
+          "worksheet": {"title": "قارن الأعداد", "printable": true}
+        },
+        {
+          "id": "u3-l4",
+          "title": "مراجعة",
+          "gameType": "number_sort",
+          "objectives": ["أراجع القيمة المنزلية", "أرتب الأعداد من خمس منازل"],
+          "game": {"title":"سلم الأعداد","prompt":"رتب الأعداد من الأصغر إلى الأكبر.","pieces":["٢٤٠٠٠","٤٢٠٠٠","٥٠٢٠٠"],"order":["٢٤٠٠٠","٤٢٠٠٠","٥٠٢٠٠"]},
+          "assessment": [],
+          "video": {"title": "مراجعة الوحدة الثالثة", "type": "placeholder"},
+          "worksheet": {"title": "مراجعة الأعداد ضمن ٩٩٩٩٩", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "الهندسة والقياس ١",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "الشعاع والمستقيم",
+          "gameType": "line_ray_builder",
+          "objectives": ["أميز المستقيم من الشعاع", "أصل النقاط لرسم مسار هندسي"],
+          "game": {"title":"مرسم الخطوط","prompt":"صل النقاط لتكوين مستقيم.","points":[[45,90],[255,90]]},
+          "assessment": [],
+          "video": {"title": "الشعاع والمستقيم", "type": "placeholder"},
+          "worksheet": {"title": "ارسم شعاعاً ومستقيماً", "printable": true}
+        },
+        {
+          "id": "u4-l2",
+          "title": "الزاوية وأنواعها",
+          "gameType": "angle_rotate",
+          "objectives": ["أتعرف الزاوية", "أحرك ضلعي الزاوية لقياسها"],
+          "game": {"title":"دوّار الزوايا","prompt":"أدر الزاوية حتى تصبح قائمة مقدارها ٩٠ درجة.","instruction":"أدر المؤشر لتغيير فتحة الزاوية.","min":0,"max":180,"start":35,"correct":90},
+          "assessment": [],
+          "video": {"title": "الزاوية وأنواعها", "type": "placeholder"},
+          "worksheet": {"title": "ارسم أنواع الزوايا", "printable": true}
+        },
+        {
+          "id": "u4-l3",
+          "title": "المستطيل والمربع",
+          "gameType": "shape_builder",
+          "objectives": ["أميز المستطيل والمربع", "أبني شكلاً باستعمال مربعات الوحدة"],
+          "game": {"title":"ورشة تركيب الأشكال","prompt":"ابنِ مربعاً باستعمال ٤ مربعات وحدة.","cells":12,"targetCells":4},
+          "assessment": [],
+          "video": {"title": "المستطيل والمربع", "type": "placeholder"},
+          "worksheet": {"title": "ابنِ مربعاً ومستطيلاً", "printable": true}
+        },
+        {
+          "id": "u4-l4",
+          "title": "المثلث",
+          "gameType": "triangle_connect",
+          "objectives": ["أتعرف خصائص المثلث", "أصل الرؤوس لتكوين مثلث"],
+          "game": {"title":"وصل رؤوس المثلث","prompt":"صل الرؤوس الثلاثة لإغلاق المثلث.","points":[[45,135],[150,35],[255,135]]},
+          "assessment": [],
+          "video": {"title": "المثلث", "type": "placeholder"},
+          "worksheet": {"title": "ارسم مثلثات مختلفة", "printable": true}
+        },
+        {
+          "id": "u4-l5",
+          "title": "مراجعة",
+          "gameType": "geometry_review",
+          "objectives": ["أراجع الأشكال الهندسية", "أرتب خصائص الأشكال"],
+          "game": {"title":"معرض الأشكال","prompt":"رتب أسماء الأشكال في البطاقات المناسبة.","pieces":["مربع","مستطيل","مثلث"],"order":["مربع","مستطيل","مثلث"]},
+          "assessment": [],
+          "video": {"title": "مراجعة الوحدة الرابعة", "type": "placeholder"},
+          "worksheet": {"title": "أنشطة هندسية", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "البيانات",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u5-l1",
+          "title": "البيانات وتمثيلها بالصور",
+          "gameType": "pictograph_builder",
+          "objectives": ["أمثل البيانات بالصور", "أعد الصور في التمثيل البياني"],
+          "game": {"title":"حديقة الصور","prompt":"مثّل عدد الفواكه بالصور في المخطط.","rows":[{"label":"تفاح","icon":"🍎","value":3},{"label":"موز","icon":"🍌","value":2},{"label":"عنب","icon":"🍇","value":4}]},
+          "assessment": [],
+          "video": {"title": "تمثيل البيانات بالصور", "type": "placeholder"},
+          "worksheet": {"title": "مثّل البيانات بالصور", "printable": true}
+        },
+        {
+          "id": "u5-l2",
+          "title": "تمثيل البيانات بالجداول",
+          "gameType": "data_table",
+          "objectives": ["أنظم البيانات في جدول", "أعدل القيم وأقارن بينها"],
+          "game": {"title":"جدول الحصاد","prompt":"أكمل الجدول بعدّ ثمار كل سلة.","rows":[{"label":"زيتون","icon":"🫒","value":4},{"label":"برتقال","icon":"🍊","value":3},{"label":"تين","icon":"🟣","value":2}]},
+          "assessment": [],
+          "video": {"title": "تمثيل البيانات بالجداول", "type": "placeholder"},
+          "worksheet": {"title": "نظم البيانات في جدول", "printable": true}
+        },
+        {
+          "id": "u5-l3",
+          "title": "مراجعة",
+          "gameType": "chart_builder",
+          "objectives": ["أراجع تمثيل البيانات", "أبني مخططاً من البيانات المعطاة"],
+          "game": {"title":"ابنِ مخططك","prompt":"كوّن الأعمدة حتى تمثل بيانات كل نوع.","rows":[{"label":"زهور","icon":"🌼","value":2},{"label":"أشجار","icon":"🌳","value":4},{"label":"طيور","icon":"🐦","value":3}]},
+          "assessment": [],
+          "video": {"title": "مراجعة البيانات", "type": "placeholder"},
+          "worksheet": {"title": "أنشطة مراجعة البيانات", "printable": true}
+        }
+      ]
+    }
+  ]
+}

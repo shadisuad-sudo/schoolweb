@@ -131,7 +131,7 @@
   }
 
   if (["subjects.html", "semesters.html", "units.html", "lessons.html"].includes(page)) {
-    const grade = localStorage.getItem("selected-grade") || "1";
+    const grade = new URLSearchParams(window.location.search).get("grade") || localStorage.getItem("selected-grade") || "1";
     const gradeNames = { "1": "الأول", "2": "الثاني", "3": "الثالث", "4": "الرابع" };
     document.querySelectorAll("[data-grade-label]").forEach(function (label, index) { label.textContent = document.querySelectorAll("[data-grade-label]").length > 1 && index === 1 ? gradeNames[grade] : grade; });
   }
@@ -280,12 +280,148 @@ window.LessonGames = (function () {
     }).join("");
   }
 
+  const interactiveTypes = [
+    "build_city", "build_city_large", "place_value_blocks", "expanded_number", "interactive_scale",
+    "multiplication_lab", "distribute_candy", "pizza_fraction", "perimeter_fence", "area_grass",
+    "interactive_clock", "compare_numberline", "number_line_race", "rounding_slider", "number_sort",
+    "addition_build", "subtraction_build", "regrouping_build", "operation_match", "line_ray_builder",
+    "angle_rotate", "shape_builder", "triangle_connect", "geometry_review", "pictograph_builder",
+    "data_table", "chart_builder"
+  ];
+
+  function interactiveMarkup(type, game, title, prompt) {
+    const piece = function (value, label, icon) {
+      return '<button type="button" class="interactive-piece" draggable="true" data-piece="' + escapeHtml(value) +
+        '" aria-label="' + escapeHtml(label || value) + '">' + escapeHtml(icon || value) + '</button>';
+    };
+    const pieces = (game.pieces || []).map(function (value) { return piece(value, value); }).join("");
+    const targetValue = escapeHtml(game.targetValue || game.target || "");
+    if (type === "expanded_number" || type === "regrouping_build") {
+      const expected = game.order || [];
+      return '<p class="game-prompt">' + prompt + '</p><p class="game-equation">' + escapeHtml(game.equation || "ابنِ العدد") +
+        '</p><div class="tile-board ' + type + '"><div class="tile-supply">' + (game.pieces || []).map(function (value) {
+          return piece(value, value);
+        }).join("") + '</div><div class="tile-targets">' + expected.map(function (_, index) {
+          return '<button type="button" class="tile-target" data-tile-target="' + index + '">منزلة ' + (index + 1) + '</button>';
+        }).join("") + '</div></div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "build_city" || type === "build_city_large" || type === "place_value_blocks") {
+      const places = game.places || (type === "build_city_large"
+        ? [{ key: "10000", label: "عشرات الألوف", icon: "🏢" }, { key: "1000", label: "الألوف", icon: "🏬" }, { key: "100", label: "المئات", icon: "🏠" }, { key: "10", label: "العشرات", icon: "🏡" }, { key: "1", label: "الآحاد", icon: "🏘️" }]
+        : [{ key: "1000", label: "الألوف", icon: "🏢" }, { key: "100", label: "المئات", icon: "🏬" }, { key: "10", label: "العشرات", icon: "🏠" }, { key: "1", label: "الآحاد", icon: "🏡" }]);
+      return '<p class="game-prompt">' + prompt + '</p><div class="city-target">العدد المطلوب <strong>' + targetValue +
+        '</strong></div><div class="city-ground" data-city-ground>' + places.map(function (place) {
+          return '<button type="button" class="city-lot" data-city-place="' + place.key + '"><span>' + place.icon +
+            '</span><strong>' + place.label + '</strong><small data-city-count="' + place.key + '">٠</small></button>';
+        }).join("") + '</div><p class="city-number">العدد الذي بنيته: <strong data-city-number>٠</strong></p><div class="interactive-pieces">' +
+        places.map(function (place) { return piece(place.key, place.label, place.icon + " " + place.key); }).join("") +
+        '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "interactive_scale") {
+      return '<p class="game-prompt">' + prompt + '</p><div class="scale-target">الوزن المطلوب <strong>' + targetValue +
+        '</strong></div><div class="scale-scene"><div class="scale-fulcrum"></div><div class="scale-beam" data-scale-beam><div class="scale-pan scale-left" data-scale-pan>' +
+        '<strong>أوزانك</strong><span data-scale-total>٠</span><div data-scale-items></div></div><div class="scale-pan scale-right"><strong>الوزن</strong><span>' +
+        targetValue + '</span></div></div></div><div class="interactive-pieces">' + pieces +
+        '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "multiplication_lab") {
+      return '<p class="game-prompt">' + prompt + '</p><div class="lab-scene"><div class="lab-bags">' +
+        Array.from({ length: Number(game.bags) || 3 }, function (_, index) {
+          return '<button type="button" class="lab-bag" draggable="true" data-lab-bag="' + index + '">🎒<small>' +
+            escapeHtml(game.perBag || 10) + ' كرات</small></button>';
+        }).join("") + '</div><div class="lab-tube" data-lab-tube><span>🧪</span><strong data-lab-total>٠</strong><small>كرة</small></div></div><p class="game-equation">' +
+        escapeHtml(game.bags || 3) + ' × ' + escapeHtml(game.perBag || 10) + ' = <span data-lab-answer>؟</span></p><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "distribute_candy") {
+      return '<p class="game-prompt">' + prompt + '</p><p class="game-equation">' + escapeHtml(game.total || 12) + ' حلوى ÷ ' +
+        escapeHtml(game.groups || 3) + ' أطباق</p><div class="candy-pool">' + Array.from({ length: Number(game.total) || 12 }, function (_, index) {
+          return '<button type="button" class="candy" draggable="true" data-candy="' + index + '">🍬</button>';
+        }).join("") + '</div><div class="candy-plates">' + Array.from({ length: Number(game.groups) || 3 }, function (_, index) {
+          return '<button type="button" class="candy-plate" data-candy-plate="' + index + '">🍽️<strong>طبق ' + (index + 1) +
+            '</strong><span data-candy-count="' + index + '">٠</span><small data-candy-items="' + index + '"></small></button>';
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "pizza_fraction") {
+      return '<p class="game-prompt">' + prompt + '</p><div class="pizza-scene"><div class="pizza" role="button" tabindex="0" aria-label="اضغط لتقطيع البيتزا" data-pizza>' +
+        '<span>🍕</span><i data-pizza-cut="0"></i><i data-pizza-cut="1"></i><i data-pizza-cut="2"></i><i data-pizza-cut="3"></i></div>' +
+        '<strong data-pizza-result>بيتزا كاملة</strong><button type="button" class="knife-tool" data-pizza-knife>🔪 اسحب السكين أو اضغط البيتزا</button></div>' +
+        '<p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "perimeter_fence") {
+      return '<p class="game-prompt">' + prompt + '</p><div class="fence-board"><div class="fence-shape">' +
+        ['top', 'right', 'bottom', 'left'].map(function (side) {
+          return '<button type="button" class="fence-edge" data-fence-edge="' + side + '" aria-label="ضع سياجاً على الجانب ' + side + '">＋</button>';
+        }).join("") + '<span>🏡</span></div></div><div class="interactive-pieces">' + piece("fence", "قطعة سياج", "🪵 سياج") +
+        '</div><p class="fence-count">قطع السياج: <strong data-fence-count>٠/٤</strong></p><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "area_grass") {
+      const cells = Number(game.rows || 3) * Number(game.columns || 4);
+      return '<p class="game-prompt">' + prompt + '</p><div class="grass-board" style="--grass-columns:' + Number(game.columns || 4) + '">' +
+        Array.from({ length: cells }, function (_, index) { return '<button type="button" class="grass-cell" data-grass-cell="' + index + '">🟫</button>'; }).join("") +
+        '</div><p class="grass-count">مساحة العشب: <strong data-grass-count>٠</strong> مربعات</p><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "interactive_clock") {
+      return '<p class="game-prompt">' + prompt + '</p><div class="clock-target">اضبط الساعة على <strong>' + escapeHtml(game.targetHour || 3) +
+        ':' + String(game.targetMinute ?? 30).padStart(2, "0") + '</strong></div><div class="clock-setting-board"><div class="analog-clock interactive-clock" data-interactive-clock>' +
+        Array.from({ length: 12 }, function (_, index) {
+          const number = index === 0 ? 12 : index; const angle = index * 30;
+          return '<span class="clock-number" style="transform:rotate(' + angle + 'deg) translateY(-76px) rotate(-' + angle + 'deg)">' + number + '</span>';
+        }).join("") + '<span class="clock-hand clock-hour-hand" data-hand="hour"></span><span class="clock-hand clock-minute-hand" data-hand="minute"></span><span class="clock-center"></span></div>' +
+        '<strong class="clock-digital" data-clock-display>12:00</strong></div><p class="game-hint">اسحب العقربين مباشرة على الساعة.</p><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "rounding_slider" || type === "subtraction_build" || type === "regrouping_build" || type === "compare_numberline" || type === "number_line_race" || type === "angle_rotate") {
+      const min = Number(game.min ?? 0), max = Number(game.max ?? 100);
+      return '<p class="game-prompt">' + prompt + '</p><div class="dial-scene"><strong class="dial-value" data-dial-value>' +
+        escapeHtml(game.start ?? min) + '</strong>' + (type === "angle_rotate" ? '<div class="angle-preview" data-angle-preview>∠</div>' : '') +
+        '<input type="range" min="' + min + '" max="' + max + '" step="' + Number(game.step || 1) + '" value="' +
+        Number(game.start ?? min) + '" data-dial-input aria-label="' + prompt + '">' +
+        '<div class="dial-labels"><span>' + min + '</span><span>' + max + '</span></div><p>' + escapeHtml(game.instruction || "حرّك المؤشر إلى الموضع المطلوب.") +
+        '</p><button type="button" class="interactive-check" data-interactive-check>تحقق</button></div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "number_sort" || type === "addition_build" || type === "operation_match" || type === "geometry_review") {
+      const slots = game.order || game.pieces || [];
+      return '<p class="game-prompt">' + prompt + '</p><div class="tile-board"><div class="tile-supply">' +
+        (game.pieces || []).map(function (value) { return piece(value, value); }).join("") + '</div><div class="tile-targets">' +
+        slots.map(function (_, index) { return '<button type="button" class="tile-target" data-tile-target="' + index + '">ضع هنا</button>'; }).join("") +
+        '</div></div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "line_ray_builder" || type === "triangle_connect") {
+      return '<p class="game-prompt">' + prompt + '</p><div class="connect-board" data-connect-board><svg viewBox="0 0 300 180" role="img" aria-label="نقاط لتوصيلها">' +
+        '<line data-connect-line="0" x1="40" y1="130" x2="40" y2="130"></line><line data-connect-line="1" x1="40" y1="130" x2="40" y2="130"></line><line data-connect-line="2" x1="40" y1="130" x2="40" y2="130"></line>' +
+        '</svg><div class="connect-points">' + (game.points || [[40,130],[150,40],[260,130]]).map(function (point, index) {
+          return '<button type="button" data-connect-point="' + index + '" style="--point-x:' + point[0] + ';--point-y:' + point[1] +
+            ';--point-left:' + point[0] / 3 + '%;--point-top:' + point[1] / 1.8 + '%">' + String.fromCharCode(65 + index) + '</button>';
+        }).join("") + '</div></div><button type="button" class="interactive-check" data-interactive-check>تحقق من الشكل</button><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "shape_builder") {
+      const count = Number(game.cells || 12);
+      return '<p class="game-prompt">' + prompt + '</p><div class="shape-build-grid">' + Array.from({ length: count }, function (_, index) {
+        return '<button type="button" data-shape-cell="' + index + '">＋</button>';
+      }).join("") + '</div><p>المربعات المستخدمة: <strong data-shape-count>٠</strong></p><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    if (type === "pictograph_builder" || type === "chart_builder" || type === "data_table") {
+      const rows = game.rows || [{ label: "تفاح", icon: "🍎", value: 3 }, { label: "موز", icon: "🍌", value: 2 }, { label: "عنب", icon: "🍇", value: 4 }];
+      return '<p class="game-prompt">' + prompt + '</p><div class="data-board">' + rows.map(function (row, index) {
+        return '<div class="data-row"><strong>' + escapeHtml(row.icon || "📊") + ' ' + escapeHtml(row.label) + '</strong><div class="data-units" data-data-units="' + index + '"></div>' +
+          '<span class="data-value" data-data-value="' + index + '">٠</span><div class="data-actions"><button type="button" data-data-add="' + index + '">+</button>' +
+          (type === "data_table" ? '<button type="button" data-data-remove="' + index + '">−</button>' : '') + '</div></div>';
+      }).join("") + '</div><button type="button" class="interactive-check" data-interactive-check>تحقق من التمثيل</button><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
+    return '<p class="game-prompt">' + prompt + '</p><p class="game-feedback" role="status" aria-live="polite"></p>';
+  }
+
   function render(lesson) {
     const game = lesson.game || {};
     const type = lesson.gameType || game.gameType;
     const title = escapeHtml(game.title || "لعبة الدرس");
     const prompt = escapeHtml(game.prompt || game.title || "جرّب اللعبة");
     let activity = "";
+
+    if (interactiveTypes.includes(type)) {
+      activity = interactiveMarkup(type, game, title, prompt);
+      return '<div class="lesson-game interactive-game" data-game-root data-game-type="' + escapeHtml(type) + '"><h2 class="game-title">' +
+        title + "</h2>" + activity + "</div>";
+    }
 
     if (type === "counting") {
       const options = game.options || [];
@@ -461,6 +597,331 @@ window.LessonGames = (function () {
       title + "</h2>" + activity + "</div>";
   }
 
+  function bindInteractive(root, type, game, showFeedback) {
+    let selectedPiece = null;
+    function connectPieces(pieceSelector, targetSelector, onPlace) {
+      root.querySelectorAll(pieceSelector).forEach(function (item) {
+        item.addEventListener("click", function () {
+          selectedPiece = item.dataset.piece ?? item.dataset.candy ?? item.dataset.labBag;
+          root.querySelectorAll(pieceSelector).forEach(function (candidate) {
+            candidate.classList.toggle("is-selected", candidate === item);
+          });
+        });
+        item.addEventListener("dragstart", function (event) {
+          selectedPiece = item.dataset.piece ?? item.dataset.candy ?? item.dataset.labBag;
+          event.dataTransfer.setData("text/plain", selectedPiece);
+          event.dataTransfer.effectAllowed = "move";
+        });
+      });
+      root.querySelectorAll(targetSelector).forEach(function (target) {
+        function place(value) {
+          if (value === null || value === undefined || value === "") return;
+          onPlace(String(value), target);
+        }
+        target.addEventListener("click", function () { place(selectedPiece); });
+        target.addEventListener("dragover", function (event) { event.preventDefault(); });
+        target.addEventListener("drop", function (event) {
+          event.preventDefault();
+          place(event.dataTransfer.getData("text/plain"));
+        });
+      });
+    }
+
+    if (type === "build_city" || type === "build_city_large" || type === "place_value_blocks") {
+      const counts = {};
+      const target = Number(game.targetValue || game.target || 0);
+      function update(place) {
+        counts[place] = (counts[place] || 0) + 1;
+        const digit = Math.floor(target / Number(place)) % 10;
+        if (counts[place] > digit) {
+          counts[place] -= 1;
+          showFeedback("تحقق من عدد المباني في هذه المنزلة.", false);
+          return;
+        }
+        root.querySelector('[data-city-count="' + place + '"]').textContent = String(counts[place]);
+        const built = Object.keys(counts).reduce(function (sum, key) { return sum + counts[key] * Number(key); }, 0);
+        root.querySelector("[data-city-number]").textContent = String(built);
+        const isComplete = built === target && Object.keys(counts).every(function (key) {
+          return counts[key] === Math.floor(target / Number(key)) % 10;
+        });
+        showFeedback(isComplete ? "أحسنت! بنيت العدد الصحيح في المدينة. 🌟" : "أضف مبنى المنزلة التالية.", isComplete);
+      }
+      connectPieces("[data-piece]", "[data-city-place]", function (value, targetLot) {
+        if (value === targetLot.dataset.cityPlace) update(value);
+        else showFeedback("ضع المبنى في الحي الذي يحمل اسم منزلته.", false);
+      });
+      return;
+    }
+
+    if (type === "interactive_scale") {
+      let total = 0;
+      const target = Number(game.targetValue || 125);
+      function updateBeam() {
+        root.querySelector("[data-scale-beam]").style.transform =
+          "rotate(" + Math.max(-18, Math.min(18, (target - total) / 8)) + "deg)";
+      }
+      updateBeam();
+      connectPieces("[data-piece]", "[data-scale-pan]", function (value, pan) {
+        if (pan.dataset.scalePan === "used") return;
+        const piece = root.querySelector('[data-piece="' + value + '"]');
+        if (!piece || piece.disabled) return;
+        const weight = Number(value);
+        total += weight;
+        piece.disabled = true;
+        root.querySelector("[data-scale-items]").textContent += " " + value;
+        root.querySelector("[data-scale-total]").textContent = String(total);
+        updateBeam();
+        const balanced = total === target;
+        showFeedback(balanced ? "توازن الميزان! أحسنت. ⚖️" : total > target ? "الكفة أثقل، اختر وزناً أصغر." : "أضف وزناً حتى يتوازن الميزان.", balanced);
+      });
+      return;
+    }
+
+    if (type === "multiplication_lab") {
+      const used = new Set();
+      const total = Number(game.bags || 3) * Number(game.perBag || 10);
+      connectPieces("[data-lab-bag]", "[data-lab-tube]", function (value, tube) {
+        if (tube.dataset.filled === "true" || used.has(value)) return;
+        used.add(value);
+        root.querySelector('[data-lab-bag="' + value + '"]').disabled = true;
+        root.querySelector("[data-lab-total]").textContent = String(used.size * Number(game.perBag || 10));
+        if (used.size === Number(game.bags || 3)) {
+          root.querySelector("[data-lab-answer]").textContent = String(total);
+          tube.dataset.filled = "true";
+          showFeedback("اكتمل المختبر! " + used.size + " أكياس صنعت " + total + " كرة. 🧪", true);
+        } else {
+          showFeedback("أضف كيساً آخر إلى الأنبوب.", null);
+        }
+      });
+      return;
+    }
+
+    if (type === "distribute_candy") {
+      const candies = Array.from(root.querySelectorAll("[data-candy]"));
+      const assignments = Array(candies.length).fill(-1);
+      let selectedCandy = null;
+      function placeCandy(value, plate) {
+        const index = Number(value), group = Number(plate.dataset.candyPlate);
+        if (!Number.isInteger(index) || assignments[index] !== -1) return;
+        assignments[index] = group;
+        const candy = candies[index];
+        candy.disabled = true;
+        candy.classList.remove("is-selected");
+        root.querySelector('[data-candy-items="' + group + '"]')?.appendChild(candy);
+        const count = assignments.filter(function (assignment) { return assignment === group; }).length;
+        root.querySelector('[data-candy-count="' + group + '"]').textContent = String(count);
+        selectedCandy = null;
+        if (assignments.every(function (assignment) { return assignment !== -1; })) {
+          const equal = root.querySelectorAll("[data-candy-count]").length && Array.from(root.querySelectorAll("[data-candy-count]"))
+            .every(function (node) { return Number(node.textContent) === candies.length / Number(game.groups || 3); });
+          showFeedback(equal ? "وزعت الحلوى بالتساوي على الأطباق! 🍬" : "الأطباق غير متساوية؛ جرّب من جديد.", Boolean(equal));
+        } else {
+          showFeedback("تابع توزيع الحلوى على الأطباق.", null);
+        }
+      }
+      candies.forEach(function (candy) {
+        candy.addEventListener("click", function () { selectedCandy = candy.dataset.candy; });
+        candy.addEventListener("dragstart", function (event) {
+          event.dataTransfer.setData("text/plain", candy.dataset.candy);
+          event.dataTransfer.effectAllowed = "move";
+        });
+      });
+      root.querySelectorAll("[data-candy-plate]").forEach(function (plate) {
+        plate.addEventListener("click", function () { if (selectedCandy !== null) placeCandy(selectedCandy, plate); });
+        plate.addEventListener("dragover", function (event) { event.preventDefault(); });
+        plate.addEventListener("drop", function (event) {
+          event.preventDefault();
+          placeCandy(event.dataTransfer.getData("text/plain"), plate);
+        });
+      });
+      return;
+    }
+
+    if (type === "pizza_fraction") {
+      let cuts = 0;
+      const requiredCuts = Number(game.targetDenominator || 4) === 2 ? 1 : 2;
+      const pizza = root.querySelector("[data-pizza]");
+      function cutPizza() {
+        if (cuts >= requiredCuts) return;
+        cuts += 1;
+        root.querySelector('[data-pizza-cut="' + (cuts - 1) + '"]').classList.add("is-visible");
+        const denominator = Math.pow(2, cuts);
+        root.querySelector("[data-pizza-result]").textContent = "قطعة واحدة من " + denominator + " · ١/" + denominator;
+        showFeedback(cuts === requiredCuts ? "قطّعت البيتزا إلى أجزاء متساوية. 🍕" : "أضف قطعاً آخر لتحصل على أرباع.", cuts === requiredCuts);
+      }
+      root.querySelector("[data-pizza-knife]").addEventListener("click", cutPizza);
+      pizza.addEventListener("click", cutPizza);
+      pizza.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); cutPizza(); }
+      });
+      return;
+    }
+
+    if (type === "perimeter_fence") {
+      const fenced = new Set();
+      connectPieces("[data-piece]", "[data-fence-edge]", function (value, edge) {
+        if (value !== "fence" || fenced.has(edge.dataset.fenceEdge)) return;
+        fenced.add(edge.dataset.fenceEdge);
+        edge.textContent = "🪵";
+        edge.classList.add("is-fenced");
+        root.querySelector("[data-fence-count]").textContent = fenced.size + "/4";
+        showFeedback(fenced.size === 4 ? "أحطت الشكل بالسياج كاملاً! هذا هو المحيط. 🌳" : "أكمل وضع السياج حول الشكل.", fenced.size === 4);
+      });
+      return;
+    }
+
+    if (type === "area_grass") {
+      const cells = root.querySelectorAll("[data-grass-cell]");
+      let planted = 0;
+      cells.forEach(function (cell) {
+        cell.addEventListener("click", function () {
+          if (cell.classList.contains("is-planted")) return;
+          cell.classList.add("is-planted");
+          cell.textContent = "🌱";
+          planted += 1;
+          root.querySelector("[data-grass-count]").textContent = String(planted);
+          showFeedback(planted === cells.length ? "زرعت كل المربعات، وأصبحت المساحة خضراء! 🌱" : "ازرع المربع التالي داخل الشكل.", planted === cells.length);
+        });
+      });
+      return;
+    }
+
+    if (type === "interactive_clock") {
+      let hour = 12, minute = 0;
+      const clock = root.querySelector("[data-interactive-clock]");
+      const display = root.querySelector("[data-clock-display]");
+      function update(hand, event) {
+        const rect = clock.getBoundingClientRect();
+        const angle = (Math.atan2(event.clientY - (rect.top + rect.height / 2), event.clientX - (rect.left + rect.width / 2)) * 180 / Math.PI + 90 + 360) % 360;
+        if (hand.dataset.hand === "minute") minute = Math.round(angle / 6) % 60;
+        else hour = Math.round(angle / 30) % 12 || 12;
+        root.querySelector('[data-hand="hour"]').style.transform = "rotate(" + ((hour % 12) * 30 + minute * .5) + "deg)";
+        root.querySelector('[data-hand="minute"]').style.transform = "rotate(" + (minute * 6) + "deg)";
+        display.textContent = hour + ":" + String(minute).padStart(2, "0");
+        const correct = hour === Number(game.targetHour || 3) && minute === Number(game.targetMinute ?? 30);
+        showFeedback(correct ? "أحسنت! ضبطت الساعة على الوقت المطلوب. 🕒" : "اسحب العقربين حتى يطابقا الوقت المكتوب.", correct);
+      }
+      root.querySelectorAll("[data-hand]").forEach(function (hand) {
+        hand.addEventListener("pointerdown", function (event) {
+          event.preventDefault();
+          hand.setPointerCapture(event.pointerId);
+          update(hand, event);
+        });
+        hand.addEventListener("pointermove", function (event) {
+          if (hand.hasPointerCapture(event.pointerId)) update(hand, event);
+        });
+      });
+      return;
+    }
+
+    if (["rounding_slider", "subtraction_build", "compare_numberline", "number_line_race", "angle_rotate"].includes(type)) {
+      const input = root.querySelector("[data-dial-input]");
+      const output = root.querySelector("[data-dial-value]");
+      const check = root.querySelector("[data-interactive-check]");
+      const expected = Number(game.correct ?? game.targetValue ?? game.target);
+      input.addEventListener("input", function () {
+        output.textContent = input.value;
+        const angle = root.querySelector("[data-angle-preview]");
+        if (angle) angle.style.transform = "rotate(" + input.value + "deg)";
+      });
+      check.addEventListener("click", function () {
+        const correct = Number(input.value) === expected;
+        showFeedback(correct ? "أحسنت! وصلت إلى القيمة المطلوبة. 🌟" : "ما زال المؤشر بعيداً عن القيمة المطلوبة.", correct);
+      });
+      return;
+    }
+
+    if (["number_sort", "addition_build", "operation_match", "geometry_review", "expanded_number", "regrouping_build"].includes(type)) {
+      const expected = game.order || [];
+      const placed = Array(expected.length).fill(null);
+      const consumed = new Set();
+      function placeTile(value, target) {
+        const index = Number(target.dataset.tileTarget);
+        if (placed[index] !== null || consumed.has(value)) return;
+        if (String(value) !== String(expected[index])) {
+          showFeedback("هذه القطعة لا تناسب هذا المكان؛ جرّب قطعة أخرى.", false);
+          return;
+        }
+        placed[index] = value;
+        consumed.add(value);
+        target.textContent = value;
+        target.classList.add("is-filled");
+        const correct = placed.every(function (item, position) { return item !== null && String(item) === String(expected[position]); });
+        showFeedback(correct ? "أحسنت! أكملت ترتيب البطاقات. 🌟" : "أكمل بقية البطاقات في أماكنها.", correct);
+      }
+      connectPieces("[data-piece]", "[data-tile-target]", function (value, target) { placeTile(value, target); });
+      return;
+    }
+
+    if (type === "line_ray_builder" || type === "triangle_connect") {
+      const points = root.querySelectorAll("[data-connect-point]");
+      const lines = root.querySelectorAll("[data-connect-line]");
+      const sequence = [];
+      points.forEach(function (point) {
+        point.addEventListener("click", function () {
+          const index = Number(point.dataset.connectPoint);
+          if (sequence.includes(index)) return;
+          sequence.push(index);
+          point.classList.add("is-connected");
+          if (sequence.length > 1) {
+            const lineIndex = sequence.length - 2;
+            const first = points[sequence[lineIndex]], second = points[index];
+            const firstStyle = getComputedStyle(first), secondStyle = getComputedStyle(second);
+            lines[lineIndex].setAttribute("x1", firstStyle.getPropertyValue("--point-x"));
+            lines[lineIndex].setAttribute("y1", firstStyle.getPropertyValue("--point-y"));
+            lines[lineIndex].setAttribute("x2", secondStyle.getPropertyValue("--point-x"));
+            lines[lineIndex].setAttribute("y2", secondStyle.getPropertyValue("--point-y"));
+          }
+          if (type === "triangle_connect" && sequence.length === 3) {
+            lines[2].setAttribute("x1", getComputedStyle(points[index]).getPropertyValue("--point-x"));
+            lines[2].setAttribute("y1", getComputedStyle(points[index]).getPropertyValue("--point-y"));
+            lines[2].setAttribute("x2", getComputedStyle(points[sequence[0]]).getPropertyValue("--point-x"));
+            lines[2].setAttribute("y2", getComputedStyle(points[sequence[0]]).getPropertyValue("--point-y"));
+          }
+          const complete = sequence.length === points.length;
+          showFeedback(complete ? "رسمت الشكل المطلوب! ✏️" : "اختر النقطة التالية لتكمل الرسم.", complete);
+        });
+      });
+      return;
+    }
+
+    if (type === "shape_builder") {
+      let filled = 0;
+      root.querySelectorAll("[data-shape-cell]").forEach(function (cell) {
+        cell.addEventListener("click", function () {
+          if (cell.classList.contains("is-filled")) return;
+          cell.classList.add("is-filled");
+          cell.textContent = "🟦";
+          filled += 1;
+          root.querySelector("[data-shape-count]").textContent = String(filled);
+          const correct = filled === Number(game.targetCells || 8);
+          showFeedback(correct ? "أكملت الشكل بعدد المربعات المطلوب. 🟦" : "أضف المربعات حتى تصل للعدد المطلوب.", correct);
+        });
+      });
+      return;
+    }
+
+    if (["pictograph_builder", "chart_builder", "data_table"].includes(type)) {
+      const rows = game.rows || [];
+      const totals = rows.map(function () { return 0; });
+      root.querySelectorAll("[data-data-add]").forEach(function (button) {
+        button.addEventListener("click", function () { updateRow(Number(button.dataset.dataAdd), 1); });
+      });
+      root.querySelectorAll("[data-data-remove]").forEach(function (button) {
+        button.addEventListener("click", function () { updateRow(Number(button.dataset.dataRemove), -1); });
+      });
+      function updateRow(index, delta) {
+        totals[index] = Math.max(0, totals[index] + delta);
+        root.querySelector('[data-data-value="' + index + '"]').textContent = String(totals[index]);
+        root.querySelector('[data-data-units="' + index + '"]').textContent = (rows[index].icon || "⭐ ").repeat(totals[index]);
+      }
+      root.querySelector("[data-interactive-check]").addEventListener("click", function () {
+        const correct = totals.every(function (value, index) { return value === Number(rows[index].value); });
+        showFeedback(correct ? "أحسنت! مثّلت البيانات بدقة. 📊" : "قارن كل صف بالبيانات ثم عدّل التمثيل.", correct);
+      });
+    }
+  }
+
   function bind(root, lesson) {
     if (!root) return;
     const game = lesson.game || {};
@@ -470,6 +931,10 @@ window.LessonGames = (function () {
       feedback.textContent = message;
       feedback.classList.toggle("is-correct", success === true);
       feedback.classList.toggle("is-wrong", success === false);
+    }
+    if (interactiveTypes.includes(type)) {
+      bindInteractive(root, type, game, showFeedback);
+      return;
     }
     function bindAnswerButtons(selector, attribute, answer, successMessage) {
       root.querySelectorAll(selector).forEach(function (button) {
@@ -862,7 +1327,8 @@ window.getCurriculumUnits = function (curriculum) {
 
 window.loadCurriculum = async function (source) {
   const grade = window.getSelectedGrade();
-  const curriculumPath = source || `data/curriculum/g${grade === "2" ? "2" : "1"}-math.json`;
+  const gradeFile = grade === "2" ? "2" : grade === "3" ? "3" : "1";
+  const curriculumPath = source || `data/curriculum/g${gradeFile}-math.json`;
   const response = await fetch(curriculumPath);
   if (!response.ok) throw new Error(`تعذر تحميل ${curriculumPath}`);
   return response.json();

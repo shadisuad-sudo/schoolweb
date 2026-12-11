@@ -30,7 +30,7 @@
       const grade = query.get("grade") || window.getSelectedGrade();
       const unitId = query.get("unit");
       const semester = query.get("semester") || "first";
-      const gradeName = grade === "2" ? "الثاني" : "الأول";
+      const gradeName = { "1": "الأول", "2": "الثاني", "3": "الثالث" }[grade] || "الأول";
       const list = document.querySelector("#lesson-list");
       const goldLessons = {
         "u1-l1": "العدد 1 (بيت/فضاء)",

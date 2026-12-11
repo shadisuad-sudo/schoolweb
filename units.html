@@ -29,7 +29,7 @@
       const query = new URLSearchParams(location.search);
       const grade = query.get("grade") || window.getSelectedGrade();
       const semester = query.get("semester") || "first";
-      const gradeName = grade === "2" ? "الثاني" : "الأول";
+      const gradeName = { "1": "الأول", "2": "الثاني", "3": "الثالث" }[grade] || "الأول";
       const label = document.querySelector("#semester-label");
       const list = document.querySelector("#units-list");
       document.querySelector("#grade-name").textContent = gradeName;

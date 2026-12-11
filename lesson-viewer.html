@@ -4,9 +4,10 @@
 <script>
 (() => {
   const fallback = {id:'u1-l1',title:'العدد 1',isGoldStandard:true,themeA:'home',themeB:'space',objectives:['سنتعلم العدد 1','سنتعرف على شكل الرقم 1'],video:{title:'شاهد: العدد 1',type:'interactive'},game:{title:'اسحب القمر الواحد',type:'drag'},assessment:[{question:'كم قمرًا في الصورة؟',options:['1','2','3'],correct:'1'}],worksheet:{title:'ارسم شيئًا واحدًا في بيتك',printable:true},character:'nawara',sections:[{id:'objectives',theme:'home'},{id:'video',theme:'home'},{id:'game',theme:'space'},{id:'assessment',theme:'space'},{id:'worksheet',theme:'home'}]};
-  const query = new URLSearchParams(location.search); const grade=query.get('grade')||window.getSelectedGrade(); const lessonId=query.get('lesson')||(grade==='2'?'g2-u1-l1':'u1-l1'); let lesson; let current=0;
+  const query = new URLSearchParams(location.search); const grade=query.get('grade')||window.getSelectedGrade(); const lessonId=query.get('lesson')||(grade==='2'?'g2-u1-l1':'u1-l1'); let lesson; let current=Math.min(4,Math.max(0,Number(query.get('section'))||0));
   const $=s=>document.querySelector(s); const esc=s=>String(s??'');
-  $('#viewer-context').textContent=`رياضيات · الصف ${grade==='2'?'الثاني':'الأول'}`;
+  const gradeNames={'1':'الأول','2':'الثاني','3':'الثالث'};
+  $('#viewer-context').textContent=`رياضيات · الصف ${gradeNames[grade]||'الأول'}`;
   $('#viewer-back').href=`lessons.html?grade=${grade}&unit=${lessonId.replace(/-l\d+$/,'')}`;
   const themeClass=t=>`world-${t||'home'}`;
   const fallbackTitles={'u1-l2':'العدد 2','u1-l3':'العدد 3','u1-l4':'العدد 4','u1-l5':'العدد 5','u2-l1':'مقارنة الأعداد','u3-l1':'مكونات الأعداد أولاً','u3-l2':'مكونات العدد 9','u3-l3':'مكونات الأعداد ثانياً','u3-l4':'الجمع ضمن 9','u4-l1':'الطرح ضمن 9','u11-l2':'الأشكال الهندسية'};
@@ -19,13 +20,13 @@
     if(index===3) return `<section class="viewer-section ${cls}"><div class="viewer-quiz"><p class="viewer-kicker">تقييم · 4/5</p>${(lesson.assessment||[]).slice(0,3).map((q,qi)=>`<div class="viewer-question ${qi===0?'active':''}" data-question><h2>${esc(q.question)}</h2><div class="viewer-options">${(q.options||[]).map(o=>`<button type="button" data-answer="${o===q.correct?'correct':'wrong'}">${esc(o)}</button>`).join('')}</div></div>`).join('')}<p class="viewer-feedback" data-feedback></p><button class="viewer-next" type="button" data-next>التالي ←</button></div></section>`;
     return `<section class="viewer-section ${cls}"><div class="viewer-worksheet"><div class="viewer-paper">1</div><h2>${esc(lesson.worksheet?.title||'ورقة عمل Placeholder')}</h2><button class="viewer-print" type="button" onclick="window.print()">اطبع الورقة</button></div><p class="viewer-kicker">ورقة عمل · 5/5</p><p class="viewer-muted">${lesson.isGoldStandard?'اطبعها والعب مع أهلك.':'زر التحميل سيُفعل عند رفع الملف.'}</p><a class="viewer-next" href="lessons.html?grade=${grade}&unit=${lessonId.replace(/-l\d+$/,'')}">عد إلى الدروس ←</a></section>`;
   }
-  function render(){ lesson=lesson||fallbackFor(lessonId); $('#viewer-title').textContent=lesson.title; $('#viewer-content').innerHTML=[0,1,2,3,4].map((_,i)=>sectionMarkup(lesson.sections?.[i]||{},i)).join(''); bind(); }
+  function render(){ lesson=lesson||fallbackFor(lessonId); $('#viewer-title').textContent=lesson.title; $('#viewer-content').innerHTML=[0,1,2,3,4].map((_,i)=>sectionMarkup(lesson.sections?.[i]||{},i)).join(''); bind(); show(current); }
   function show(i){current=i;document.querySelectorAll('.viewer-section').forEach((s,n)=>s.classList.toggle('active',n===i));document.querySelectorAll('.viewer-dots span').forEach((d,n)=>d.classList.toggle('active',n===i));$('#viewer-count').textContent=`${i+1}/5`;window.scrollTo({top:0,behavior:'smooth'});}
   function bind(){
     document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(Math.min(current+1,4))));
     document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{$('[data-feedback]').textContent=b.dataset.answer==='correct'?'أحسنت! 🌟':'لا بأس، جرب مرة أخرى';}));
     window.LessonGames.bind(document.querySelector('[data-game-root]'),lesson);
   }
-  window.loadCurriculum().then(d=>{lesson=window.getCurriculumUnits(d).flatMap(u=>u.lessons).find(l=>l.id===lessonId)||fallbackFor(lessonId);render();}).catch(error=>{console.error(error);if(grade==='2'){$('#viewer-title').textContent='تعذر تحميل الدرس';$('#viewer-content').innerHTML='<p class="viewer-muted">تعذر تحميل بيانات الصف الثاني. تحقق من اتصال الصفحة بالخادم.</p>';return;}render();});
+  window.loadCurriculum().then(d=>{lesson=window.getCurriculumUnits(d).flatMap(u=>u.lessons).find(l=>l.id===lessonId)||fallbackFor(lessonId);render();}).catch(error=>{console.error(error);if(grade==='2'||grade==='3'){$('#viewer-title').textContent='تعذر تحميل الدرس';$('#viewer-content').innerHTML='<p class="viewer-muted">تعذر تحميل بيانات الصف. تحقق من اتصال الصفحة بالخادم.</p>';return;}render();});
 })();
 </script></body></html>
