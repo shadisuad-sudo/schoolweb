@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import GameEngine from "./GameEngine.jsx";
+import WarmupSection from "./WarmupSection.jsx";
 import {
   curriculaBySubject,
   getAvailableGrades,
@@ -11,8 +12,9 @@ import {
   getUnits,
 } from "../curricula.js";
 const sections = [
+  { id: "warmup", label: "التهيئة", icon: "🎬" },
   { id: "objectives", label: "الأهداف", icon: "🎯" },
-  { id: "video", label: "التهيئة", icon: "🎬" },
+  { id: "video", label: "الفيديو", icon: "📺" },
   { id: "game", label: "اللعبة", icon: "🎮" },
   { id: "assessment", label: "تحقق", icon: "🌟" },
   { id: "worksheet", label: "الورقة", icon: "📝" },
@@ -72,6 +74,8 @@ function AssessmentSection({ questions = [] }) {
 
 function SectionContent({ active, lesson, subject }) {
   switch (active) {
+    case "warmup":
+      return <WarmupSection lesson={lesson} subject={subject} />;
     case "objectives":
       return (
         <div className="content-card">
@@ -90,10 +94,10 @@ function SectionContent({ active, lesson, subject }) {
         <div className="video-card">
           <div className="video-illustration" aria-hidden="true">📺</div>
           <div>
-            <p className="eyebrow">تهيئة الدرس</p>
+            <p className="eyebrow">محتوى مرئي</p>
             <h2>{lesson.video?.title || lesson.title}</h2>
             {lesson.video?.question && <p>{lesson.video.question}</p>}
-            <span className="video-note">المحتوى المرئي التجريبي غير مرفق بعد.</span>
+            <span className="video-note">محتوى الفيديو غير متوفر لهذا الدرس حالياً.</span>
           </div>
         </div>
       );
@@ -128,14 +132,15 @@ export default function LessonViewer() {
   const grade = availableGrades.includes(gradeParam) ? gradeParam : firstAvailableGrade;
   const curriculum = getCurriculum(grade, subject);
   const subjectName = getSubjectLabel(subject);
-  const [sectionState, setSectionState] = useState({ lessonId: "u1-l1", section: "game" });
+  const [sectionState, setSectionState] = useState({ lessonKey: "", section: "warmup" });
   const units = useMemo(() => getUnits(curriculum), [curriculum]);
   const allLessons = useMemo(() => getLessons(curriculum), [curriculum]);
   const currentIndex = allLessons.findIndex((lesson) => lesson.id === lessonId);
   const lesson = allLessons[currentIndex >= 0 ? currentIndex : 0];
+  const lessonKey = `${grade}-${subject}-${lesson.id}`;
   const unit = units.find((item) => item.id === lesson.unitId);
-  const activeSection = sectionState.lessonId === lesson.id ? sectionState.section : "game";
-  const setActiveSection = (section) => setSectionState({ lessonId: lesson.id, section });
+  const activeSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";
+  const setActiveSection = (section) => setSectionState({ lessonKey, section });
   const lessonPath = (id, selectedGrade = grade, selectedSubject = subject) => {
     const subjectQuery = selectedSubject === "math" ? "" : `&subject=${selectedSubject}`;
     return `/lesson/${id}?grade=${selectedGrade}${subjectQuery}`;
@@ -195,7 +200,7 @@ export default function LessonViewer() {
       <div className="section-frame">
         <AnimatePresence mode="wait">
           <motion.section
-            key={`${lesson.id}-${activeSection}`}
+            key={`${lessonKey}-${activeSection}`}
             className="active-section"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
