@@ -114,11 +114,16 @@
 .admin-multiple-link-row input { flex: 1; }
 .admin-multiple-link-row .admin-delete-button { min-height: 40px; }
 .admin-add-link { justify-self: start; }
+.admin-media-list { display: grid; align-content: start; gap: 10px; min-width: 0; color: #465563; font-size: 13px; font-weight: 800; line-height: 1.5; }
+.admin-media-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: 10px; min-width: 0; padding: 10px; border: 1px solid #e1e8d9; border-radius: 12px; background: #fbfcf9; }
+.admin-image-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; min-width: 0; padding: 10px; border: 1px solid #e1e8d9; border-radius: 12px; background: #fbfcf9; }
+.admin-media-row label,.admin-image-row label { display: grid; align-content: start; gap: 7px; min-width: 0; color: #465563; font-size: 13px; font-weight: 800; line-height: 1.5; }
+.admin-media-row input,.admin-image-row input { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid #d9e1d4; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 500; }
+.admin-media-row input[type="file"],.admin-image-row input[type="file"] { padding: 8px; font-size: 12px; }
+.admin-media-row small,.admin-image-row small { color: #4b7c2d; font-size: 11px; }
 .admin-selected-lesson { margin: 15px 0; padding: 14px 16px; border: 1px solid #dce8d1; border-radius: 14px; background: #f5f9f0; }
 .admin-selected-lesson h3 { margin: 0 0 7px; color: var(--ink); font-size: 16px; }
 .admin-selected-lesson ul { display: grid; gap: 5px; margin: 0; padding-inline-start: 20px; color: #536273; font-size: 13px; line-height: 1.6; }
-.admin-attached-images { display: grid; gap: 7px; margin: 12px 0; padding: 0; list-style: none; }
-.admin-attached-images li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid #e1e8d9; border-radius: 10px; color: #465563; font-size: 12px; }
 .admin-clear-attachment { margin: 5px 0 5px 8px; }
 .admin-file-meter { margin: 13px 0 0; color: #5f6e7c; font-size: 12px; font-weight: 800; }
 .admin-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -191,6 +196,7 @@
 .external-game-open { display:inline-flex; justify-self:start; align-items:center; justify-content:center; text-decoration:none; }
 .uploaded-game-frame { width:100%; height:min(72vh, 620px); min-height:360px; border:1px solid #dbe3d3; border-radius:16px; background:#fff; }
 .presentation-frame { width:100%; min-height:560px; border:1px solid #dbe3d3; border-radius:16px; background:#fff; }
+.presentation-links { display:flex; flex-wrap:wrap; gap:8px; }
 .video-copy { flex: 1 1 200px; min-width: 0; }
 .video-card h2,.worksheet-card h2 { margin: 5px 0; font-size: 19px; }
 .video-card p:not(.eyebrow),.worksheet-card p:not(.eyebrow) { color: #5f6e7c; font-size: 13px; line-height: 1.7; }
@@ -407,6 +413,7 @@
   .nav-actions { grid-column: 2; grid-row: 1; gap: 5px; }
   .admin-fields-grid { grid-template-columns: minmax(0, 1fr); }
   .admin-field-wide { grid-column: auto; }
+  .admin-media-row,.admin-image-row { grid-template-columns: minmax(0, 1fr); }
   .admin-heading { align-items: flex-start; padding: 18px; }
   .video-card { display: grid; grid-template-columns: minmax(0, 1fr); padding: 16px; }
   .lesson-video,.lesson-video-embed { width: 100%; }

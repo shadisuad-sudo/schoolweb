@@ -82,6 +82,13 @@ function getSafePresentationUrl(value) {
   }
 }
 
+function getSafePresentationUrls(...values) {
+  const urls = values.flatMap((value) => (
+    Array.isArray(value) ? value : [value]
+  )).map(getSafePresentationUrl).filter(Boolean);
+  return [...new Set(urls)];
+}
+
 function getYouTubeEmbedUrl(value) {
   const safeUrl = getSafeExternalUrl(value);
   if (!safeUrl) return "";
@@ -201,11 +208,44 @@ function withStoredMedia(lesson, media = {}) {
     lesson.externalGameUrls,
     lesson.externalGameUrl,
   );
-  const images = (media.imageUrls || []).map((url, index) => (
-    typeof url === "string" && /^data:image\/[a-z0-9.+-]+;base64,/i.test(url)
-      ? { name: `صورة مرفقة ${index + 1}`, alt: `صورة الدرس ${index + 1}`, dataUrl: url }
-      : { name: `صورة مرفقة ${index + 1}`, alt: `صورة الدرس ${index + 1}`, url }
-  ));
+  const storedImages = [
+    ...(lesson.images || []),
+    ...(lesson.imageUrls || []).filter((url) => typeof url === "string").map((url, index) => (
+      typeof url === "string" && url.startsWith("data:")
+        ? { name: `صورة الدرس ${index + 1}`, alt: `صورة الدرس ${index + 1}`, dataUrl: url }
+        : { name: `صورة الدرس ${index + 1}`, alt: `صورة الدرس ${index + 1}`, url }
+    )),
+    ...(media.imageUrls || []).filter((url) => typeof url === "string").map((url, index) => (
+      typeof url === "string" && url.startsWith("data:")
+        ? { name: `صورة مرفقة ${index + 1}`, alt: `صورة الدرس ${index + 1}`, dataUrl: url }
+        : { name: `صورة مرفقة ${index + 1}`, alt: `صورة الدرس ${index + 1}`, url }
+    )),
+  ].filter((image) => image?.dataUrl || image?.url);
+  const seenImageSources = new Set();
+  const images = storedImages.filter((image) => {
+    const source = image.dataUrl || image.url;
+    if (seenImageSources.has(source)) return false;
+    seenImageSources.add(source);
+    return true;
+  });
+  const presentationRecords = [
+    ...getSafePresentationUrls(media.presentationUrls, media.presentationUrl).map((url, index) => ({
+      url,
+      name: media.presentationFileNames?.[index] || (index === 0 ? media.presentationFileName : "") || "",
+      mimeType: media.presentationMimeTypes?.[index] || (index === 0 ? media.presentationMimeType : "") || "",
+    })),
+    ...getSafePresentationUrls(lesson.presentationUrls, lesson.presentationUrl).map((url, index) => ({
+      url,
+      name: lesson.presentationFileNames?.[index] || (index === 0 ? lesson.presentationFileName : "") || "",
+      mimeType: lesson.presentationMimeTypes?.[index] || (index === 0 ? lesson.presentationMimeType : "") || "",
+    })),
+  ];
+  const seenPresentationUrls = new Set();
+  const presentations = presentationRecords.filter((item) => {
+    if (seenPresentationUrls.has(item.url)) return false;
+    seenPresentationUrls.add(item.url);
+    return true;
+  });
 
   return {
     ...lesson,
@@ -214,10 +254,12 @@ function withStoredMedia(lesson, media = {}) {
     gameFileUrl: getSafeGameFileUrl(media.gameFileUrl)
       || getSafeGameFileUrl(lesson.gameFileUrl),
     gameFileName: media.gameFileName || lesson.gameFileName || "",
-    presentationUrl: getSafePresentationUrl(media.presentationUrl)
-      || getSafePresentationUrl(lesson.presentationUrl),
-    presentationFileName: media.presentationFileName || lesson.presentationFileName || "",
-    presentationMimeType: media.presentationMimeType || lesson.presentationMimeType || "",
+    presentationUrls: presentations.map((item) => item.url),
+    presentationUrl: presentations[0]?.url || "",
+    presentationFileNames: presentations.map((item) => item.name),
+    presentationFileName: presentations[0]?.name || "",
+    presentationMimeTypes: presentations.map((item) => item.mimeType),
+    presentationMimeType: presentations[0]?.mimeType || "",
     videoUrls,
     video: videoMimeType
       ? { title: lesson.title, type: "uploaded", mimeType: videoMimeType, dataUrl: media.videoUrl }
@@ -234,7 +276,7 @@ function withStoredMedia(lesson, media = {}) {
         : worksheetUrls[0]
         ? { title: `ورقة عمل: ${lesson.title}`, url: worksheetUrls[0] }
         : lesson.worksheet,
-    images: [...(lesson.images || []), ...images],
+    images,
   };
 }
 
@@ -459,18 +501,40 @@ function ExternalGameSection({ lesson }) {
 }
 
 function PresentationSection({ lesson }) {
-  const source = getSafePresentationUrl(lesson.presentationUrl);
-  if (!source) return null;
+  const sources = getSafePresentationUrls(lesson.presentationUrls, lesson.presentationUrl);
+  const presentationOptions = sources.map((url, index) => {
+    const mimeType = lesson.presentationMimeTypes?.[index]
+      || (index === 0 ? lesson.presentationMimeType : "")
+      || url.match(/^data:(application\/[^;,]+);base64,/i)?.[1]
+      || "";
+    return {
+      url,
+      mimeType,
+      label: lesson.presentationFileNames?.[index]
+        || (index === 0 ? lesson.presentationFileName : "")
+        || `عرض تقديمي ${index + 1}`,
+    };
+  });
+  const [selectedUrl, setSelectedUrl] = useState(presentationOptions[0]?.url || "");
+  const selectedPresentation = presentationOptions.find((option) => option.url === selectedUrl)
+    || presentationOptions[0];
+  if (!selectedPresentation) return null;
 
-  const mimeType = lesson.presentationMimeType
-    || source.match(/^data:(application\/[^;,]+);base64,/i)?.[1]
-    || "";
-  const fileLabel = lesson.presentationFileName || lesson.title;
+  const { url: source, mimeType, label: fileLabel } = selectedPresentation;
   const isPdf = mimeType === "application/pdf" || /\.pdf(?:$|[?#])/i.test(source);
-  const frameSource = isPdf ? source : "";
 
   return (
     <div className="external-game-card presentation-card">
+      {presentationOptions.length > 1 && (
+        <label className="media-source-selector">
+          اختر العرض للمعاينة
+          <select value={selectedPresentation.url} onChange={(event) => setSelectedUrl(event.target.value)}>
+            {presentationOptions.map((option) => (
+              <option key={option.url} value={option.url}>{option.label}</option>
+            ))}
+          </select>
+        </label>
+      )}
       <div className="external-game-heading">
         <span className="game-sparkle" aria-hidden="true">📊</span>
         <div>
@@ -478,10 +542,10 @@ function PresentationSection({ lesson }) {
           <h2>{fileLabel}</h2>
         </div>
       </div>
-      {frameSource ? (
+      {isPdf ? (
         <iframe
           className="presentation-frame"
-          src={frameSource}
+          src={source}
           title={`عرض تقديمي: ${fileLabel}`}
           referrerPolicy="no-referrer"
           loading="lazy"
@@ -491,15 +555,20 @@ function PresentationSection({ lesson }) {
           افتح أو نزّل ملف PowerPoint لعرضه في تطبيق متوافق.
         </p>
       )}
-      <a
-        className="media-open-link"
-        href={source}
-        download={source.startsWith("data:") ? fileLabel : undefined}
-        target={source.startsWith("data:") ? undefined : "_blank"}
-        rel={source.startsWith("data:") ? undefined : "noopener noreferrer"}
-      >
-        {source.startsWith("data:") ? "تنزيل العرض التقديمي" : "فتح أو تنزيل العرض التقديمي"}
-      </a>
+      <div className="presentation-links">
+        {presentationOptions.map((option) => (
+          <a
+            key={option.url}
+            className="media-open-link"
+            href={option.url}
+            download={option.url.startsWith("data:") ? option.label : undefined}
+            target={option.url.startsWith("data:") ? undefined : "_blank"}
+            rel={option.url.startsWith("data:") ? undefined : "noopener noreferrer"}
+          >
+            {option.url.startsWith("data:") ? `تنزيل ${option.label}` : `فتح ${option.label}`}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
@@ -597,7 +666,7 @@ export default function LessonViewer() {
   const lessonSections = sections.filter((section) => (
     (section.id !== "game" || hasEmbeddedGame)
     && (section.id !== "external-game" || hasExternalGame)
-    && (section.id !== "presentation" || getSafePresentationUrl(lessonWithMedia.presentationUrl))
+    && (section.id !== "presentation" || getSafePresentationUrls(lessonWithMedia.presentationUrls, lessonWithMedia.presentationUrl).length)
   ));
   const requestedSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";
   const activeSection = lessonSections.some((section) => section.id === requestedSection) ? requestedSection : "warmup";

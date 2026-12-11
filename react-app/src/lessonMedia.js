@@ -32,8 +32,14 @@ export function readLessonMedia() {
       && (entry.gameFileUrl === undefined || typeof entry.gameFileUrl === "string")
       && (entry.gameFileName === undefined || typeof entry.gameFileName === "string")
       && (entry.presentationUrl === undefined || typeof entry.presentationUrl === "string")
+      && (entry.presentationUrls === undefined
+        || (Array.isArray(entry.presentationUrls) && entry.presentationUrls.every((url) => typeof url === "string")))
       && (entry.presentationFileName === undefined || typeof entry.presentationFileName === "string")
       && (entry.presentationMimeType === undefined || typeof entry.presentationMimeType === "string")
+      && (entry.presentationFileNames === undefined
+        || (Array.isArray(entry.presentationFileNames) && entry.presentationFileNames.every((name) => typeof name === "string")))
+      && (entry.presentationMimeTypes === undefined
+        || (Array.isArray(entry.presentationMimeTypes) && entry.presentationMimeTypes.every((type) => typeof type === "string")))
       && (entry.videoUrl === undefined || typeof entry.videoUrl === "string")
       && (entry.videoUrls === undefined
         || (Array.isArray(entry.videoUrls) && entry.videoUrls.every((url) => typeof url === "string")))
@@ -85,8 +91,10 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
       external_game_urls: media.externalGameUrls || (media.externalGameUrl ? [media.externalGameUrl] : []),
       video_urls: media.videoUrls || [],
       worksheet_urls: media.worksheetUrls || [],
+      image_urls: media.imageUrls || [],
       game_file_url: media.gameFileUrl || null,
       presentation_url: media.presentationUrl || null,
+      presentation_urls: media.presentationUrls || (media.presentationUrl ? [media.presentationUrl] : []),
       lesson_data: { media_key: id },
       media,
     };
@@ -105,7 +113,14 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
     const save = (record) => existingRow
       ? supabase.from("lessons").update(record).eq("id", existingRow.id)
       : supabase.from("lessons").insert({ ...record, id: createRecordId() });
-    const optionalColumns = ["video_urls", "worksheet_urls", "external_game_urls", "presentation_url"];
+    const optionalColumns = [
+      "video_urls",
+      "worksheet_urls",
+      "external_game_urls",
+      "image_urls",
+      "presentation_url",
+      "presentation_urls",
+    ];
     while (error) {
       const missingColumn = optionalColumns.find((column) => isMissingSupabaseColumnError(error, column));
       if (!missingColumn) break;
@@ -133,7 +148,13 @@ async function loadLessonMedia() {
       gameFileUrl: row.game_file_url ?? row.media.gameFileUrl ?? "",
       videoUrls: row.video_urls?.length ? row.video_urls : row.media.videoUrls ?? [],
       worksheetUrls: row.worksheet_urls?.length ? row.worksheet_urls : row.media.worksheetUrls ?? [],
-      presentationUrl: row.media.presentationUrl ?? "",
+      imageUrls: row.image_urls?.length ? row.image_urls : row.media.imageUrls ?? [],
+      presentationUrl: row.presentation_url ?? row.media.presentationUrl ?? "",
+      presentationUrls: row.presentation_urls?.length
+        ? row.presentation_urls
+        : row.media.presentationUrls?.length
+          ? row.media.presentationUrls
+          : (row.presentation_url ? [row.presentation_url] : []),
     }]));
 }
 

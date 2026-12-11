@@ -44,8 +44,14 @@ function lessonRow(lesson) {
     external_game_urls: lesson.externalGameUrls || (lesson.externalGameUrl ? [lesson.externalGameUrl] : []),
     video_urls: lesson.videoUrls || [],
     worksheet_urls: lesson.worksheetUrls || [],
+    image_urls: lesson.imageUrls?.length
+      ? lesson.imageUrls
+      : (lesson.images || []).map((image) => image.url || image.dataUrl).filter(Boolean),
     game_file_url: lesson.gameFileUrl || null,
     presentation_url: lesson.presentationUrl || null,
+    presentation_urls: lesson.presentationUrls?.length
+      ? lesson.presentationUrls
+      : (lesson.presentationUrl ? [lesson.presentationUrl] : []),
     lesson_data: lesson,
   };
 }
@@ -65,7 +71,14 @@ export async function saveCustomLesson(lesson, isNew) {
     ? supabase.from("lessons").insert(record)
     : supabase.from("lessons").update(record).eq("id", lesson.id);
   let { error } = await save(compatibleRow);
-  const optionalColumns = ["video_urls", "worksheet_urls", "external_game_urls", "presentation_url"];
+  const optionalColumns = [
+    "video_urls",
+    "worksheet_urls",
+    "external_game_urls",
+    "image_urls",
+    "presentation_url",
+    "presentation_urls",
+  ];
   while (error) {
     const missingColumn = optionalColumns.find((column) => isMissingSupabaseColumnError(error, column));
     if (!missingColumn) break;
@@ -107,8 +120,14 @@ async function loadCustomLessons() {
         : row.lesson_data.externalGameUrls ?? (row.external_game_url ? [row.external_game_url] : []),
       videoUrls: row.video_urls?.length ? row.video_urls : row.lesson_data.videoUrls ?? [],
       worksheetUrls: row.worksheet_urls?.length ? row.worksheet_urls : row.lesson_data.worksheetUrls ?? [],
+      imageUrls: row.image_urls?.length ? row.image_urls : row.lesson_data.imageUrls ?? [],
       gameFileUrl: row.game_file_url ?? row.lesson_data.gameFileUrl ?? "",
       presentationUrl: row.presentation_url ?? row.lesson_data.presentationUrl ?? "",
+      presentationUrls: row.presentation_urls?.length
+        ? row.presentation_urls
+        : row.lesson_data.presentationUrls?.length
+          ? row.lesson_data.presentationUrls
+          : (row.presentation_url ? [row.presentation_url] : []),
     }));
 }
 

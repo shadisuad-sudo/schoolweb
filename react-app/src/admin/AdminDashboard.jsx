@@ -17,7 +17,6 @@ import { createRecordId, isSupabaseConfigured, uploadLessonAsset } from "../supa
 
 const MAX_FILE_BYTES = 1_000_000;
 const MAX_LESSON_ASSETS_BYTES = 1_500_000;
-const MAX_IMAGES = 3;
 const PRESENTATION_MIME_TYPES = {
   pdf: "application/pdf",
   ppt: "application/vnd.ms-powerpoint",
@@ -313,9 +312,11 @@ function validatePresentationUrl(value) {
 function mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset, presentationAsset) {
   return (videoAsset?.size || 0)
     + (worksheetAsset?.size || 0)
-    + imageAssets.reduce((total, asset) => total + asset.size, 0)
+    + imageAssets.reduce((total, asset) => total + (asset?.size || 0), 0)
     + (gameAsset?.size || 0)
-    + (presentationAsset?.size || 0);
+    + (Array.isArray(presentationAsset)
+      ? presentationAsset.reduce((total, item) => total + (item.file?.size || 0), 0)
+      : presentationAsset?.size || 0);
 }
 
 function getStoredAssetSize(asset) {
@@ -338,6 +339,37 @@ function getVideoMimeType(dataUrl) {
   return dataUrl?.match(/^data:(video\/[^;,]+);base64,/i)?.[1] || "video/mp4";
 }
 
+function makeEmptyImageDraft(id = createRecordId()) {
+  return { id, name: "", size: 0, type: "", dataUrl: "", url: "" };
+}
+
+function makeEmptyPresentationDraft(id = createRecordId()) {
+  return { id, url: "", file: null, name: "", mimeType: "" };
+}
+
+function makePresentationDrafts(urls, legacyUrl = "", fileNames = [], mimeTypes = [], legacyName = "", legacyMimeType = "", key = "") {
+  const values = Array.isArray(urls) && urls.length
+    ? urls.filter((url) => typeof url === "string" && url)
+    : legacyUrl ? [legacyUrl] : [];
+  if (!values.length) return [makeEmptyPresentationDraft(`${key || "presentation"}-0`)];
+
+  return values.map((url, index) => {
+    const dataMimeType = url.match(/^data:(application\/[^;,]+);base64,/i)?.[1] || "";
+    const mimeType = mimeTypes[index] || (index === 0 ? legacyMimeType : "") || dataMimeType;
+    const name = fileNames[index] || (index === 0 ? legacyName : "") || "عرض تقديمي";
+    const isDataUrl = url.startsWith("data:");
+    return {
+      id: `${key || "presentation"}-${index}`,
+      url: isDataUrl ? "" : url,
+      file: isDataUrl
+        ? { name, size: getStoredAssetSize({ dataUrl: url }), type: mimeType, dataUrl: url }
+        : null,
+      name,
+      mimeType,
+    };
+  });
+}
+
 function makeMediaDraft(key, savedMedia = {}) {
   const videoValue = savedMedia.videoUrl || "";
   const isVideoDataUrl = videoValue.startsWith("data:video/");
@@ -345,29 +377,21 @@ function makeMediaDraft(key, savedMedia = {}) {
   const worksheetValue = savedMedia.worksheetPdfUrl || "";
   const isWorksheetDataUrl = worksheetValue.startsWith("data:application/pdf;");
   const worksheetUrls = getUrlInputs(savedMedia.worksheetUrls, isWorksheetDataUrl ? "" : worksheetValue);
-  const presentationValue = savedMedia.presentationUrl || "";
-  const presentationMimeType = presentationValue.match(/^data:(application\/[^;,]+);base64,/i)?.[1]
-    || savedMedia.presentationMimeType
-    || "";
-  const isPresentationDataUrl = Boolean(presentationMimeType && presentationValue.startsWith("data:"));
-
   return {
     key,
     externalGameUrls: getUrlInputs(savedMedia.externalGameUrls, savedMedia.externalGameUrl || ""),
     gameFileUrl: savedMedia.gameFileUrl || "",
     gameFileName: savedMedia.gameFileName || "",
     gameFile: null,
-    presentationUrl: isPresentationDataUrl ? "" : presentationValue,
-    presentationFile: isPresentationDataUrl
-      ? {
-        name: savedMedia.presentationFileName || "presentation",
-        size: getStoredAssetSize({ dataUrl: presentationValue }),
-        type: presentationMimeType,
-        dataUrl: presentationValue,
-      }
-      : null,
-    presentationFileName: savedMedia.presentationFileName || "",
-    presentationMimeType,
+    presentations: makePresentationDrafts(
+      savedMedia.presentationUrls,
+      savedMedia.presentationUrl || "",
+      savedMedia.presentationFileNames || [],
+      savedMedia.presentationMimeTypes || [],
+      savedMedia.presentationFileName || "",
+      savedMedia.presentationMimeType || "",
+      `${key}-presentation`,
+    ),
     videoUrls,
     videoFile: isVideoDataUrl
       ? {
@@ -386,11 +410,14 @@ function makeMediaDraft(key, savedMedia = {}) {
         dataUrl: worksheetValue,
       }
       : null,
-    images: (savedMedia.imageUrls || []).map((url, index) => ({
-      name: `صورة ${index + 1}`,
-      size: url.startsWith("data:") ? getStoredAssetSize({ dataUrl: url }) : 0,
-      ...(url.startsWith("data:") ? { dataUrl: url } : { url }),
-    })),
+    images: (savedMedia.imageUrls || []).length
+      ? savedMedia.imageUrls.map((url, index) => ({
+        id: `${key}-image-${index}`,
+        name: `صورة ${index + 1}`,
+        size: url.startsWith("data:") ? getStoredAssetSize({ dataUrl: url }) : 0,
+        ...(url.startsWith("data:") ? { dataUrl: url } : { url }),
+      }))
+      : [makeEmptyImageDraft(`${key}-image-new`)],
   };
 }
 
@@ -404,14 +431,10 @@ export default function AdminDashboard() {
   const formRef = useRef(null);
   const videoInputRef = useRef(null);
   const worksheetInputRef = useRef(null);
-  const imagesInputRef = useRef(null);
   const gameInputRef = useRef(null);
-  const presentationInputRef = useRef(null);
   const attachedVideoInputRef = useRef(null);
   const attachedWorksheetInputRef = useRef(null);
-  const attachedImagesInputRef = useRef(null);
   const attachedGameInputRef = useRef(null);
-  const attachedPresentationInputRef = useRef(null);
   const [grade, setGrade] = useState(1);
   const [subject, setSubject] = useState("math");
   const [title, setTitle] = useState("");
@@ -420,14 +443,11 @@ export default function AdminDashboard() {
   const [worksheetUrls, setWorksheetUrls] = useState([""]);
   const [videoAsset, setVideoAsset] = useState(null);
   const [worksheetAsset, setWorksheetAsset] = useState(null);
-  const [imageAssets, setImageAssets] = useState([]);
+  const [imageAssets, setImageAssets] = useState(() => [makeEmptyImageDraft("new-image-0")]);
   const [gameAsset, setGameAsset] = useState(null);
   const [gameFileUrl, setGameFileUrl] = useState("");
   const [gameFileName, setGameFileName] = useState("");
-  const [presentationUrl, setPresentationUrl] = useState("");
-  const [presentationAsset, setPresentationAsset] = useState(null);
-  const [presentationFileName, setPresentationFileName] = useState("");
-  const [presentationMimeType, setPresentationMimeType] = useState("");
+  const [presentationItems, setPresentationItems] = useState(() => [makeEmptyPresentationDraft("new-presentation-0")]);
   const [gameType, setGameType] = useState("counting");
   const [externalGameUrls, setExternalGameUrls] = useState([""]);
   const [gamePrompt, setGamePrompt] = useState("");
@@ -487,10 +507,7 @@ export default function AdminDashboard() {
     gameFile: attachedGameFile,
     gameFileUrl: attachedGameFileUrl,
     gameFileName: attachedGameFileName,
-    presentationUrl: attachedPresentationUrl,
-    presentationFile: attachedPresentationFile,
-    presentationFileName: attachedPresentationFileName,
-    presentationMimeType: attachedPresentationMimeType,
+    presentations: attachedPresentations,
     videoUrls: attachedVideoUrls,
     videoFile: attachedVideoFile,
     worksheetUrls: attachedWorksheetUrls,
@@ -514,9 +531,7 @@ export default function AdminDashboard() {
   function clearAttachedFileInputs() {
     if (attachedVideoInputRef.current) attachedVideoInputRef.current.value = "";
     if (attachedWorksheetInputRef.current) attachedWorksheetInputRef.current.value = "";
-    if (attachedImagesInputRef.current) attachedImagesInputRef.current.value = "";
     if (attachedGameInputRef.current) attachedGameInputRef.current.value = "";
-    if (attachedPresentationInputRef.current) attachedPresentationInputRef.current.value = "";
   }
 
   useEffect(() => {
@@ -533,7 +548,7 @@ export default function AdminDashboard() {
       return;
     }
     if (file.size > MAX_FILE_BYTES
-      || mediaSize(null, attachedWorksheetFile, attachedImages, attachedGameFile, attachedPresentationFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
+      || mediaSize(null, attachedWorksheetFile, attachedImages, attachedGameFile, attachedPresentations) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setMediaFeedback({ type: "error", text: "اختر فيديو أصغر من 1MB، ومجموع الملفات لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -565,7 +580,7 @@ export default function AdminDashboard() {
       return;
     }
     if (file.size > MAX_FILE_BYTES
-      || mediaSize(attachedVideoFile, null, attachedImages, attachedGameFile, attachedPresentationFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
+      || mediaSize(attachedVideoFile, null, attachedImages, attachedGameFile, attachedPresentations) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setMediaFeedback({ type: "error", text: "اختر ملف PDF أصغر من 1MB، ومجموع الملفات لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -587,38 +602,37 @@ export default function AdminDashboard() {
     }
   }
 
-  async function handleAttachedImageFiles(event) {
-    const files = [...(event.target.files || [])];
-    if (!files.length) return;
+  async function handleAttachedImageFile(event, index) {
+    const file = event.target.files?.[0];
+    if (!file) return;
     setMediaFeedback(null);
-    if (attachedImages.length + files.length > MAX_IMAGES) {
-      setMediaFeedback({ type: "error", text: `يمكن إرفاق ${MAX_IMAGES} صور كحد أقصى للدرس.` });
-      event.target.value = "";
-      return;
-    }
     const acceptedImageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-    if (files.some((file) => !acceptedImageTypes.includes(file.type))) {
+    if (!acceptedImageTypes.includes(file.type)) {
       setMediaFeedback({ type: "error", text: "استخدم صور PNG أو JPEG أو WebP أو GIF." });
       event.target.value = "";
       return;
     }
-    if (files.some((file) => file.size > MAX_FILE_BYTES)
-      || mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile, attachedPresentationFile)
-        + files.reduce((total, file) => total + file.size, 0) > MAX_LESSON_ASSETS_BYTES) {
+    const otherImages = attachedImages.filter((_, imageIndex) => imageIndex !== index);
+    if (file.size > MAX_FILE_BYTES
+      || mediaSize(attachedVideoFile, attachedWorksheetFile, otherImages, attachedGameFile, attachedPresentations) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setMediaFeedback({ type: "error", text: "كل ملف يجب أن يكون أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
     }
     setIsReadingFiles(true);
     try {
-      const newImages = await Promise.all(files.map(async (file) => ({
+      const image = {
+        id: attachedImages[index]?.id || createRecordId(),
         name: file.name,
         size: file.size,
+        type: file.type,
         dataUrl: await readFileAsDataUrl(file),
-      })));
-      updateAttachmentDraft((current) => ({ images: [...current.images, ...newImages] }));
+      };
+      updateAttachmentDraft((current) => ({
+        images: current.images.map((item, imageIndex) => imageIndex === index ? image : item),
+      }));
     } catch (readError) {
-      setMediaFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة الصور." });
+      setMediaFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة الصورة." });
     } finally {
       setIsReadingFiles(false);
     }
@@ -628,7 +642,7 @@ export default function AdminDashboard() {
     const file = event.target.files?.[0];
     if (!file) return;
     setMediaFeedback(null);
-    if (mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, undefined, attachedPresentationFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    if (mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, undefined, attachedPresentations) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setMediaFeedback({ type: "error", text: "يجب أن يكون ملف اللعبة أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -659,11 +673,12 @@ export default function AdminDashboard() {
     if (attachedGameInputRef.current) attachedGameInputRef.current.value = "";
   }
 
-  async function handleAttachedPresentationFile(event) {
+  async function handleAttachedPresentationFile(event, index) {
     const file = event.target.files?.[0];
     if (!file) return;
     setMediaFeedback(null);
-    if (mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    const otherPresentations = attachedPresentations.filter((_, itemIndex) => itemIndex !== index);
+    if (mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile, otherPresentations) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setMediaFeedback({ type: "error", text: "يجب أن يكون ملف العرض أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -671,12 +686,11 @@ export default function AdminDashboard() {
     setIsReadingFiles(true);
     try {
       const presentationFile = await readPresentationAsset(file);
-      updateAttachmentDraft({
-        presentationFile,
-        presentationUrl: "",
-        presentationFileName: presentationFile.name,
-        presentationMimeType: presentationFile.type,
-      });
+      updateAttachmentDraft((current) => ({
+        presentations: current.presentations.map((item, itemIndex) => itemIndex === index
+          ? { ...item, url: "", file: presentationFile, name: presentationFile.name, mimeType: presentationFile.type }
+          : item),
+      }));
     } catch (readError) {
       setMediaFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة ملف العرض." });
       event.target.value = "";
@@ -688,6 +702,12 @@ export default function AdminDashboard() {
   function removeAttachedImage(index) {
     updateAttachmentDraft((current) => ({
       images: current.images.filter((_, imageIndex) => imageIndex !== index),
+    }));
+  }
+
+  function removeAttachedPresentation(index) {
+    updateAttachmentDraft((current) => ({
+      presentations: current.presentations.filter((_, itemIndex) => itemIndex !== index),
     }));
   }
 
@@ -720,33 +740,54 @@ export default function AdminDashboard() {
           ? await uploadLessonAsset(mediaKey, attachedGameFile.name, attachedGameFile.dataUrl)
           : attachedGameFile.dataUrl)
         : validateGameFileUrl(attachedGameFileUrl);
-      const presentationUrl = attachedPresentationFile
-        ? (isSupabaseConfigured
-          ? await uploadLessonAsset(mediaKey, attachedPresentationFile.name, attachedPresentationFile.dataUrl)
-          : attachedPresentationFile.dataUrl)
-        : validatePresentationUrl(attachedPresentationUrl);
+      const savedPresentations = await Promise.all(attachedPresentations
+        .filter((item) => item.file?.dataUrl || item.url)
+        .map(async (item) => ({
+          url: item.file
+            ? (isSupabaseConfigured
+              ? await uploadLessonAsset(mediaKey, item.file.name, item.file.dataUrl)
+              : item.file.dataUrl)
+            : validatePresentationUrl(item.url),
+          name: item.file?.name || item.name || "",
+          mimeType: item.file?.type || item.mimeType || "",
+        })));
+      const savedImages = await Promise.all(attachedImages
+        .filter((image) => image.dataUrl || image.url)
+        .map(async (image) => {
+          const url = isSupabaseConfigured && image.dataUrl
+            ? await uploadLessonAsset(mediaKey, image.name, image.dataUrl)
+            : image.dataUrl || image.url;
+          return {
+            ...image,
+            ...(isSupabaseConfigured && image.dataUrl ? { dataUrl: "", size: 0 } : {}),
+            url,
+          };
+        }));
+      const presentationUrls = savedPresentations.map((item) => item.url);
+      const presentationUrl = presentationUrls[0] || "";
+      const presentationFileNames = savedPresentations.map((item) => item.name);
+      const presentationMimeTypes = savedPresentations.map((item) => item.mimeType);
       const mediaEntry = {
         externalGameUrls,
         externalGameUrl,
         gameFileUrl,
         gameFileName: attachedGameFile?.name || attachedGameFileName,
+        imageUrls: savedImages.map((image) => image.url),
+        presentationUrls,
         presentationUrl,
-        presentationFileName: attachedPresentationFile?.name || attachedPresentationFileName,
-        presentationMimeType: attachedPresentationFile?.type || attachedPresentationMimeType,
+        presentationFileNames,
+        presentationFileName: presentationFileNames[0] || "",
+        presentationMimeTypes,
+        presentationMimeType: presentationMimeTypes[0] || "",
         videoUrls,
         videoUrl,
         worksheetUrls,
         worksheetPdfUrl,
-        imageUrls: await Promise.all(attachedImages.map((image) => (
-          isSupabaseConfigured && image.dataUrl
-            ? uploadLessonAsset(mediaKey, image.name, image.dataUrl)
-            : image.dataUrl || image.url
-        ))),
       };
 
       const hasMedia = externalGameUrls.length
         || gameFileUrl
-        || presentationUrl
+        || presentationUrls.length
         || videoUrls.length
         || worksheetUrls.length
         || uploadedVideoUrl
@@ -757,13 +798,15 @@ export default function AdminDashboard() {
         gameFile: null,
         gameFileUrl,
         gameFileName: attachedGameFile?.name || attachedGameFileName,
-        presentationFile: null,
-        presentationUrl,
-        presentationFileName: attachedPresentationFile?.name || attachedPresentationFileName,
-        presentationMimeType: attachedPresentationFile?.type || attachedPresentationMimeType,
+        images: savedImages,
+        ...(isSupabaseConfigured ? {
+          presentations: savedPresentations.map((item, index) => ({
+            ...makeEmptyPresentationDraft(`${mediaKey}-presentation-${index}`),
+            ...item,
+          })),
+        } : {}),
       });
       if (attachedGameInputRef.current) attachedGameInputRef.current.value = "";
-      if (attachedPresentationInputRef.current) attachedPresentationInputRef.current.value = "";
       setMediaFeedback({
         type: "success",
         text: `تم حفظ الوسائط ${isSupabaseConfigured ? "في Supabase" : "محلياً"} لدرس «${selectedMediaLesson.title}».`,
@@ -785,7 +828,7 @@ export default function AdminDashboard() {
       event.target.value = "";
       return;
     }
-    if (file.size > MAX_FILE_BYTES || mediaSize(null, worksheetAsset, imageAssets, gameAsset, presentationAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    if (file.size > MAX_FILE_BYTES || mediaSize(null, worksheetAsset, imageAssets, gameAsset, presentationItems) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setFeedback({ type: "error", text: "الملفات المحلية محدودة الحجم؛ اختر فيديو أصغر من 1MB أو استخدم رابط فيديو." });
       event.target.value = "";
       return;
@@ -809,7 +852,7 @@ export default function AdminDashboard() {
       event.target.value = "";
       return;
     }
-    if (file.size > MAX_FILE_BYTES || mediaSize(videoAsset, null, imageAssets, gameAsset, presentationAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    if (file.size > MAX_FILE_BYTES || mediaSize(videoAsset, null, imageAssets, gameAsset, presentationItems) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setFeedback({ type: "error", text: "الملفات المحلية محدودة الحجم؛ اختر ملف PDF أصغر من 1MB." });
       event.target.value = "";
       return;
@@ -824,38 +867,35 @@ export default function AdminDashboard() {
     }
   }
 
-  async function handleImageFiles(event) {
-    const files = [...(event.target.files || [])];
-    if (!files.length) return;
+  async function handleImageFile(event, index) {
+    const file = event.target.files?.[0];
+    if (!file) return;
     setFeedback(null);
-    if (files.length > MAX_IMAGES) {
-      setFeedback({ type: "error", text: `يمكن إرفاق ${MAX_IMAGES} صور كحد أقصى للدرس.` });
-      event.target.value = "";
-      return;
-    }
     const acceptedImageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-    if (files.some((file) => !acceptedImageTypes.includes(file.type))) {
+    if (!acceptedImageTypes.includes(file.type)) {
       setFeedback({ type: "error", text: "استخدم صور PNG أو JPEG أو WebP أو GIF." });
       event.target.value = "";
       return;
     }
-    if (files.some((file) => file.size > MAX_FILE_BYTES)
-      || mediaSize(videoAsset, worksheetAsset, [], gameAsset, presentationAsset) + files.reduce((total, file) => total + file.size, 0) > MAX_LESSON_ASSETS_BYTES) {
+    const otherImages = imageAssets.filter((_, imageIndex) => imageIndex !== index);
+    if (file.size > MAX_FILE_BYTES
+      || mediaSize(videoAsset, worksheetAsset, otherImages, gameAsset, presentationItems) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setFeedback({ type: "error", text: "كل ملف يجب أن يكون أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
     }
     setIsReadingFiles(true);
     try {
-      const assets = await Promise.all(files.map(async (file) => ({
+      const asset = {
+        id: imageAssets[index]?.id || createRecordId(),
         name: file.name,
         size: file.size,
         type: file.type,
         dataUrl: await readFileAsDataUrl(file),
-      })));
-      setImageAssets(assets);
+      };
+      setImageAssets((current) => current.map((image, imageIndex) => imageIndex === index ? asset : image));
     } catch (readError) {
-      setFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة الصور." });
+      setFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة الصورة." });
     } finally {
       setIsReadingFiles(false);
     }
@@ -865,7 +905,7 @@ export default function AdminDashboard() {
     const file = event.target.files?.[0];
     if (!file) return;
     setFeedback(null);
-    if (mediaSize(videoAsset, worksheetAsset, imageAssets, undefined, presentationAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    if (mediaSize(videoAsset, worksheetAsset, imageAssets, undefined, presentationItems) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setFeedback({ type: "error", text: "يجب أن يكون ملف اللعبة أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -892,11 +932,12 @@ export default function AdminDashboard() {
     if (gameInputRef.current) gameInputRef.current.value = "";
   }
 
-  async function handlePresentationFile(event) {
+  async function handlePresentationFile(event, index) {
     const file = event.target.files?.[0];
     if (!file) return;
     setFeedback(null);
-    if (mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    const otherPresentations = presentationItems.filter((_, itemIndex) => itemIndex !== index);
+    if (mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset, otherPresentations) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setFeedback({ type: "error", text: "يجب أن يكون ملف العرض أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -904,10 +945,9 @@ export default function AdminDashboard() {
     setIsReadingFiles(true);
     try {
       const selectedPresentation = await readPresentationAsset(file);
-      setPresentationAsset(selectedPresentation);
-      setPresentationUrl("");
-      setPresentationFileName(selectedPresentation.name);
-      setPresentationMimeType(selectedPresentation.type);
+      setPresentationItems((current) => current.map((item, itemIndex) => itemIndex === index
+        ? { ...item, url: "", file: selectedPresentation, name: selectedPresentation.name, mimeType: selectedPresentation.type }
+        : item));
     } catch (readError) {
       setFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة ملف العرض." });
       event.target.value = "";
@@ -924,14 +964,11 @@ export default function AdminDashboard() {
     setWorksheetUrls([""]);
     setVideoAsset(null);
     setWorksheetAsset(null);
-    setImageAssets([]);
+    setImageAssets([makeEmptyImageDraft()]);
     setGameAsset(null);
     setGameFileUrl("");
     setGameFileName("");
-    setPresentationUrl("");
-    setPresentationAsset(null);
-    setPresentationFileName("");
-    setPresentationMimeType("");
+    setPresentationItems([makeEmptyPresentationDraft()]);
     setGameType("counting");
     setExternalGameUrls([""]);
     setGamePrompt("");
@@ -947,9 +984,7 @@ export default function AdminDashboard() {
     setStoryCorrect("first");
     if (videoInputRef.current) videoInputRef.current.value = "";
     if (worksheetInputRef.current) worksheetInputRef.current.value = "";
-    if (imagesInputRef.current) imagesInputRef.current.value = "";
     if (gameInputRef.current) gameInputRef.current.value = "";
-    if (presentationInputRef.current) presentationInputRef.current.value = "";
   }
 
   function startEditing(lesson) {
@@ -978,32 +1013,27 @@ export default function AdminDashboard() {
         dataUrl: lesson.worksheet.dataUrl,
       }
       : null);
-    setImageAssets((lesson.images || []).map((image) => ({
+    const savedImages = (lesson.images || []).map((image, index) => ({
+      id: `${lesson.id}-image-${index}`,
       name: image.name || "image",
       size: getStoredAssetSize(image),
-      type: "image/png",
+      type: image.mimeType || "image/png",
       dataUrl: image.dataUrl,
       url: image.url,
-    })));
+    }));
+    setImageAssets(savedImages.length ? savedImages : [makeEmptyImageDraft(`${lesson.id}-image-new`)]);
     setGameAsset(null);
     setGameFileUrl(lesson.gameFileUrl || "");
     setGameFileName(lesson.gameFileName || "");
-    const savedPresentationUrl = lesson.presentationUrl || "";
-    const savedPresentationMimeType = lesson.presentationMimeType
-      || savedPresentationUrl.match(/^data:(application\/[^;,]+);base64,/i)?.[1]
-      || "";
-    const isSavedPresentation = savedPresentationUrl.startsWith("data:");
-    setPresentationAsset(isSavedPresentation
-      ? {
-        name: lesson.presentationFileName || "presentation",
-        size: getStoredAssetSize({ dataUrl: savedPresentationUrl }),
-        type: savedPresentationMimeType,
-        dataUrl: savedPresentationUrl,
-      }
-      : null);
-    setPresentationUrl(isSavedPresentation ? "" : savedPresentationUrl);
-    setPresentationFileName(lesson.presentationFileName || "");
-    setPresentationMimeType(savedPresentationMimeType);
+    setPresentationItems(makePresentationDrafts(
+      lesson.presentationUrls,
+      lesson.presentationUrl || "",
+      lesson.presentationFileNames || [],
+      lesson.presentationMimeTypes || [],
+      lesson.presentationFileName || "",
+      lesson.presentationMimeType || "",
+      `${lesson.id}-presentation`,
+    ));
     setGameType(lesson.gameType);
     setExternalGameUrls(getUrlInputs(lesson.externalGameUrls, lesson.externalGameUrl || ""));
     setGamePrompt(game.prompt || "");
@@ -1064,21 +1094,34 @@ export default function AdminDashboard() {
       const uploadedGameFileUrl = gameAsset && isSupabaseConfigured
         ? await uploadLessonAsset(id, gameAsset.name, gameAsset.dataUrl)
         : gameAsset?.dataUrl || validateGameFileUrl(gameFileUrl);
-      const uploadedPresentationUrl = presentationAsset && isSupabaseConfigured
-        ? await uploadLessonAsset(id, presentationAsset.name, presentationAsset.dataUrl)
-        : presentationAsset?.dataUrl || validatePresentationUrl(presentationUrl);
+      const savedPresentations = await Promise.all(presentationItems
+        .filter((item) => item.file?.dataUrl || item.url)
+        .map(async (item) => ({
+          url: item.file
+            ? (isSupabaseConfigured
+              ? await uploadLessonAsset(id, item.file.name, item.file.dataUrl)
+              : item.file.dataUrl)
+            : validatePresentationUrl(item.url),
+          name: item.file?.name || item.name || "",
+          mimeType: item.file?.type || item.mimeType || "",
+        })));
+      const presentationUrls = savedPresentations.map((item) => item.url);
+      const presentationFileNames = savedPresentations.map((item) => item.name);
+      const presentationMimeTypes = savedPresentations.map((item) => item.mimeType);
       const uploadedVideoUrl = videoAsset && isSupabaseConfigured
         ? await uploadLessonAsset(id, videoAsset.name, videoAsset.dataUrl)
         : "";
       const uploadedWorksheetUrl = worksheetAsset && isSupabaseConfigured
         ? await uploadLessonAsset(id, worksheetAsset.name, worksheetAsset.dataUrl)
         : "";
-      const uploadedImages = await Promise.all(imageAssets.map(async (image) => ({
+      const uploadedImages = await Promise.all(imageAssets
+        .filter((image) => image.dataUrl || image.url)
+        .map(async (image) => ({
         ...image,
         url: image.dataUrl && isSupabaseConfigured
           ? await uploadLessonAsset(id, image.name, image.dataUrl)
           : image.url,
-      })));
+        })));
       const lesson = {
         id,
         grade: Number(grade),
@@ -1119,15 +1162,19 @@ export default function AdminDashboard() {
           size,
           ...(isSupabaseConfigured && dataUrl ? { url } : { dataUrl, url }),
         })),
+        imageUrls: uploadedImages.map((image) => image.url || image.dataUrl),
         externalGameUrl: externalGameHref,
         externalGameUrls: externalGameHrefs,
         videoUrls: videoHrefs,
         worksheetUrls: worksheetHrefs,
         gameFileUrl: uploadedGameFileUrl,
         gameFileName: gameAsset?.name || gameFileName,
-        presentationUrl: uploadedPresentationUrl,
-        presentationFileName: presentationAsset?.name || presentationFileName,
-        presentationMimeType: presentationAsset?.type || presentationMimeType,
+        presentationUrls,
+        presentationUrl: presentationUrls[0] || "",
+        presentationFileNames,
+        presentationFileName: presentationFileNames[0] || "",
+        presentationMimeTypes,
+        presentationMimeType: presentationMimeTypes[0] || "",
         gameType,
         game,
         assessment: [],
@@ -1163,8 +1210,8 @@ export default function AdminDashboard() {
     }
   }
 
-  const selectedAssetSize = mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset, presentationAsset);
-  const selectedAttachmentSize = mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile, attachedPresentationFile);
+  const selectedAssetSize = mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset, presentationItems);
+  const selectedAttachmentSize = mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile, attachedPresentations);
 
   return (
     <main className="admin-shell" dir="rtl">
@@ -1297,39 +1344,57 @@ export default function AdminDashboard() {
                 <small>اللعبة المرتبطة: {attachedGameFile?.name || attachedGameFileName || "لعبة HTML"}</small>
               )}
             </label>
-            <label className="admin-field-wide">
-              رابط عرض تقديمي HTTPS (PDF أو PowerPoint)
-              <input
-                type="url"
-                value={attachedPresentationUrl}
-                onChange={(event) => {
-                  const nextUrl = event.target.value;
-                  updateAttachmentDraft({
-                    presentationUrl: nextUrl,
-                    ...(nextUrl ? {
-                      presentationFile: null,
-                      presentationFileName: "",
-                      presentationMimeType: "",
-                    } : {}),
-                  });
-                  if (nextUrl && attachedPresentationInputRef.current) {
-                    attachedPresentationInputRef.current.value = "";
-                  }
-                }}
-                placeholder="https://example.com/presentation.pdf"
-              />
-              {attachedPresentationFile && <small>عرض مرتبط: {attachedPresentationFile.name}</small>}
-            </label>
-            <label>
-              أو ارفع PDF أو PowerPoint (حتى 1MB)
-              <input
-                ref={attachedPresentationInputRef}
-                type="file"
-                accept=".pdf,.ppt,.pptx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
-                onChange={handleAttachedPresentationFile}
-                disabled={isReadingFiles}
-              />
-            </label>
+            <div className="admin-field-wide admin-media-list">
+              <span>العروض التقديمية (PDF أو PowerPoint)</span>
+              {attachedPresentations.map((item, index) => (
+                <div className="admin-media-row" key={item.id}>
+                  <label>
+                    رابط العرض {index + 1} (HTTPS)
+                    <input
+                      type="url"
+                      value={item.url}
+                      onChange={(event) => {
+                        const url = event.target.value;
+                        updateAttachmentDraft((current) => ({
+                          presentations: current.presentations.map((presentation, itemIndex) => itemIndex === index
+                            ? { ...presentation, url, file: null, name: "", mimeType: "" }
+                            : presentation),
+                        }));
+                      }}
+                      placeholder="https://example.com/presentation.pdf"
+                    />
+                  </label>
+                  <label>
+                    أو ارفع PDF أو PowerPoint (حتى 1MB)
+                    <input
+                      key={`${item.id}-${item.file?.name || "empty"}`}
+                      type="file"
+                      accept=".pdf,.ppt,.pptx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                      onChange={(event) => handleAttachedPresentationFile(event, index)}
+                      disabled={isReadingFiles}
+                    />
+                    {item.file && <small>جاهز: {item.file.name}</small>}
+                    {!item.file && item.url && <small>مرتبط: {item.name || "عرض تقديمي"}</small>}
+                  </label>
+                  <button
+                    type="button"
+                    className="admin-delete-button"
+                    onClick={() => removeAttachedPresentation(index)}
+                  >
+                    حذف العرض
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                className="secondary-button admin-add-link"
+                onClick={() => updateAttachmentDraft((current) => ({
+                  presentations: [...current.presentations, makeEmptyPresentationDraft()],
+                }))}
+              >
+                إضافة عرض تقديمي آخر
+              </button>
+            </div>
             <MultipleUrlField
               label="روابط الفيديو HTTPS أو YouTube"
               values={attachedVideoUrls}
@@ -1362,28 +1427,36 @@ export default function AdminDashboard() {
               />
               {attachedWorksheetFile && <small>ملف مرتبط: {attachedWorksheetFile.name}</small>}
             </label>
-            <label className="admin-field-wide">
-              صور الدرس (حتى {MAX_IMAGES} صور)
-              <input
-                ref={attachedImagesInputRef}
-                type="file"
-                accept="image/png,image/jpeg,image/webp,image/gif"
-                multiple
-                onChange={handleAttachedImageFiles}
-              />
-            </label>
-          </div>
-
-          {attachedImages.length > 0 && (
-            <ul className="admin-attached-images">
+            <div className="admin-field-wide admin-media-list">
+              <span>صور الدرس</span>
               {attachedImages.map((image, index) => (
-                <li key={`${image.name}-${index}`}>
-                  <span>{image.name}</span>
-                  <button type="button" className="admin-delete-button" onClick={() => removeAttachedImage(index)}>إزالة</button>
-                </li>
+                <div className="admin-image-row" key={image.id}>
+                  <label>
+                    صورة {index + 1} (حتى 1MB)
+                    <input
+                      key={`${image.id}-${image.name || "empty"}`}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                      onChange={(event) => handleAttachedImageFile(event, index)}
+                      disabled={isReadingFiles}
+                    />
+                    {image.name && <small>{image.name}</small>}
+                    {!image.name && image.url && <small>صورة مرفقة</small>}
+                  </label>
+                  <button type="button" className="admin-delete-button" onClick={() => removeAttachedImage(index)}>حذف الصورة</button>
+                </div>
               ))}
-            </ul>
-          )}
+              <button
+                type="button"
+                className="secondary-button admin-add-link"
+                onClick={() => updateAttachmentDraft((current) => ({
+                  images: [...current.images, makeEmptyImageDraft()],
+                }))}
+              >
+                إضافة صورة أخرى
+              </button>
+            </div>
+          </div>
 
           {(attachedVideoFile || attachedVideoUrls.some(Boolean)) && (
             <button
@@ -1430,24 +1503,6 @@ export default function AdminDashboard() {
               إزالة لعبة HTML المرتبطة
             </button>
           )}
-          {(attachedPresentationFile || attachedPresentationUrl) && (
-            <button
-              type="button"
-              className="admin-delete-button admin-clear-attachment"
-              onClick={() => {
-                updateAttachmentDraft({
-                  presentationFile: null,
-                  presentationUrl: "",
-                  presentationFileName: "",
-                  presentationMimeType: "",
-                });
-                if (attachedPresentationInputRef.current) attachedPresentationInputRef.current.value = "";
-              }}
-            >
-              إزالة العرض التقديمي المرتبط
-            </button>
-          )}
-
           <p className="admin-file-meter">حجم الملفات المرتبطة: {formatSize(selectedAttachmentSize)} من {formatSize(MAX_LESSON_ASSETS_BYTES)}</p>
           <button type="submit" className="primary-button admin-submit" disabled={!selectedMediaLesson || isReadingFiles || !mediaStorageLoaded || Boolean(mediaStorageError)}>
             حفظ وسائط الدرس المحدد
@@ -1514,11 +1569,39 @@ export default function AdminDashboard() {
               <input ref={worksheetInputRef} type="file" accept="application/pdf,.pdf" onChange={handleWorksheetFile} />
               {worksheetAsset && <small>جاهز: {worksheetAsset.name}</small>}
             </label>
-            <label className="admin-field-wide">
-              صور الدرس (حتى {MAX_IMAGES} صور)
-              <input ref={imagesInputRef} type="file" accept="image/*" multiple onChange={handleImageFiles} />
-              {imageAssets.length > 0 && <small>{imageAssets.length} صور · {formatSize(imageAssets.reduce((total, image) => total + image.size, 0))}</small>}
-            </label>
+            <div className="admin-field-wide admin-media-list">
+              <span>صور الدرس</span>
+              {imageAssets.map((image, index) => (
+                <div className="admin-image-row" key={image.id}>
+                  <label>
+                    صورة {index + 1} (حتى 1MB)
+                    <input
+                      key={`${image.id}-${image.name || "empty"}`}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                      onChange={(event) => handleImageFile(event, index)}
+                      disabled={isReadingFiles}
+                    />
+                    {image.name && <small>{image.name}</small>}
+                    {!image.name && image.url && <small>صورة مرفقة</small>}
+                  </label>
+                  <button
+                    type="button"
+                    className="admin-delete-button"
+                    onClick={() => setImageAssets((current) => current.filter((_, imageIndex) => imageIndex !== index))}
+                  >
+                    حذف الصورة
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                className="secondary-button admin-add-link"
+                onClick={() => setImageAssets((current) => [...current, makeEmptyImageDraft()])}
+              >
+                إضافة صورة أخرى
+              </button>
+            </div>
             <label className="admin-field-wide">
               اختيار لعبة HTML مرفوعة
               <select
@@ -1559,51 +1642,53 @@ export default function AdminDashboard() {
                 إزالة لعبة HTML
               </button>
             )}
-            <label className="admin-field-wide">
-              رابط عرض تقديمي HTTPS (PDF أو PowerPoint)
-              <input
-                type="url"
-                value={presentationUrl}
-                onChange={(event) => {
-                  setPresentationUrl(event.target.value);
-                  if (event.target.value) {
-                    setPresentationAsset(null);
-                    setPresentationFileName("");
-                    setPresentationMimeType("");
-                    if (presentationInputRef.current) presentationInputRef.current.value = "";
-                  }
-                }}
-                placeholder="https://example.com/presentation.pdf"
-              />
-            </label>
-            <label>
-              أو ارفع PDF أو PowerPoint (حتى 1MB)
-              <input
-                ref={presentationInputRef}
-                type="file"
-                accept=".pdf,.ppt,.pptx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
-                onChange={handlePresentationFile}
-                disabled={isReadingFiles}
-              />
-              {(presentationAsset || presentationUrl) && (
-                <small>العرض المرتبط: {presentationAsset?.name || presentationFileName || "عرض تقديمي"}</small>
-              )}
-            </label>
-            {(presentationAsset || presentationUrl) && (
+            <div className="admin-field-wide admin-media-list">
+              <span>العروض التقديمية (PDF أو PowerPoint)</span>
+              {presentationItems.map((item, index) => (
+                <div className="admin-media-row" key={item.id}>
+                  <label>
+                    رابط العرض {index + 1} (HTTPS)
+                    <input
+                      type="url"
+                      value={item.url}
+                      onChange={(event) => {
+                        const url = event.target.value;
+                        setPresentationItems((current) => current.map((presentation, itemIndex) => itemIndex === index
+                          ? { ...presentation, url, file: null, name: "", mimeType: "" }
+                          : presentation));
+                      }}
+                      placeholder="https://example.com/presentation.pdf"
+                    />
+                  </label>
+                  <label>
+                    أو ارفع PDF أو PowerPoint (حتى 1MB)
+                    <input
+                      key={`${item.id}-${item.file?.name || "empty"}`}
+                      type="file"
+                      accept=".pdf,.ppt,.pptx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                      onChange={(event) => handlePresentationFile(event, index)}
+                      disabled={isReadingFiles}
+                    />
+                    {item.file && <small>جاهز: {item.file.name}</small>}
+                    {!item.file && item.url && <small>مرتبط: {item.name || "عرض تقديمي"}</small>}
+                  </label>
+                  <button
+                    type="button"
+                    className="admin-delete-button"
+                    onClick={() => setPresentationItems((current) => current.filter((_, itemIndex) => itemIndex !== index))}
+                  >
+                    حذف العرض
+                  </button>
+                </div>
+              ))}
               <button
                 type="button"
-                className="admin-delete-button admin-clear-attachment"
-                onClick={() => {
-                  setPresentationAsset(null);
-                  setPresentationUrl("");
-                  setPresentationFileName("");
-                  setPresentationMimeType("");
-                  if (presentationInputRef.current) presentationInputRef.current.value = "";
-                }}
+                className="secondary-button admin-add-link"
+                onClick={() => setPresentationItems((current) => [...current, makeEmptyPresentationDraft()])}
               >
-                إزالة العرض التقديمي
+                إضافة عرض تقديمي آخر
               </button>
-            )}
+            </div>
           </div>
           <p className="admin-file-meter">حجم الملفات المختارة: {formatSize(selectedAssetSize)} من {formatSize(MAX_LESSON_ASSETS_BYTES)}</p>
         </section>

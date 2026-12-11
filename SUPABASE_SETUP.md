@@ -44,8 +44,10 @@
      external_game_urls text[] not null default '{}',
      video_urls text[] not null default '{}',
      worksheet_urls text[] not null default '{}',
+     image_urls text[] not null default '{}',
      game_file_url text,
      presentation_url text,
+     presentation_urls text[] not null default '{}',
      lesson_data jsonb,
      media jsonb,
      created_at timestamptz not null default now()
@@ -64,10 +66,16 @@
      add column if not exists worksheet_urls text[] not null default '{}';
 
    alter table public.lessons
+     add column if not exists image_urls text[] not null default '{}';
+
+   alter table public.lessons
      add column if not exists game_file_url text;
 
    alter table public.lessons
      add column if not exists presentation_url text;
+
+   alter table public.lessons
+     add column if not exists presentation_urls text[] not null default '{}';
 
    alter table public.lessons enable row level security;
 
@@ -85,7 +93,7 @@
      with check (bucket_id = 'lesson-assets');
    ```
 
-   يحفظ التطبيق الروابط المتعددة في `video_urls` و`worksheet_urls` و`external_game_urls`، مع إبقاء أعمدة الروابط المفردة لتوافق البيانات والإصدارات الأقدم. أما رابط ملف HTML فيحفظ في `game_file_url` ورابط العرض في `presentation_url`. تعمل أوامر `ALTER TABLE` بأمان على الجداول الموجودة مسبقاً. تُعرض ملفات HTML داخل إطار معزول عن الصفحة.
+   يحفظ التطبيق الروابط المتعددة في `video_urls` و`worksheet_urls` و`external_game_urls` و`presentation_urls`، كما يحفظ الصور في `image_urls`. تبقى أعمدة الروابط المفردة لتوافق البيانات والإصدارات الأقدم. أما رابط ملف HTML فيحفظ في `game_file_url`. تعمل أوامر `ALTER TABLE` بأمان على الجداول الموجودة مسبقاً. تُعرض ملفات HTML داخل إطار معزول عن الصفحة.
 
    إذا كان الجدول وسياسات الوصول موجودة مسبقاً، نفّذ هذا التحديث وحده من **SQL Editor** لتجنب إعادة إنشاء السياسات:
 
@@ -103,7 +111,13 @@
      add column if not exists worksheet_urls text[] not null default '{}';
 
    alter table public.lessons
+     add column if not exists image_urls text[] not null default '{}';
+
+   alter table public.lessons
      add column if not exists presentation_url text;
+
+   alter table public.lessons
+     add column if not exists presentation_urls text[] not null default '{}';
    ```
 
    إذا أعدت تشغيل الاستعلام بعد إنشائه بنجاح، قد تظهر رسالة أن السياسات موجودة مسبقاً؛ لا تنشئ نسخاً مكررة منها.
