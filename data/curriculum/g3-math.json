@@ -44,9 +44,9 @@
         {
           "id": "u1-l4",
           "title": "التقريب",
-          "gameType": "rounding_slider",
+          "gameType": "choice",
           "objectives": ["أقرب العدد إلى أقرب عشرة", "أقدر قيمة العدد بالتقريب"],
-          "game": {"title": "مزلقة التقريب", "prompt": "قرّب العدد ٣٤٥٢ إلى أقرب عشرة.", "instruction":"حرّك المنزلق إلى أقرب عشرة.", "min":3400,"max":3500,"step":1,"start":3452,"correct":3450},
+          "game": {"title": "بطاقات التقريب", "prompt": "قرّب العدد ٣٤٥٢ إلى أقرب عشرة، ثم اختر البطاقة الصحيحة.", "options":["٣٤٤٠","٣٤٥٠","٣٤٦٠"],"correct":3450},
           "assessment": [],
           "video": {"title": "التقريب", "type": "placeholder"},
           "worksheet": {"title": "قرّب الأعداد إلى أقرب عشرة", "printable": true}
@@ -91,9 +91,9 @@
         {
           "id": "u2-l3",
           "title": "طرح عددين ضمن ٩٩٩٩ دون استلاف",
-          "gameType": "subtraction_build",
-          "objectives": ["أطرح دون استلاف", "أحدد الفرق على خط الأعداد"],
-          "game": {"title":"رحلة الطرح","prompt":"ابدأ من الصفر وحرّك المؤشر إلى الفرق ٢٤٠٠.","instruction":"المؤشر يمثل ناتج الطرح.","min":0,"max":5000,"start":800,"correct":2400},
+          "gameType": "choice",
+          "objectives": ["أطرح دون استلاف", "أحدد ناتج الطرح"],
+          "game": {"title":"بطاقات ناتج الطرح","prompt":"أوجد ناتج ٤٨٠٠ − ٢٤٠٠، ثم اختر البطاقة الصحيحة.","options":["٢٣٠٠","٢٤٠٠","٢٥٠٠"],"correct":2400},
           "assessment": [],
           "video": {"title": "الطرح دون استلاف", "type": "placeholder"},
           "worksheet": {"title": "اطرح دون استلاف", "printable": true}
@@ -148,9 +148,9 @@
         {
           "id": "u3-l3",
           "title": "مقارنة الأعداد",
-          "gameType": "number_line_race",
-          "objectives": ["أقارن أعداداً من خمس منازل", "أحدد موقع العدد على خط الأعداد"],
-          "game": {"title":"سباق خط الأعداد","prompt":"قدّم العربة إلى العدد ٧٥٠٠٠.","instruction":"اسحب المؤشر على خط الأعداد.","min":0,"max":99999,"step":1,"start":25000,"correct":75000},
+          "gameType": "choice",
+          "objectives": ["أقارن أعداداً من خمس منازل", "أميز العدد المطلوب من بين أعداد قريبة"],
+          "game": {"title":"بطاقات سباق الأعداد","prompt":"اختر العدد ٧٥٠٠٠ من بين البطاقات.","options":["٦٥٠٠٠","٧٥٠٠٠","٨٥٠٠٠"],"correct":75000},
           "assessment": [],
           "video": {"title": "مقارنة الأعداد", "type": "placeholder"},
           "worksheet": {"title": "قارن الأعداد", "printable": true}
@@ -185,9 +185,9 @@
         {
           "id": "u4-l2",
           "title": "الزاوية وأنواعها",
-          "gameType": "angle_rotate",
-          "objectives": ["أتعرف الزاوية", "أحرك ضلعي الزاوية لقياسها"],
-          "game": {"title":"دوّار الزوايا","prompt":"أدر الزاوية حتى تصبح قائمة مقدارها ٩٠ درجة.","instruction":"أدر المؤشر لتغيير فتحة الزاوية.","min":0,"max":180,"start":35,"correct":90},
+          "gameType": "choice",
+          "objectives": ["أتعرف الزاوية", "أميز قياس الزاوية القائمة من الحادة والمنفرجة"],
+          "game": {"title":"بطاقات الزوايا","prompt":"اختر قياس الزاوية القائمة من بين البطاقات.","options":["٤٥","٩٠","١٢٠"],"choiceUnit":"°","correct":90},
           "assessment": [],
           "video": {"title": "الزاوية وأنواعها", "type": "placeholder"},
           "worksheet": {"title": "ارسم أنواع الزوايا", "printable": true}

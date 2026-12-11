@@ -280,12 +280,18 @@ window.LessonGames = (function () {
     }).join("");
   }
 
+  function normalizeChoice(value) {
+    return String(value ?? "").replace(/[٠-٩]/g, function (digit) {
+      return String("٠١٢٣٤٥٦٧٨٩".indexOf(digit));
+    }).trim();
+  }
+
   const interactiveTypes = [
     "build_city", "build_city_large", "place_value_blocks", "expanded_number", "interactive_scale",
     "multiplication_lab", "distribute_candy", "pizza_fraction", "perimeter_fence", "area_grass",
-    "interactive_clock", "compare_numberline", "number_line_race", "rounding_slider", "number_sort",
-    "addition_build", "subtraction_build", "regrouping_build", "operation_match", "line_ray_builder",
-    "angle_rotate", "shape_builder", "triangle_connect", "geometry_review", "pictograph_builder",
+    "interactive_clock", "choice", "number_sort",
+    "addition_build", "regrouping_build", "operation_match", "line_ray_builder",
+    "shape_builder", "triangle_connect", "geometry_review", "pictograph_builder",
     "data_table", "chart_builder"
   ];
 
@@ -302,6 +308,16 @@ window.LessonGames = (function () {
     };
     const pieces = (game.pieces || []).map(function (value) { return piece(value, value); }).join("");
     const targetValue = escapeHtml(game.targetValue || game.target || "");
+    if (type === "choice") {
+      const options = game.options || [];
+      return '<p class="game-prompt">' + prompt + '</p><div class="number-choice-grid" role="group" aria-label="بطاقات الإجابة">' +
+        options.map(function (value) {
+          return '<button type="button" class="number-choice" data-number-choice="' + escapeHtml(value) +
+            '" aria-pressed="false"><span class="number-choice-value">' + escapeHtml(value) +
+            (game.choiceUnit ? '<small class="number-choice-unit">' + escapeHtml(game.choiceUnit) + '</small>' : "") +
+            '</span></button>';
+        }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+    }
     if (type === "expanded_number" || type === "regrouping_build") {
       const expected = game.order || [];
       return '<p class="game-prompt">' + prompt + '</p><p class="game-equation">' + escapeHtml(game.equation || "ابنِ العدد") +
@@ -443,23 +459,6 @@ window.LessonGames = (function () {
         '<line class="clock-hand clock-minute-hand" data-hand="minute" x1="100" y1="100" x2="100" y2="40" transform="rotate(0 100 100)"/>' +
         '<circle class="clock-center" cx="100" cy="100" r="6"/></svg>' +
         '<strong class="clock-digital" data-clock-display>12:00</strong></div><p class="game-hint">اسحب العقربين مباشرة على الساعة.</p><p class="game-feedback" role="status" aria-live="polite"></p>';
-    }
-    if (type === "rounding_slider" || type === "subtraction_build" || type === "regrouping_build" || type === "compare_numberline" || type === "number_line_race" || type === "angle_rotate") {
-      const min = Number(game.min ?? 0), max = Number(game.max ?? 100);
-      const initialValue = Number(game.start ?? min);
-      const markerX = 20 + (max === min ? 0 : (initialValue - min) / (max - min) * 260);
-      return '<p class="game-prompt">' + prompt + '</p><div class="dial-scene"><strong class="dial-value" data-dial-value>' +
-        escapeHtml(game.start ?? min) + '</strong>' + (type === "angle_rotate"
-          ? '<svg class="angle-preview" viewBox="0 0 120 100" role="img" aria-label="زاوية قابلة للتدوير"><path d="M20 78h80" stroke="#A8B5C4" stroke-width="3" stroke-dasharray="5 5"/><g data-angle-preview><path d="M20 78h75M20 78 73 25" stroke="#4A90D9" stroke-width="6" stroke-linecap="round"/><path d="M43 78a23 23 0 0 0-7-17" fill="none" stroke="#C98532" stroke-width="3"/></g></svg>'
-          : '<svg class="dial-visual" viewBox="0 0 300 70" role="img" aria-label="خط أعداد تفاعلي"><line x1="20" y1="35" x2="280" y2="35" stroke="#4A90D9" stroke-width="5" stroke-linecap="round"/>' +
-            Array.from({ length: 11 }, function (_, index) {
-              const x = 20 + index * 26;
-              return '<line x1="' + x + '" y1="26" x2="' + x + '" y2="45" stroke="#52647C" stroke-width="2"/>';
-            }).join("") + '<circle cx="' + markerX + '" cy="35" r="9" fill="#F5B041" stroke="#24324A" stroke-width="2" data-dial-marker/></svg>') +
-        '<input type="range" min="' + min + '" max="' + max + '" step="' + Number(game.step || 1) + '" value="' +
-        Number(game.start ?? min) + '" data-dial-input aria-label="' + prompt + '">' +
-        '<div class="dial-labels"><span>' + min + '</span><span>' + max + '</span></div><p>' + escapeHtml(game.instruction || "حرّك المؤشر إلى الموضع المطلوب.") +
-        '</p><button type="button" class="interactive-check" data-interactive-check>تحقق</button></div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "geometry_review") {
       const shapeSlots = [
@@ -1171,24 +1170,26 @@ window.LessonGames = (function () {
       return;
     }
 
-    if (["rounding_slider", "subtraction_build", "compare_numberline", "number_line_race", "angle_rotate"].includes(type)) {
-      const input = root.querySelector("[data-dial-input]");
-      const output = root.querySelector("[data-dial-value]");
-      const check = root.querySelector("[data-interactive-check]");
-      const expected = Number(game.correct ?? game.targetValue ?? game.target);
-      input.addEventListener("input", function () {
-        output.textContent = input.value;
-        const angle = root.querySelector("[data-angle-preview]");
-        if (angle) angle.setAttribute("transform", "rotate(" + input.value + " 20 78)");
-        const marker = root.querySelector("[data-dial-marker]");
-        if (marker) {
-          const ratio = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min));
-          marker.setAttribute("cx", String(20 + Math.max(0, Math.min(1, ratio)) * 260));
-        }
-      });
-      check.addEventListener("click", function () {
-        const correct = Number(input.value) === expected;
-        showFeedback(correct ? "أحسنت! وصلت إلى القيمة المطلوبة. 🌟" : "ما زال المؤشر بعيداً عن القيمة المطلوبة.", correct);
+    if (type === "choice") {
+      const choices = root.querySelectorAll("[data-number-choice]");
+      choices.forEach(function (button) {
+        button.addEventListener("click", function () {
+          choices.forEach(function (choice) {
+            choice.classList.remove("is-selected", "is-correct", "is-wrong");
+            choice.setAttribute("aria-pressed", "false");
+          });
+          button.classList.add("is-selected");
+          button.setAttribute("aria-pressed", "true");
+          const correct = normalizeChoice(button.dataset.numberChoice) === normalizeChoice(game.correct);
+          if (correct) {
+            button.classList.add("is-correct");
+            choices.forEach(function (choice) { choice.disabled = true; });
+            showFeedback("أحسنت! اخترت الإجابة الصحيحة. 🌟", true);
+          } else {
+            button.classList.add("is-wrong");
+            showFeedback("هذه ليست الإجابة الصحيحة؛ حاول مرة أخرى.", false);
+          }
+        });
       });
       return;
     }

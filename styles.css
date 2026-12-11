@@ -362,12 +362,16 @@ h2 { font-size: 32px; }
 .interactive-clock [data-hand="hour"] { stroke:#24324A; stroke-width:9; }
 .interactive-clock [data-hand="minute"] { stroke:#C0392B; stroke-width:6; }
 .interactive-clock .clock-center { position:static; top:auto; left:auto; width:auto; height:auto; fill:#24324A; }
-.interactive-check { min-height:48px; padding:8px 18px; border:0; border-radius:12px; background:#E8F1D8; font:inherit; font-weight:800; touch-action:manipulation; }
-.dial-scene { display:grid; justify-items:center; gap:10px; padding:12px; border-radius:16px; background:#F1F6FC; }
-.dial-value { color:#4A90D9; font-size:34px; }.dial-scene input { width:100%; accent-color:#4A90D9; touch-action:pan-x; }
-.dial-visual { display:block; width:min(100%,300px); height:auto; }
-.dial-labels { display:flex; justify-content:space-between; width:100%; font-size:13px; }
-.dial-scene>p { margin:0; font-size:13px; }.angle-preview { display:block; width:100px; height:auto; overflow:visible; }
+.number-choice-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; }
+.number-choice { display:grid; place-items:center; min-width:0; min-height:74px; padding:8px 4px; border:2px solid #DCE3E9; border-radius:14px; background:#FFFDF7; color:#24324A; font:inherit; font-size:clamp(17px,5vw,22px); font-weight:800; cursor:pointer; touch-action:manipulation; transition:background 160ms ease,border-color 160ms ease,transform 160ms ease; }
+.number-choice:active { transform:scale(.96); }
+.number-choice:focus-visible { outline:3px solid #4A90D9; outline-offset:2px; }
+.number-choice.is-selected { border-color:#4A90D9; background:#DCEEFF; }
+.number-choice.is-correct { border-color:#6EAA55; background:#E8F1D8; color:#365C21; }
+.number-choice.is-wrong { border-color:#C0392B; background:#FCE9E6; color:#8F2B20; }
+.number-choice:disabled { cursor:default; }
+.number-choice-value { display:flex; align-items:baseline; gap:3px; }
+.number-choice-unit { font-size:.72em; }
 .tile-board { display:grid; gap:10px; padding:10px; border-radius:14px; background:#F3F6E8; }
 .tile-supply,.tile-targets { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
 .tile-target { min-width:60px; min-height:54px; padding:6px; border:2px dashed #6B8E23; border-radius:12px; background:#FFF; font:inherit; font-size:14px; font-weight:800; touch-action:manipulation; }
