@@ -292,7 +292,10 @@ window.LessonGames = (function () {
   function interactiveMarkup(type, game, title, prompt) {
     const piece = function (value, label, icon) {
       return '<button type="button" class="interactive-piece" draggable="true" data-piece="' + escapeHtml(value) +
-        '" aria-label="' + escapeHtml(label || value) + '">' + escapeHtml(icon || value) + '</button>';
+        '" aria-label="' + escapeHtml(label || value) + '"><svg viewBox="0 0 100 52" role="img" aria-label="' +
+        escapeHtml(label || value) + '"><rect x="3" y="3" width="94" height="46" rx="10" fill="#FFF8DC" stroke="#B88340" stroke-width="3"/>' +
+        '<text x="50" y="32" text-anchor="middle" textLength="82" lengthAdjust="spacingAndGlyphs" font-size="18" font-weight="800" fill="#24324A">' +
+        escapeHtml(icon || value) + '</text></svg></button>';
     };
     const cityBuilding = function (place) {
       return '<svg class="city-building-icon" viewBox="0 0 64 72" aria-hidden="true"><path d="M5 67h54V28L32 7 5 28z" fill="#F2C879" stroke="#79562E" stroke-width="3"/><path d="M2 29 32 5l30 24" fill="#C96D4B" stroke="#79562E" stroke-width="3" stroke-linejoin="round"/><rect x="25" y="43" width="14" height="24" rx="2" fill="#8DB5D2"/><rect x="11" y="34" width="9" height="9" fill="#FFF6CE"/><rect x="44" y="34" width="9" height="9" fill="#FFF6CE"/><text x="32" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#24324A">' + escapeHtml(place.key) + '</text></svg>';
@@ -341,7 +344,10 @@ window.LessonGames = (function () {
     if (type === "multiplication_lab") {
       return '<p class="game-prompt">' + prompt + '</p><div class="lab-scene"><div class="lab-bags">' +
         Array.from({ length: Number(game.bags) || 3 }, function (_, index) {
-          return '<button type="button" class="lab-bag" draggable="true" data-lab-bag="' + index + '">🎒<small>' +
+          return '<button type="button" class="lab-bag" draggable="true" data-lab-bag="' + index + '"><svg viewBox="0 0 64 64" role="img" aria-label="كيس به ' +
+            escapeHtml(game.perBag || 10) + ' كرات"><path d="M22 14q10-10 20 0l8 9 5 31H9l5-31z" fill="#C98552" stroke="#79562E" stroke-width="4"/>' +
+            '<path d="M22 16q10 8 20 0m-16-2q2-9 12 0" fill="none" stroke="#79562E" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="23" cy="37" r="4" fill="#F5D46F"/><circle cx="33" cy="42" r="4" fill="#F5D46F"/><circle cx="42" cy="35" r="4" fill="#F5D46F"/></svg><small>' +
             escapeHtml(game.perBag || 10) + ' كرات</small></button>';
         }).join("") + '</div><div class="lab-tube" data-lab-tube><span>🧪</span><strong data-lab-total>٠</strong><small>كرة</small></div></div><p class="game-equation">' +
         escapeHtml(game.bags || 3) + ' × ' + escapeHtml(game.perBag || 10) + ' = <span data-lab-answer>؟</span></p><p class="game-feedback" role="status" aria-live="polite"></p>';
@@ -349,23 +355,33 @@ window.LessonGames = (function () {
     if (type === "distribute_candy") {
       return '<p class="game-prompt">' + prompt + '</p><p class="game-equation">' + escapeHtml(game.total || 12) + ' حلوى ÷ ' +
         escapeHtml(game.groups || 3) + ' أطباق</p><div class="candy-pool">' + Array.from({ length: Number(game.total) || 12 }, function (_, index) {
-          return '<button type="button" class="candy" draggable="true" data-candy="' + index + '">🍬</button>';
+          return '<button type="button" class="candy" draggable="true" data-candy="' + index + '" aria-label="حلوى ' + (index + 1) +
+            '"><svg viewBox="0 0 64 40" role="img" aria-label="قطعة حلوى"><path d="m18 10-13-7 4 14-4 14 13-7m28-14 13-7-4 14 4 14-13-7" fill="#EF9BB0" stroke="#B95270" stroke-width="3" stroke-linejoin="round"/>' +
+            '<rect x="16" y="8" width="32" height="24" rx="10" fill="#F6B7C7" stroke="#B95270" stroke-width="3"/></svg></button>';
         }).join("") + '</div><div class="candy-plates">' + Array.from({ length: Number(game.groups) || 3 }, function (_, index) {
           return '<button type="button" class="candy-plate" data-candy-plate="' + index + '">🍽️<strong>طبق ' + (index + 1) +
             '</strong><span data-candy-count="' + index + '">٠</span><small data-candy-items="' + index + '"></small></button>';
         }).join("") + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "pizza_fraction") {
-      return '<p class="game-prompt">' + prompt + '</p><div class="pizza-scene"><div class="pizza" role="button" tabindex="0" aria-label="اضغط لتقطيع البيتزا" data-pizza>' +
-        '<span>🍕</span><i data-pizza-cut="0"></i><i data-pizza-cut="1"></i><i data-pizza-cut="2"></i><i data-pizza-cut="3"></i></div>' +
+      return '<p class="game-prompt">' + prompt + '</p><div class="pizza-scene"><svg class="pizza" role="button" tabindex="0" aria-label="اضغط لتقطيع البيتزا" data-pizza viewBox="0 0 200 200">' +
+        '<circle cx="100" cy="100" r="88" fill="#F3C75B" stroke="#C98532" stroke-width="16"/><circle cx="100" cy="100" r="73" fill="none" stroke="#FFE89A" stroke-width="7"/>' +
+        '<circle cx="69" cy="63" r="9" fill="#C94A3C"/><circle cx="128" cy="58" r="9" fill="#C94A3C"/><circle cx="143" cy="112" r="9" fill="#C94A3C"/>' +
+        '<circle cx="90" cy="143" r="9" fill="#C94A3C"/><circle cx="57" cy="110" r="9" fill="#C94A3C"/>' +
+        '<line data-pizza-cut="0" x1="100" y1="12" x2="100" y2="188"/><line data-pizza-cut="1" x1="12" y1="100" x2="188" y2="100"/>' +
+        '<line data-pizza-cut="2" x1="38" y1="38" x2="162" y2="162"/><line data-pizza-cut="3" x1="162" y1="38" x2="38" y2="162"/></svg>' +
         '<strong data-pizza-result>بيتزا كاملة</strong><button type="button" class="knife-tool" data-pizza-knife>🔪 اسحب السكين أو اضغط البيتزا</button></div>' +
         '<p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "perimeter_fence") {
-      return '<p class="game-prompt">' + prompt + '</p><div class="fence-board"><div class="fence-shape">' +
+      return '<p class="game-prompt">' + prompt + '</p><div class="fence-board"><div class="fence-plot"><svg class="fence-shape" viewBox="0 0 240 160" role="img" aria-label="بيت داخل قطعة أرض مستطيلة">' +
+        '<rect x="24" y="18" width="192" height="124" rx="8" fill="#E8F1D8" stroke="#B88340" stroke-width="5" stroke-dasharray="9 7"/>' +
+        '<path d="M78 83 120 48l42 35v43H78z" fill="#F2C879" stroke="#79562E" stroke-width="4"/><path d="m69 84 51-44 51 44" fill="#C96D4B" stroke="#79562E" stroke-width="5" stroke-linejoin="round"/>' +
+        '<rect x="111" y="99" width="18" height="27" fill="#8DB5D2" stroke="#79562E" stroke-width="3"/></svg><div class="fence-edges">' +
         ['top', 'right', 'bottom', 'left'].map(function (side) {
-          return '<button type="button" class="fence-edge" data-fence-edge="' + side + '" aria-label="ضع سياجاً على الجانب ' + side + '">＋</button>';
-        }).join("") + '<span>🏡</span></div></div><div class="interactive-pieces">' + piece("fence", "قطعة سياج", "🪵 سياج") +
+          return '<button type="button" class="fence-edge" data-fence-edge="' + side + '" aria-label="ضع سياجاً على الجانب ' + side + '">' +
+            '<svg viewBox="0 0 42 34" aria-hidden="true"><path d="M5 26V9m11 17V6m10 20V6m11 20V9M3 15h36M3 24h36" fill="none" stroke="#875B32" stroke-width="3" stroke-linecap="round"/></svg></button>';
+        }).join("") + '</div></div></div><div class="interactive-pieces">' + piece("fence", "قطعة سياج", "🪵 سياج") +
         '</div><p class="fence-count">قطع السياج: <strong data-fence-count>٠/٤</strong></p><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "area_grass") {
@@ -376,17 +392,29 @@ window.LessonGames = (function () {
     }
     if (type === "interactive_clock") {
       return '<p class="game-prompt">' + prompt + '</p><div class="clock-target">اضبط الساعة على <strong>' + escapeHtml(game.targetHour || 3) +
-        ':' + String(game.targetMinute ?? 30).padStart(2, "0") + '</strong></div><div class="clock-setting-board"><div class="analog-clock interactive-clock" data-interactive-clock>' +
+        ':' + String(game.targetMinute ?? 30).padStart(2, "0") + '</strong></div><div class="clock-setting-board"><svg class="analog-clock interactive-clock" data-interactive-clock viewBox="0 0 200 200" role="img" aria-label="ساعة بعقارب قابلة للتحريك">' +
+        '<circle cx="100" cy="100" r="94" fill="#FFFDF7" stroke="#6B8E23" stroke-width="6"/>' +
         Array.from({ length: 12 }, function (_, index) {
-          const number = index === 0 ? 12 : index; const angle = index * 30;
-          return '<span class="clock-number" style="transform:rotate(' + angle + 'deg) translateY(-76px) rotate(-' + angle + 'deg)">' + number + '</span>';
-        }).join("") + '<span class="clock-hand clock-hour-hand" data-hand="hour"></span><span class="clock-hand clock-minute-hand" data-hand="minute"></span><span class="clock-center"></span></div>' +
+          const radians = (index * 30 - 90) * Math.PI / 180;
+          return '<text class="clock-number" x="' + (100 + 72 * Math.cos(radians)) + '" y="' + (100 + 72 * Math.sin(radians)) +
+            '" text-anchor="middle" dominant-baseline="middle">' + (index === 0 ? 12 : index) + '</text>';
+        }).join("") + '<line class="clock-hand clock-hour-hand" data-hand="hour" x1="100" y1="100" x2="100" y2="66" transform="rotate(0 100 100)"/>' +
+        '<line class="clock-hand clock-minute-hand" data-hand="minute" x1="100" y1="100" x2="100" y2="40" transform="rotate(0 100 100)"/>' +
+        '<circle class="clock-center" cx="100" cy="100" r="6"/></svg>' +
         '<strong class="clock-digital" data-clock-display>12:00</strong></div><p class="game-hint">اسحب العقربين مباشرة على الساعة.</p><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "rounding_slider" || type === "subtraction_build" || type === "regrouping_build" || type === "compare_numberline" || type === "number_line_race" || type === "angle_rotate") {
       const min = Number(game.min ?? 0), max = Number(game.max ?? 100);
+      const initialValue = Number(game.start ?? min);
+      const markerX = 20 + (max === min ? 0 : (initialValue - min) / (max - min) * 260);
       return '<p class="game-prompt">' + prompt + '</p><div class="dial-scene"><strong class="dial-value" data-dial-value>' +
-        escapeHtml(game.start ?? min) + '</strong>' + (type === "angle_rotate" ? '<div class="angle-preview" data-angle-preview>∠</div>' : '') +
+        escapeHtml(game.start ?? min) + '</strong>' + (type === "angle_rotate"
+          ? '<svg class="angle-preview" viewBox="0 0 120 100" role="img" aria-label="زاوية قابلة للتدوير"><path d="M20 78h80" stroke="#A8B5C4" stroke-width="3" stroke-dasharray="5 5"/><g data-angle-preview><path d="M20 78h75M20 78 73 25" stroke="#4A90D9" stroke-width="6" stroke-linecap="round"/><path d="M43 78a23 23 0 0 0-7-17" fill="none" stroke="#C98532" stroke-width="3"/></g></svg>'
+          : '<svg class="dial-visual" viewBox="0 0 300 70" role="img" aria-label="خط أعداد تفاعلي"><line x1="20" y1="35" x2="280" y2="35" stroke="#4A90D9" stroke-width="5" stroke-linecap="round"/>' +
+            Array.from({ length: 11 }, function (_, index) {
+              const x = 20 + index * 26;
+              return '<line x1="' + x + '" y1="26" x2="' + x + '" y2="45" stroke="#52647C" stroke-width="2"/>';
+            }).join("") + '<circle cx="' + markerX + '" cy="35" r="9" fill="#F5B041" stroke="#24324A" stroke-width="2" data-dial-marker/></svg>') +
         '<input type="range" min="' + min + '" max="' + max + '" step="' + Number(game.step || 1) + '" value="' +
         Number(game.start ?? min) + '" data-dial-input aria-label="' + prompt + '">' +
         '<div class="dial-labels"><span>' + min + '</span><span>' + max + '</span></div><p>' + escapeHtml(game.instruction || "حرّك المؤشر إلى الموضع المطلوب.") +
@@ -437,11 +465,40 @@ window.LessonGames = (function () {
     }
     if (type === "pictograph_builder" || type === "chart_builder" || type === "data_table") {
       const rows = game.rows || [{ label: "تفاح", icon: "🍎", value: 3 }, { label: "موز", icon: "🍌", value: 2 }, { label: "عنب", icon: "🍇", value: 4 }];
-      return '<p class="game-prompt">' + prompt + '</p><div class="data-board">' + rows.map(function (row, index) {
-        return '<div class="data-row"><strong>' + escapeHtml(row.icon || "📊") + ' ' + escapeHtml(row.label) + '</strong><div class="data-units" data-data-units="' + index + '"></div>' +
-          '<span class="data-value" data-data-value="' + index + '">٠</span><div class="data-actions"><button type="button" data-data-add="' + index + '">+</button>' +
-          (type === "data_table" ? '<button type="button" data-data-remove="' + index + '">−</button>' : '') + '</div></div>';
-      }).join("") + '</div><button type="button" class="interactive-check" data-interactive-check>تحقق من التمثيل</button><p class="game-feedback" role="status" aria-live="polite"></p>';
+      const fruitSvg = function (row) {
+        const label = String(row.label || "");
+        const isOlive = label.includes("زيتون") || row.icon === "🫒";
+        const isOrange = label.includes("برتقال") || row.icon === "🍊";
+        const shape = isOlive
+          ? '<ellipse cx="32" cy="38" rx="18" ry="12" transform="rotate(-28 32 38)" fill="#788B35"/><path d="M30 25q3-15 17-17m-5 5q9-8 17-2" fill="none" stroke="#4F712B" stroke-width="4" stroke-linecap="round"/>'
+          : isOrange
+            ? '<circle cx="32" cy="37" r="20" fill="#F39A32" stroke="#C56D20" stroke-width="3"/><path d="M32 17q1-12 13-13m-8 12q-7-8-15-5" fill="#79A34D" stroke="#557A34" stroke-width="3"/>'
+            : '<path d="M32 19q-17-15-23 4-6 19 23 34 29-15 23-34-6-19-23-4z" fill="#9562A5" stroke="#674478" stroke-width="3"/><path d="M32 19q-1-12 10-16" fill="none" stroke="#5E813D" stroke-width="4"/>';
+        return '<svg viewBox="0 0 64 64" role="img" aria-label="' + escapeHtml(label) + '">' + shape + '</svg>';
+      };
+      const total = rows.reduce(function (sum, row) { return sum + Math.max(0, Number(row.value) || 0); }, 0);
+      const targets = rows.map(function (row, index) {
+        const isChart = type === "chart_builder";
+        const graphic = isChart
+          ? '<svg viewBox="0 0 120 100" role="img" aria-label="عمود بيانات ' + escapeHtml(row.label) + '"><path d="M15 82h90M22 22v60" fill="none" stroke="#64748B" stroke-width="3"/><path d="M22 62h82M22 42h82M22 22h82" fill="none" stroke="#D7DEE7" stroke-width="2"/><rect x="45" y="70" width="36" height="12" rx="4" fill="#74A9D6" data-chart-bar="' + index + '"/><text x="63" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#24324A" data-harvest-count="' + index + '">٠</text></svg>'
+          : '<svg viewBox="0 0 120 96" role="img" aria-label="سلة ' + escapeHtml(row.label) + '"><path d="M18 37h84l-9 48H27z" fill="#D6A75F" stroke="#875B32" stroke-width="4" stroke-linejoin="round"/><path d="M13 38h94M35 42l5 39m18-39v39m18-39-5 39" fill="none" stroke="#875B32" stroke-width="4" stroke-linecap="round"/><text x="60" y="31" text-anchor="middle" font-size="17" font-weight="800" fill="#24324A" data-harvest-count="' + index + '">٠</text></svg>';
+        return '<div class="harvest-target-card"><div class="harvest-basket" data-harvest-basket="' + index +
+          '" role="button" tabindex="0" aria-label="سلة ' + escapeHtml(row.label) + '">' + graphic +
+          '<div class="harvest-basket-items" data-harvest-items="' + index + '"></div><strong>' +
+          escapeHtml(row.label) + '</strong></div></div>';
+      }).join("");
+      let fruitIndex = 0;
+      const fruitPool = rows.map(function (row, groupIndex) {
+        return Array.from({ length: Math.max(0, Number(row.value) || 0) }, function () {
+          const index = fruitIndex++;
+          return '<button type="button" class="harvest-fruit" draggable="true" data-harvest-fruit="' + index +
+            '" data-harvest-group="' + groupIndex + '" aria-label="ثمرة ' + escapeHtml(row.label) + '">' + fruitSvg(row) + '</button>';
+        }).join("");
+      }).join("");
+      return '<p class="game-prompt">' + prompt + '</p><div class="harvest-board ' + (type === "chart_builder" ? "harvest-chart" : "") +
+        '" data-harvest-total="' + total + '"><div class="harvest-targets">' + targets +
+        '</div><p class="harvest-pool-label">اسحب كل ثمرة إلى سلتها المناسبة</p><div class="harvest-fruit-pool">' + fruitPool +
+        '</div></div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     return '<p class="game-prompt">' + prompt + '</p><p class="game-feedback" role="status" aria-live="polite"></p>';
   }
@@ -798,7 +855,6 @@ window.LessonGames = (function () {
       connectPieces("[data-piece]", "[data-fence-edge]", function (value, edge) {
         if (value !== "fence" || fenced.has(edge.dataset.fenceEdge)) return;
         fenced.add(edge.dataset.fenceEdge);
-        edge.textContent = "🪵";
         edge.classList.add("is-fenced");
         root.querySelector("[data-fence-count]").textContent = fenced.size + "/4";
         showFeedback(fenced.size === 4 ? "أحطت الشكل بالسياج كاملاً! هذا هو المحيط. 🌳" : "أكمل وضع السياج حول الشكل.", fenced.size === 4);
@@ -831,8 +887,8 @@ window.LessonGames = (function () {
         const angle = (Math.atan2(event.clientY - (rect.top + rect.height / 2), event.clientX - (rect.left + rect.width / 2)) * 180 / Math.PI + 90 + 360) % 360;
         if (hand.dataset.hand === "minute") minute = Math.round(angle / 6) % 60;
         else hour = Math.round(angle / 30) % 12 || 12;
-        root.querySelector('[data-hand="hour"]').style.transform = "rotate(" + ((hour % 12) * 30 + minute * .5) + "deg)";
-        root.querySelector('[data-hand="minute"]').style.transform = "rotate(" + (minute * 6) + "deg)";
+        root.querySelector('[data-hand="hour"]').setAttribute("transform", "rotate(" + ((hour % 12) * 30 + minute * .5) + " 100 100)");
+        root.querySelector('[data-hand="minute"]').setAttribute("transform", "rotate(" + (minute * 6) + " 100 100)");
         display.textContent = hour + ":" + String(minute).padStart(2, "0");
         const correct = hour === Number(game.targetHour || 3) && minute === Number(game.targetMinute ?? 30);
         showFeedback(correct ? "أحسنت! ضبطت الساعة على الوقت المطلوب. 🕒" : "اسحب العقربين حتى يطابقا الوقت المكتوب.", correct);
@@ -858,7 +914,12 @@ window.LessonGames = (function () {
       input.addEventListener("input", function () {
         output.textContent = input.value;
         const angle = root.querySelector("[data-angle-preview]");
-        if (angle) angle.style.transform = "rotate(" + input.value + "deg)";
+        if (angle) angle.setAttribute("transform", "rotate(" + input.value + " 20 78)");
+        const marker = root.querySelector("[data-dial-marker]");
+        if (marker) {
+          const ratio = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min));
+          marker.setAttribute("cx", String(20 + Math.max(0, Math.min(1, ratio)) * 260));
+        }
       });
       check.addEventListener("click", function () {
         const correct = Number(input.value) === expected;
@@ -992,21 +1053,63 @@ window.LessonGames = (function () {
 
     if (["pictograph_builder", "chart_builder", "data_table"].includes(type)) {
       const rows = game.rows || [];
+      const fruits = Array.from(root.querySelectorAll("[data-harvest-fruit]"));
       const totals = rows.map(function () { return 0; });
-      root.querySelectorAll("[data-data-add]").forEach(function (button) {
-        button.addEventListener("click", function () { updateRow(Number(button.dataset.dataAdd), 1); });
-      });
-      root.querySelectorAll("[data-data-remove]").forEach(function (button) {
-        button.addEventListener("click", function () { updateRow(Number(button.dataset.dataRemove), -1); });
-      });
-      function updateRow(index, delta) {
-        totals[index] = Math.max(0, totals[index] + delta);
-        root.querySelector('[data-data-value="' + index + '"]').textContent = String(totals[index]);
-        root.querySelector('[data-data-units="' + index + '"]').textContent = (rows[index].icon || "⭐ ").repeat(totals[index]);
+      let selectedFruit = null;
+      function placeFruit(value, basket) {
+        const fruit = fruits.find(function (item) { return item.dataset.harvestFruit === String(value); });
+        const basketIndex = Number(basket.dataset.harvestBasket);
+        if (!fruit || fruit.disabled) return;
+        if (Number(fruit.dataset.harvestGroup) !== basketIndex) {
+          showFeedback("هذه الثمرة تنتمي إلى سلة أخرى. ابحث عن السلة المناسبة.", false);
+          return;
+        }
+        totals[basketIndex] += 1;
+        fruit.disabled = true;
+        fruit.classList.remove("is-selected");
+        root.querySelector('[data-harvest-items="' + basketIndex + '"]').appendChild(fruit);
+        root.querySelector('[data-harvest-count="' + basketIndex + '"]').textContent = String(totals[basketIndex]);
+        const bar = root.querySelector('[data-chart-bar="' + basketIndex + '"]');
+        if (bar) {
+          const height = Math.min(60, totals[basketIndex] * 12);
+          bar.setAttribute("height", String(height));
+          bar.setAttribute("y", String(82 - height));
+        }
+        selectedFruit = null;
+        if (fruits.every(function (item) { return item.disabled; })) {
+          root.querySelector(".harvest-board").classList.add("is-complete");
+          showFeedback("أحسنت! وضعت كل الثمار في سلالها الصحيحة. 🧺", true);
+        } else {
+          showFeedback("أحسنت! تابع سحب الثمار إلى سلالها.", null);
+        }
       }
-      root.querySelector("[data-interactive-check]").addEventListener("click", function () {
-        const correct = totals.every(function (value, index) { return value === Number(rows[index].value); });
-        showFeedback(correct ? "أحسنت! مثّلت البيانات بدقة. 📊" : "قارن كل صف بالبيانات ثم عدّل التمثيل.", correct);
+      fruits.forEach(function (fruit) {
+        fruit.addEventListener("click", function () {
+          if (fruit.disabled) return;
+          selectedFruit = fruit.dataset.harvestFruit;
+          fruits.forEach(function (item) { item.classList.toggle("is-selected", item === fruit); });
+          showFeedback("اختر سلة الثمرة أو اسحبها إليها.", null);
+        });
+        fruit.addEventListener("dragstart", function (event) {
+          event.dataTransfer.setData("text/plain", fruit.dataset.harvestFruit);
+          event.dataTransfer.effectAllowed = "move";
+        });
+      });
+      root.querySelectorAll("[data-harvest-basket]").forEach(function (basket) {
+        basket.addEventListener("click", function () {
+          if (selectedFruit !== null) placeFruit(selectedFruit, basket);
+        });
+        basket.addEventListener("keydown", function (event) {
+          if ((event.key === "Enter" || event.key === " ") && selectedFruit !== null) {
+            event.preventDefault();
+            placeFruit(selectedFruit, basket);
+          }
+        });
+        basket.addEventListener("dragover", function (event) { event.preventDefault(); });
+        basket.addEventListener("drop", function (event) {
+          event.preventDefault();
+          placeFruit(event.dataTransfer.getData("text/plain"), basket);
+        });
       });
     }
   }
