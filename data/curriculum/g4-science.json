@@ -1,0 +1,373 @@
+{
+  "grade": 4,
+  "subject": "science",
+  "title": "العلوم والحياة للصف الرابع",
+  "totalLessons": 29,
+  "sources": [
+    "علوم/الصف الرابع/الصف الرابع العلوم الفصل الاول.pdf",
+    "علوم/الصف الرابع/الصف الرابع العلوم والحياة الفصل الثاني.pdf"
+  ],
+  "units": [
+    {
+      "id": "u1-science",
+      "title": "أجهزة جسم الإنسان",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u1-science-l1",
+          "title": "المجموعات الغذائية",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف مجموعات من الأغذية.", "أصنف أمثلة من الطعام ضمن مجموعات غذائية."],
+          "video": {"title": "المجموعات الغذائية", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "سوق الغذاء", "prompt": "طابق الطعام مع مجموعته.", "leftLabel": "الغذاء", "rightLabel": "المجموعة", "pairs": [{"left": "الخبز", "right": "الحبوب"}, {"left": "الحليب", "right": "الألبان"}, {"left": "البرتقال", "right": "الفواكه"}]},
+          "assessment": [{"question": "إلى أي مجموعة ينتمي الحليب؟", "correct": "الألبان"}],
+          "worksheet": {"title": "صنف ثلاثة أطعمة تتناولها.", "printable": true}
+        },
+        {
+          "id": "u1-science-l2",
+          "title": "الغذاء المتوازن",
+          "isPlaceholder": true,
+          "objectives": ["أوضح معنى الغذاء المتوازن.", "أختار وجبة متنوعة ومفيدة."],
+          "video": {"title": "الغذاء المتوازن", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "طبق متوازن", "prompt": "طابق اختيار الطعام بما يقدمه للجسم.", "leftLabel": "الطعام", "rightLabel": "فائدة عامة", "pairs": [{"left": "الخضار", "right": "تساعد على تنوع الغذاء"}, {"left": "البيض", "right": "مصدر للبروتين"}, {"left": "الأرز", "right": "مصدر للطاقة"}]},
+          "assessment": [{"question": "ما صفة الوجبة المتوازنة؟", "correct": "متنوعة وتضم مجموعات غذائية مختلفة"}],
+          "worksheet": {"title": "ارسم طبقاً متنوعاً لوجبة واحدة.", "printable": true}
+        },
+        {
+          "id": "u1-science-l3",
+          "title": "حفظ الأغذية",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف طرقاً شائعة لحفظ الأغذية.", "أختار طريقة مناسبة لإبطاء فساد الطعام."],
+          "video": {"title": "حفظ الأغذية", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مطبخ الحفظ", "prompt": "طابق طريقة الحفظ بما يناسبها.", "leftLabel": "الطريقة", "rightLabel": "مثال", "pairs": [{"left": "التبريد", "right": "حفظ الطعام في الثلاجة"}, {"left": "التجفيف", "right": "تقليل الماء في الطعام"}, {"left": "التعليب", "right": "حفظ الطعام في عبوة محكمة"}]},
+          "assessment": [{"question": "أين نحفظ الطعام مبرداً؟", "correct": "في الثلاجة"}],
+          "worksheet": {"title": "اكتب طريقة لحفظ نوع من الطعام.", "printable": true}
+        },
+        {
+          "id": "u1-science-l4",
+          "title": "الهضم والجهاز الهضمي",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف أعضاء رئيسة في الجهاز الهضمي.", "أتتبع مسار الطعام بصورة مبسطة."],
+          "video": {"title": "الهضم والجهاز الهضمي", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "رحلة لقمة الطعام", "prompt": "طابق عضو الجهاز الهضمي بدوره المبسط.", "leftLabel": "العضو", "rightLabel": "الدور", "pairs": [{"left": "الفم", "right": "يمضغ الطعام ويخلطه باللعاب"}, {"left": "المعدة", "right": "تخلط الطعام وتهضمه"}, {"left": "الأمعاء", "right": "يمتص الجسم فيها مواد نافعة"}]},
+          "assessment": [{"question": "أين يبدأ مضغ الطعام؟", "correct": "في الفم"}],
+          "worksheet": {"title": "رتب أعضاء يمر بها الطعام في رحلة الهضم.", "printable": true}
+        },
+        {
+          "id": "u1-science-l5",
+          "title": "صحة الجهاز الهضمي وسلامته",
+          "isPlaceholder": true,
+          "objectives": ["أختار عادات تحافظ على صحة الجهاز الهضمي.", "أربط النظافة بالغذاء الآمن."],
+          "video": {"title": "صحة الجهاز الهضمي وسلامته", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "عادات صحية", "prompt": "طابق العادة الصحية بفائدتها.", "leftLabel": "العادة", "rightLabel": "الفائدة", "pairs": [{"left": "غسل اليدين", "right": "يقلل انتقال الجراثيم"}, {"left": "غذاء متنوع", "right": "يدعم صحة الجسم"}, {"left": "ماء نظيف", "right": "يساعد الجسم على أداء وظائفه"}]},
+          "assessment": [{"question": "متى نغسل أيدينا قبل الطعام؟", "correct": "قبل تناول الطعام"}],
+          "worksheet": {"title": "ارسم عادة تحافظ على صحة الجهاز الهضمي.", "printable": true}
+        },
+        {
+          "id": "u1-science-l6",
+          "title": "الجهاز التنفسي",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف أعضاء رئيسة في الجهاز التنفسي.", "أصف دور التنفس في دخول الهواء وخروجه."],
+          "video": {"title": "الجهاز التنفسي", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مسار الهواء", "prompt": "طابق عضو التنفس بوظيفته المبسطة.", "leftLabel": "العضو", "rightLabel": "الوظيفة", "pairs": [{"left": "الأنف", "right": "يدخل منه الهواء وينقى"}, {"left": "القصبة الهوائية", "right": "يمر الهواء عبرها"}, {"left": "الرئتان", "right": "تساعدان الجسم على تبادل الغازات"}]},
+          "assessment": [{"question": "ما العضوان الرئيسان للتنفس داخل الصدر؟", "correct": "الرئتان"}],
+          "worksheet": {"title": "ارسم مسار الهواء إلى الرئتين.", "printable": true}
+        },
+        {
+          "id": "u1-science-l7",
+          "title": "صحة الجهاز التنفسي وسلامته",
+          "isPlaceholder": true,
+          "objectives": ["أذكر سلوكيات تحافظ على صحة الجهاز التنفسي.", "أتعرف أهمية الهواء النظيف."],
+          "video": {"title": "صحة الجهاز التنفسي وسلامته", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "هواء نظيف", "prompt": "طابق السلوك بما يساعد على التنفس الصحي.", "leftLabel": "السلوك", "rightLabel": "الفائدة", "pairs": [{"left": "الابتعاد عن الدخان", "right": "تقليل استنشاق الملوثات"}, {"left": "تهوية الغرفة", "right": "تجديد الهواء داخلها"}, {"left": "تغطية الفم عند السعال", "right": "تقليل انتشار الرذاذ"}]},
+          "assessment": [{"question": "لماذا نبتعد عن الدخان؟", "correct": "للمحافظة على صحة الجهاز التنفسي"}],
+          "worksheet": {"title": "اكتب سلوكين يساعدان على بقاء الهواء نظيفاً.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u2-science",
+      "title": "الكهرباء والمغناطيسية",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u2-science-l1",
+          "title": "مصادر الكهرباء",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف مصادر مختلفة للكهرباء.", "أذكر استخدامات للكهرباء في حياتنا."],
+          "video": {"title": "مصادر الكهرباء", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "من أين تأتي الكهرباء؟", "prompt": "طابق مصدر الكهرباء بمثال مناسب.", "leftLabel": "المصدر", "rightLabel": "مثال", "pairs": [{"left": "البطارية", "right": "تشغل لعبة صغيرة"}, {"left": "محطة التوليد", "right": "تزود مناطق بالطاقة"}, {"left": "الشمس", "right": "تنتج الألواح منها كهرباء"}]},
+          "assessment": [{"question": "ما مصدر الكهرباء في المصباح اليدوي؟", "correct": "البطارية"}],
+          "worksheet": {"title": "ارسم جهازاً يعمل بالكهرباء واكتب مصدرها.", "printable": true}
+        },
+        {
+          "id": "u2-science-l2",
+          "title": "الدائرة الكهربائية البسيطة",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف مكونات دائرة كهربائية بسيطة.", "أميز الدائرة المغلقة من المفتوحة."],
+          "video": {"title": "الدائرة الكهربائية البسيطة", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "أكمل الدائرة", "prompt": "طابق مكون الدائرة بدوره.", "leftLabel": "المكون", "rightLabel": "الدور", "pairs": [{"left": "البطارية", "right": "مصدر للطاقة الكهربائية"}, {"left": "السلك", "right": "يوصل أجزاء الدائرة"}, {"left": "المصباح", "right": "يضيء عند اكتمال الدائرة"}]},
+          "assessment": [{"question": "متى يضيء المصباح في الدائرة البسيطة؟", "correct": "عندما تكون الدائرة مغلقة ومكتملة"}],
+          "worksheet": {"title": "ارسم دائرة بسيطة وسم أجزاءها.", "printable": true}
+        },
+        {
+          "id": "u2-science-l3",
+          "title": "المغناطيس وخصائصه",
+          "isPlaceholder": true,
+          "objectives": ["ألاحظ أن المغناطيس يجذب بعض المواد.", "أتعرف قطبي المغناطيس."],
+          "video": {"title": "المغناطيس وخصائصه", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مغناطيس الاستكشاف", "prompt": "طابق الجسم بخاصيته مع المغناطيس.", "leftLabel": "الجسم", "rightLabel": "الخاصية", "pairs": [{"left": "مسمار حديدي", "right": "ينجذب للمغناطيس"}, {"left": "قطعة خشب", "right": "لا تنجذب عادة للمغناطيس"}, {"left": "قطبا المغناطيس", "right": "طرفان للمغناطيس"}]},
+          "assessment": [{"question": "هل ينجذب المسمار الحديدي للمغناطيس؟", "correct": "نعم"}],
+          "worksheet": {"title": "توقع أي أجسام حولك ينجذب للمغناطيس.", "printable": true}
+        },
+        {
+          "id": "u2-science-l4",
+          "title": "صناعة المغناطيس وتطبيقاته العملية",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف فكرة مبسطة عن تمغنط بعض المواد.", "أذكر استخدامات عملية للمغناطيس."],
+          "video": {"title": "صناعة المغناطيس وتطبيقاته العملية", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "المغناطيس في حياتنا", "prompt": "طابق استخدام المغناطيس بمثاله.", "leftLabel": "الاستخدام", "rightLabel": "مثال", "pairs": [{"left": "إغلاق الباب", "right": "قفل مغناطيسي"}, {"left": "رفع قطع حديد", "right": "مغناطيس قوي"}, {"left": "تثبيت ورقة", "right": "مغناطيس على لوح"}]},
+          "assessment": [{"question": "اذكر استخداماً يومياً للمغناطيس.", "correct": "تثبيت ورقة أو إغلاق باب"}],
+          "worksheet": {"title": "ارسم أداة تستخدم مغناطيساً.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u3-science",
+      "title": "تصنيف الكائنات الحية",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u3-science-l1",
+          "title": "التصنيف وأهميته",
+          "isPlaceholder": true,
+          "objectives": ["أوضح معنى التصنيف.", "أصنف أشياء وفق صفة مشتركة."],
+          "video": {"title": "التصنيف وأهميته", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "رتب الكائنات", "prompt": "طابق المجموعة بالصفة المشتركة.", "leftLabel": "المجموعة", "rightLabel": "صفة مشتركة", "pairs": [{"left": "طيور", "right": "لها ريش"}, {"left": "أسماك", "right": "تعيش في الماء"}, {"left": "نباتات", "right": "تصنع غذاءها"}]},
+          "assessment": [{"question": "لماذا نصنف الكائنات الحية؟", "correct": "لتنظيمها ودراسة أوجه الشبه والاختلاف"}],
+          "worksheet": {"title": "اختر صفة وصنف ثلاثة أشياء وفقها.", "printable": true}
+        },
+        {
+          "id": "u3-science-l2",
+          "title": "تصنيف الحيوانات",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف مجموعات حيوانية وصفاتها.", "أصنف حيوانات مألوفة وفق صفة واضحة."],
+          "video": {"title": "تصنيف الحيوانات", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مجموعات الحيوانات", "prompt": "طابق الحيوان بالمجموعة المناسبة.", "leftLabel": "الحيوان", "rightLabel": "المجموعة", "pairs": [{"left": "عصفور", "right": "طيور"}, {"left": "سمكة", "right": "أسماك"}, {"left": "قطة", "right": "ثدييات"}]},
+          "assessment": [{"question": "إلى أي مجموعة ينتمي العصفور؟", "correct": "الطيور"}],
+          "worksheet": {"title": "ارسم حيوانين من مجموعتين مختلفتين.", "printable": true}
+        },
+        {
+          "id": "u3-science-l3",
+          "title": "النقل في النبات",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف دور الساق في النبات.", "أصف انتقال الماء والمواد في النبات ببساطة."],
+          "video": {"title": "النقل في النبات", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "طريق الماء في النبات", "prompt": "طابق الجزء بما ينقله أو يفعله.", "leftLabel": "الجزء", "rightLabel": "الدور", "pairs": [{"left": "الجذر", "right": "يمتص الماء من التربة"}, {"left": "الساق", "right": "ينقل الماء إلى أجزاء النبات"}, {"left": "الأوراق", "right": "تستخدم الماء في صنع الغذاء"}]},
+          "assessment": [{"question": "أي جزء ينقل الماء إلى أعلى النبات؟", "correct": "الساق"}],
+          "worksheet": {"title": "ارسم سهاماً تبين مسار الماء في النبات.", "printable": true}
+        },
+        {
+          "id": "u3-science-l4",
+          "title": "تصنيف النبات",
+          "isPlaceholder": true,
+          "objectives": ["ألاحظ أوجه الشبه والاختلاف بين النباتات.", "أصنف نباتات وفق صفات ظاهرة."],
+          "video": {"title": "تصنيف النبات", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "حديقة التصنيف", "prompt": "طابق النبات بصفة تساعد على تصنيفه.", "leftLabel": "النبات", "rightLabel": "الصفة", "pairs": [{"left": "شجرة زيتون", "right": "لها ساق خشبية"}, {"left": "عشب", "right": "ساقه لينة غالباً"}, {"left": "صبار", "right": "له أشواك"}]},
+          "assessment": [{"question": "اذكر صفة يمكن استخدامها لتصنيف النباتات.", "correct": "شكل الساق أو الأوراق أو وجود الأشواك"}],
+          "worksheet": {"title": "صنف نباتات حولك بحسب شكل أوراقها.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u4-science",
+      "title": "الحالة الجوية والمجموعة الشمسية",
+      "semester": "second",
+      "lessons": [
+        {
+          "id": "u4-science-l1",
+          "title": "مظاهر الحالة الجوية",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف مظاهر مختلفة للحالة الجوية.", "أصف حالة الجو بملاحظات بسيطة."],
+          "video": {"title": "مظاهر الحالة الجوية", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مراسل الطقس", "prompt": "طابق مظهر الطقس بما نلاحظه.", "leftLabel": "المظهر", "rightLabel": "ما نلاحظ", "pairs": [{"left": "الغيوم", "right": "تظهر في السماء"}, {"left": "الرياح", "right": "تحرك أشياء خفيفة"}, {"left": "المطر", "right": "ماء يهطل من السحب"}]},
+          "assessment": [{"question": "ما مظهر جوي قد نراه في يوم ممطر؟", "correct": "الغيوم أو المطر"}],
+          "worksheet": {"title": "سجل ملاحظاتك عن حالة الجو اليوم.", "printable": true}
+        },
+        {
+          "id": "u4-science-l2",
+          "title": "المجموعة الشمسية",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف أن الشمس نجم في مركز المجموعة الشمسية.", "أتعرف أن الكواكب تدور حول الشمس."],
+          "video": {"title": "المجموعة الشمسية", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "جولة فضائية", "prompt": "طابق الجرم السماوي بوصفه.", "leftLabel": "الجرم", "rightLabel": "الوصف", "pairs": [{"left": "الشمس", "right": "نجم يضيء ويمنح الحرارة"}, {"left": "الأرض", "right": "كوكب نعيش عليه"}, {"left": "القمر", "right": "يدور حول الأرض"}]},
+          "assessment": [{"question": "ما النجم الذي تدور حوله كواكب المجموعة الشمسية؟", "correct": "الشمس"}],
+          "worksheet": {"title": "ارسم الشمس والأرض والقمر.", "printable": true}
+        },
+        {
+          "id": "u4-science-l3",
+          "title": "حركة الأرض والقمر",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف حركة الأرض حول نفسها وحول الشمس.", "أربط حركة القمر بدورانه حول الأرض."],
+          "video": {"title": "حركة الأرض والقمر", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "حركات في الفضاء", "prompt": "طابق الجرم بحركته.", "leftLabel": "الجرم", "rightLabel": "الحركة", "pairs": [{"left": "الأرض", "right": "تدور حول نفسها"}, {"left": "الأرض", "right": "تدور حول الشمس"}, {"left": "القمر", "right": "يدور حول الأرض"}]},
+          "assessment": [{"question": "حول أي جرم يدور القمر؟", "correct": "الأرض"}],
+          "worksheet": {"title": "استخدم سهماً لتوضيح حركة القمر حول الأرض.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u5-science",
+      "title": "التنوع الحيوي والبيئة",
+      "semester": "second",
+      "lessons": [
+        {
+          "id": "u5-science-l1",
+          "title": "التنوع الحيوي",
+          "isPlaceholder": true,
+          "objectives": ["أوضح معنى التنوع الحيوي بمثال.", "أقدر تنوع الكائنات في البيئة."],
+          "video": {"title": "التنوع الحيوي", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "حياة متنوعة", "prompt": "طابق الكائن الحي بموطن أو مجموعة مناسبة.", "leftLabel": "الكائن", "rightLabel": "مثال", "pairs": [{"left": "نحلة", "right": "حشرة تزور الأزهار"}, {"left": "بلوط", "right": "نبات شجري"}, {"left": "عصفور", "right": "حيوان من الطيور"}]},
+          "assessment": [{"question": "ماذا يعني تنوع الكائنات الحية؟", "correct": "وجود أنواع مختلفة من الكائنات"}],
+          "worksheet": {"title": "ارسم ثلاثة كائنات مختلفة في بيئتك.", "printable": true}
+        },
+        {
+          "id": "u5-science-l2",
+          "title": "النظام البيئي",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف مكونات حية وغير حية في النظام البيئي.", "أشرح أن مكونات البيئة تتفاعل."],
+          "video": {"title": "النظام البيئي", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مكونات البيئة", "prompt": "صنف المكون مع نوعه.", "leftLabel": "المكون", "rightLabel": "النوع", "pairs": [{"left": "نبات", "right": "مكون حي"}, {"left": "ماء", "right": "مكون غير حي"}, {"left": "حيوان", "right": "مكون حي"}]},
+          "assessment": [{"question": "هل الماء مكون حي أم غير حي؟", "correct": "غير حي"}],
+          "worksheet": {"title": "ارسم نظاماً بيئياً وسم مكوناته.", "printable": true}
+        },
+        {
+          "id": "u5-science-l3",
+          "title": "العلاقات الحيوية",
+          "isPlaceholder": true,
+          "objectives": ["ألاحظ علاقات بين كائنات حية.", "أذكر كيف يمكن أن يستفيد كائن من آخر."],
+          "video": {"title": "العلاقات الحيوية", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "من يعيش مع من؟", "prompt": "طابق الكائنين بعلاقة مناسبة.", "leftLabel": "الكائنات", "rightLabel": "العلاقة", "pairs": [{"left": "نحلة وزهرة", "right": "تأخذ النحلة رحيقاً وتساعد التلقيح"}, {"left": "طائر وشجرة", "right": "قد يبني الطائر عشه عليها"}, {"left": "أسد وغزال", "right": "علاقة غذاء بين مفترس وفريسة"}]},
+          "assessment": [{"question": "كيف تستفيد النحلة من الزهرة؟", "correct": "تحصل على الرحيق"}],
+          "worksheet": {"title": "ارسم كائنين تربطهما علاقة في البيئة.", "printable": true}
+        },
+        {
+          "id": "u5-science-l4",
+          "title": "السلسلة الغذائية",
+          "isPlaceholder": true,
+          "objectives": ["أرتب كائنات في سلسلة غذائية بسيطة.", "أتعرف أن الشمس مصدر أساسي للطاقة في السلسلة."],
+          "video": {"title": "السلسلة الغذائية", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "من يأكل ماذا؟", "prompt": "طابق الكائن بدوره في السلسلة الغذائية.", "leftLabel": "الكائن", "rightLabel": "الدور", "pairs": [{"left": "الشمس", "right": "مصدر الطاقة"}, {"left": "العشب", "right": "غذاء للأرنب"}, {"left": "الأرنب", "right": "قد يكون غذاء للثعلب"}]},
+          "assessment": [{"question": "ما مصدر الطاقة في سلسلة غذائية بسيطة؟", "correct": "الشمس"}],
+          "worksheet": {"title": "ارسم سلسلة غذائية من ثلاثة كائنات.", "printable": true}
+        },
+        {
+          "id": "u5-science-l5",
+          "title": "الإنسان والبيئة",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف أثر سلوك الإنسان في البيئة.", "أقترح عملاً يحافظ على الموارد والبيئة."],
+          "video": {"title": "الإنسان والبيئة", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "صديق البيئة", "prompt": "طابق السلوك بأثره على البيئة.", "leftLabel": "السلوك", "rightLabel": "الأثر", "pairs": [{"left": "زراعة شجرة", "right": "تضيف نباتاً إلى البيئة"}, {"left": "رمي النفايات", "right": "يلوث المكان"}, {"left": "فرز المواد", "right": "يساعد على إعادة استخدامها"}]},
+          "assessment": [{"question": "اذكر سلوكاً يحافظ على البيئة.", "correct": "زراعة الأشجار أو فرز النفايات"}],
+          "worksheet": {"title": "اكتب مبادرة صغيرة للمحافظة على بيئتك.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u6-science",
+      "title": "الضوء والصوت",
+      "semester": "second",
+      "lessons": [
+        {
+          "id": "u6-science-l1",
+          "title": "مصادر الضوء وأهميته",
+          "isPlaceholder": true,
+          "objectives": ["أميز مصادر الضوء الطبيعية والصناعية.", "أذكر أهمية الضوء للكائنات والإنسان."],
+          "video": {"title": "مصادر الضوء وأهميته", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مصادر تضيء", "prompt": "طابق مصدر الضوء بنوعه.", "leftLabel": "المصدر", "rightLabel": "النوع", "pairs": [{"left": "الشمس", "right": "مصدر طبيعي"}, {"left": "المصباح", "right": "مصدر صناعي"}, {"left": "الشمعة", "right": "مصدر صناعي"}]},
+          "assessment": [{"question": "هل الشمس مصدر طبيعي أم صناعي للضوء؟", "correct": "طبيعي"}],
+          "worksheet": {"title": "ارسم مصدرين للضوء من حولك.", "printable": true}
+        },
+        {
+          "id": "u6-science-l2",
+          "title": "سلوك الضوء وأهميته",
+          "isPlaceholder": true,
+          "objectives": ["ألاحظ أن الضوء ينتقل في خطوط مستقيمة.", "أتعرف تكوّن الظل عند حجب الضوء."],
+          "video": {"title": "سلوك الضوء وأهميته", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مختبر الضوء", "prompt": "طابق الموقف بما يحدث للضوء.", "leftLabel": "الموقف", "rightLabel": "النتيجة", "pairs": [{"left": "جسم يحجب الضوء", "right": "يتكون ظل خلفه"}, {"left": "مرآة", "right": "تعكس الضوء"}, {"left": "ضوء وممر مفتوح", "right": "ينتقل الضوء خلاله"}]},
+          "assessment": [{"question": "متى يتكون الظل؟", "correct": "عندما يحجب جسم الضوء"}],
+          "worksheet": {"title": "ارسم جسماً وظله ومصدر الضوء.", "printable": true}
+        },
+        {
+          "id": "u6-science-l3",
+          "title": "الخسوف والكسوف",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف ترتيب الأجرام في الخسوف والكسوف بصورة مبسطة.", "أميز بين خسوف القمر وكسوف الشمس."],
+          "video": {"title": "الخسوف والكسوف", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "ظلال في الفضاء", "prompt": "طابق الظاهرة بترتيب الأجرام المبسط.", "leftLabel": "الظاهرة", "rightLabel": "الترتيب", "pairs": [{"left": "كسوف الشمس", "right": "القمر بين الشمس والأرض"}, {"left": "خسوف القمر", "right": "الأرض بين الشمس والقمر"}, {"left": "الظل", "right": "منطقة يقل فيها الضوء"}]},
+          "assessment": [{"question": "في كسوف الشمس، أي جرم يقع بين الشمس والأرض؟", "correct": "القمر"}],
+          "worksheet": {"title": "ارسم ترتيب الشمس والأرض والقمر في الكسوف.", "printable": true}
+        },
+        {
+          "id": "u6-science-l4",
+          "title": "الصوت",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف أن الصوت ينتج عن اهتزاز.", "ألاحظ أن الصوت ينتقل من مصدره إلى الأذن."],
+          "video": {"title": "الصوت", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "من أين يأتي الصوت؟", "prompt": "طابق مصدر الصوت بطريقة إنتاجه.", "leftLabel": "المصدر", "rightLabel": "ما يهتز", "pairs": [{"left": "وتر العود", "right": "يهتز عند العزف"}, {"left": "جرس", "right": "يهتز عند الطرق عليه"}, {"left": "صوت الإنسان", "right": "تساعد الأحبال الصوتية على إنتاجه"}]},
+          "assessment": [{"question": "ما الذي ينتج الصوت غالباً؟", "correct": "اهتزاز الأجسام"}],
+          "worksheet": {"title": "ارسم مصدراً للصوت واكتب كيف يهتز.", "printable": true}
+        },
+        {
+          "id": "u6-science-l5",
+          "title": "سلوك الصوت",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف أن الصوت ينتقل عبر مواد مختلفة.", "ألاحظ أن شدة الصوت قد تتغير."],
+          "video": {"title": "سلوك الصوت", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "رحلة الصوت", "prompt": "طابق الموقف بما تلاحظه عن الصوت.", "leftLabel": "الموقف", "rightLabel": "الملاحظة", "pairs": [{"left": "طرق على باب", "right": "ينتقل الصوت عبر الباب والهواء"}, {"left": "صوت قريب", "right": "يبدو أعلى عادة"}, {"left": "حاجز سميك", "right": "قد يخفف وصول الصوت"}]},
+          "assessment": [{"question": "ماذا قد يحدث للصوت عند وجود حاجز؟", "correct": "قد يضعف أو يقل"}],
+          "worksheet": {"title": "قارن بين صوتين مختلفين في الشدة.", "printable": true}
+        },
+        {
+          "id": "u6-science-l6",
+          "title": "أهمية الصوت",
+          "isPlaceholder": true,
+          "objectives": ["أذكر استخدامات نافعة للصوت.", "أتعرف أهمية المحافظة على السمع."],
+          "video": {"title": "أهمية الصوت", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "أصوات نافعة", "prompt": "طابق الصوت بوظيفته.", "leftLabel": "الصوت", "rightLabel": "الفائدة", "pairs": [{"left": "جرس الإنذار", "right": "ينبه إلى الخطر"}, {"left": "الكلام", "right": "يساعد على التواصل"}, {"left": "إشارة عبور مسموعة", "right": "تساعد بعض المشاة"}]},
+          "assessment": [{"question": "اذكر فائدة واحدة للصوت.", "correct": "التواصل أو التنبيه"}],
+          "worksheet": {"title": "ارسم موقفاً يساعد فيه الصوت شخصاً.", "printable": true}
+        }
+      ]
+    }
+  ]
+}

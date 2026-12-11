@@ -9,6 +9,8 @@ import gradeOneArabicCurriculum from "../../../data/curriculum/g1-arabic.json";
 import gradeTwoArabicCurriculum from "../../../data/curriculum/g2-arabic.json";
 import gradeThreeArabicCurriculum from "../../../data/curriculum/g3-arabic.json";
 import gradeFourArabicCurriculum from "../../../data/curriculum/g4-arabic.json";
+import gradeThreeScienceCurriculum from "../../../data/curriculum/g3-science.json";
+import gradeFourScienceCurriculum from "../../../data/curriculum/g4-science.json";
 import GameEngine from "./GameEngine.jsx";
 
 const curricula = {
@@ -22,6 +24,15 @@ const arabicCurricula = {
   2: gradeTwoArabicCurriculum,
   3: gradeThreeArabicCurriculum,
   4: gradeFourArabicCurriculum,
+};
+const scienceCurricula = {
+  3: gradeThreeScienceCurriculum,
+  4: gradeFourScienceCurriculum,
+};
+const curriculaBySubject = {
+  math: curricula,
+  arabic: arabicCurricula,
+  science: scienceCurricula,
 };
 const gradeNames = ["", "الأول", "الثاني", "الثالث", "الرابع"];
 const sections = [
@@ -139,12 +150,14 @@ export default function LessonViewer() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const subjectParam = searchParams.get("subject") || "math";
-  const subject = subjectParam === "arabic" ? "arabic" : "math";
+  const subject = Object.hasOwn(curriculaBySubject, subjectParam) ? subjectParam : "math";
   const gradeParam = Number(searchParams.get("grade") || "1");
-  const availableCurricula = subject === "arabic" ? arabicCurricula : curricula;
-  const grade = Object.hasOwn(availableCurricula, gradeParam) ? gradeParam : 1;
+  const availableCurricula = curriculaBySubject[subject];
+  const firstAvailableGrade = Number(Object.keys(availableCurricula)[0]);
+  const grade = Object.hasOwn(availableCurricula, gradeParam) ? gradeParam : firstAvailableGrade;
   const curriculum = availableCurricula[grade];
-  const subjectName = subject === "arabic" ? "اللغة العربية" : "رياضيات";
+  const subjectNames = { math: "رياضيات", arabic: "اللغة العربية", science: "العلوم والحياة" };
+  const subjectName = subjectNames[subject];
   const gradeOptions = Object.keys(availableCurricula).map(Number);
   const [sectionState, setSectionState] = useState({ lessonId: "u1-l1", section: "game" });
   const units = useMemo(() => getUnits(curriculum), [curriculum]);
@@ -155,7 +168,7 @@ export default function LessonViewer() {
   const activeSection = sectionState.lessonId === lesson.id ? sectionState.section : "game";
   const setActiveSection = (section) => setSectionState({ lessonId: lesson.id, section });
   const lessonPath = (id, selectedGrade = grade, selectedSubject = subject) => {
-    const subjectQuery = selectedSubject === "arabic" ? "&subject=arabic" : "";
+    const subjectQuery = selectedSubject === "math" ? "" : `&subject=${selectedSubject}`;
     return `/lesson/${id}?grade=${selectedGrade}${subjectQuery}`;
   };
   const changeGrade = (event) => {
@@ -201,7 +214,7 @@ export default function LessonViewer() {
 
       <section className="lesson-heading">
         <div className="lesson-heading-top">
-          <span className="unit-tag">{unit?.title || "رياضيات"} · {currentIndex + 1}/{allLessons.length}</span>
+          <span className="unit-tag">{unit?.title || subjectName} · {currentIndex + 1}/{allLessons.length}</span>
           <select aria-label="اختر درساً" value={lesson.id} onChange={changeLesson}>
             {units.map((unitOption) => (
               <optgroup key={unitOption.id} label={unitOption.title}>
@@ -211,6 +224,7 @@ export default function LessonViewer() {
           </select>
         </div>
         <h1>{lesson.title}</h1>
+        {lesson.isPlaceholder && <p className="placeholder-notice">محتوى وأنشطة تجريبية مبنية على عناوين فهرس الكتاب.</p>}
       </section>
 
       <nav className="section-tabs" aria-label="أقسام الدرس">

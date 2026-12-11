@@ -38,6 +38,7 @@
 .unit-tag { color: var(--green-deep); font-size: 12px; font-weight: 800; }
 .lesson-heading select { width: min(57%, 290px); min-height: 40px; padding: 5px 10px; border: 1px solid #dbe2d5; border-radius: 12px; background: var(--card); color: var(--ink); font-size: 12px; }
 .lesson-heading h1 { margin: 12px 0 2px; font-size: clamp(22px, 5vw, 30px); line-height: 1.35; }
+.placeholder-notice { margin: 8px 0 0; padding: 8px 11px; border-radius: 12px; background: #fff3d8; color: #80621f; font-size: 12px; line-height: 1.6; }
 
 .section-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 10px 0 16px; }
 .section-tab { display: grid; place-items: center; gap: 2px; min-width: 0; min-height: 62px; padding: 6px 2px; border: 1px solid transparent; border-radius: 15px; background: rgba(255,255,255,.68); color: var(--muted); font-size: 11px; font-weight: 800; transition: background .18s ease, transform .18s ease, color .18s ease; }
@@ -84,7 +85,7 @@
 .matching-column { display: grid; align-content: start; gap: 9px; min-width: 0; }
 .matching-column h3 { margin: 0 0 2px; color: var(--muted); font-size: 12px; text-align: center; }
 .matching-connector { color: #a4bb8e; font-size: 24px; text-align: center; }
-.match-card { display: grid; place-items: center; min-width: 0; min-height: 66px; padding: 8px 4px; border: 2px dashed #cadbb9; border-radius: 16px; background: #f7faef; font-size: 20px; font-weight: 800; text-align: center; overflow-wrap: anywhere; transition: background .2s ease, border-color .2s ease; }
+.match-card { display: grid; place-items: center; min-width: 0; min-height: 66px; padding: 8px 4px; border: 2px dashed #cadbb9; border-radius: 16px; background: #f7faef; font-size: clamp(13px, 3.8vw, 17px); font-weight: 800; line-height: 1.45; text-align: center; overflow-wrap: anywhere; transition: background .2s ease, border-color .2s ease; }
 .match-card.can-drop,.sort-slot.can-drop { border-color: #81a959; background: #edf6e3; }
 .match-card.is-matched { border-style: solid; border-color: #94bd71; background: #e6f2da; }
 .matching-column button { cursor: grab; }

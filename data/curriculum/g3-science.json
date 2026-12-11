@@ -1,0 +1,238 @@
+{
+  "grade": 3,
+  "subject": "science",
+  "title": "العلوم والحياة للصف الثالث",
+  "totalLessons": 18,
+  "sources": [
+    "علوم/الصف الثالث/علوم الصف الثالث الفصل الاول .pdf",
+    "علوم/الصف الثالث/علوم الصف الثالث الفصل الثاني .pdf"
+  ],
+  "units": [
+    {
+      "id": "u1-science",
+      "title": "النباتات",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u1-science-l1",
+          "title": "أجزاء النبات ووظائفها",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف أجزاء النبات الرئيسة.", "أربط كل جزء بوظيفته."],
+          "video": {"title": "أجزاء النبات ووظائفها", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مختبر أجزاء النبات", "prompt": "طابق كل جزء بوظيفته.", "leftLabel": "جزء النبات", "rightLabel": "وظيفته", "pairs": [{"left": "الجذر", "right": "يثبت النبات ويمتص الماء"}, {"left": "الساق", "right": "يحمل أجزاء النبات"}, {"left": "الورقة", "right": "تصنع الغذاء للنبات"}]},
+          "assessment": [{"question": "أي جزء يمتص الماء من التربة؟", "correct": "الجذر"}],
+          "worksheet": {"title": "ارسم نباتاً واكتب أسماء أجزائه.", "printable": true}
+        },
+        {
+          "id": "u1-science-l2",
+          "title": "البذور",
+          "isPlaceholder": true,
+          "objectives": ["ألاحظ تنوع البذور.", "أتعرف دور البذرة في تكوين نبات جديد."],
+          "video": {"title": "البذور", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مجموعة البذور", "prompt": "طابق البذرة بمعلومة عنها.", "leftLabel": "البذرة", "rightLabel": "معلومة", "pairs": [{"left": "بذرة الفاصولياء", "right": "تنبت في ظروف مناسبة"}, {"left": "قشرة البذرة", "right": "تحمي ما بداخلها"}, {"left": "بذرة صغيرة", "right": "قد تنمو إلى نبتة"}]},
+          "assessment": [{"question": "ما الذي يمكن أن تنمو منه نبتة جديدة؟", "correct": "البذرة"}],
+          "worksheet": {"title": "ارسم بذرتين مختلفتين في الشكل أو الحجم.", "printable": true}
+        },
+        {
+          "id": "u1-science-l3",
+          "title": "الإنبات وشروطه",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف بعض شروط إنبات البذور.", "أتابع تغير البذرة بالملاحظة."],
+          "video": {"title": "الإنبات وشروطه", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "رحلة الإنبات", "prompt": "طابق شرط الإنبات بما يساعده.", "leftLabel": "الشرط", "rightLabel": "أثره", "pairs": [{"left": "الماء", "right": "يساعد البذرة على بدء النمو"}, {"left": "الهواء", "right": "يوفر الأكسجين للبذرة"}, {"left": "الدفء المناسب", "right": "يساعد على حدوث الإنبات"}]},
+          "assessment": [{"question": "اذكر شرطاً يساعد البذرة على الإنبات.", "correct": "الماء أو الهواء أو الدفء المناسب"}],
+          "worksheet": {"title": "ارسم مراحل إنبات بذرة.", "printable": true}
+        },
+        {
+          "id": "u1-science-l4",
+          "title": "العناية بالنبات",
+          "isPlaceholder": true,
+          "objectives": ["أذكر حاجات النبات الأساسية.", "أختار سلوكاً يحافظ على النباتات."],
+          "video": {"title": "العناية بالنبات", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "ممرضة النباتات", "prompt": "طابق حاجة النبات بما يساعد على نموه.", "leftLabel": "حاجة النبات", "rightLabel": "ما يساعد", "pairs": [{"left": "الماء", "right": "نسقيه بقدر حاجته"}, {"left": "الضوء", "right": "نضعه في مكان مضيء"}, {"left": "التربة", "right": "نحافظ على تربته مناسبة"}]},
+          "assessment": [{"question": "كيف نعتني بنبتة دون هدر الماء؟", "correct": "نسقيها بقدر حاجتها"}],
+          "worksheet": {"title": "اكتب أو ارسم طريقة للعناية بنبات.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u2-science",
+      "title": "الأرض وثرواتها",
+      "semester": "first",
+      "lessons": [
+        {
+          "id": "u2-science-l1",
+          "title": "طبقات الأرض",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف أن للأرض طبقات.", "أرتب الطبقات من الخارج إلى الداخل."],
+          "video": {"title": "طبقات الأرض", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "رحلة إلى داخل الأرض", "prompt": "طابق طبقة الأرض بوصفها المبسط.", "leftLabel": "الطبقة", "rightLabel": "وصفها", "pairs": [{"left": "القشرة", "right": "الطبقة الخارجية الصلبة"}, {"left": "الوشاح", "right": "طبقة تحت القشرة"}, {"left": "اللب", "right": "الجزء الأعمق"}]},
+          "assessment": [{"question": "ما الطبقة الخارجية للأرض؟", "correct": "القشرة"}],
+          "worksheet": {"title": "ارسم طبقات الأرض في مقطع مبسط.", "printable": true}
+        },
+        {
+          "id": "u2-science-l2",
+          "title": "مكونات القشرة الأرضية",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف مكونات في القشرة الأرضية.", "ألاحظ اختلاف الصخور والتربة."],
+          "video": {"title": "مكونات القشرة الأرضية", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مستكشف الصخور والتربة", "prompt": "طابق مكون القشرة بوصفه.", "leftLabel": "المكون", "rightLabel": "وصف", "pairs": [{"left": "الصخور", "right": "مواد صلبة من الأرض"}, {"left": "التربة", "right": "تساعد نباتات كثيرة على النمو"}, {"left": "المعادن", "right": "مواد طبيعية في الصخور"}]},
+          "assessment": [{"question": "ما المادة التي تنمو فيها نباتات كثيرة؟", "correct": "التربة"}],
+          "worksheet": {"title": "ارسم عينة صخر وتربة ولاحظ الفرق.", "printable": true}
+        },
+        {
+          "id": "u2-science-l3",
+          "title": "الثروات الطبيعية",
+          "isPlaceholder": true,
+          "objectives": ["أذكر أمثلة على الثروات الطبيعية.", "أميز مورداً متجدداً من مورد غير متجدد."],
+          "video": {"title": "الثروات الطبيعية", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "كنوز الطبيعة", "prompt": "طابق المورد الطبيعي بوصفه.", "leftLabel": "المورد", "rightLabel": "صفة أو استخدام", "pairs": [{"left": "ضوء الشمس", "right": "مصدر طاقة متجدد"}, {"left": "الماء", "right": "نحتاجه للحياة"}, {"left": "الصخور", "right": "نستخدمها في البناء"}]},
+          "assessment": [{"question": "اذكر مورداً طبيعياً متجدداً.", "correct": "ضوء الشمس"}],
+          "worksheet": {"title": "ارسم موردين طبيعيين ونفع كل منهما.", "printable": true}
+        },
+        {
+          "id": "u2-science-l4",
+          "title": "دورة الماء في الطبيعة",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف مراحل مبسطة من دورة الماء.", "أصف دور الشمس في تبخر الماء."],
+          "video": {"title": "دورة الماء في الطبيعة", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "رحلة قطرة ماء", "prompt": "طابق مرحلة دورة الماء بوصفها.", "leftLabel": "المرحلة", "rightLabel": "ماذا يحدث؟", "pairs": [{"left": "التبخر", "right": "يسخن الماء ويتحول إلى بخار"}, {"left": "التكاثف", "right": "يتجمع البخار في السحب"}, {"left": "الهطول", "right": "يعود الماء إلى الأرض"}]},
+          "assessment": [{"question": "ما الذي يساعد ماء البحار على التبخر؟", "correct": "حرارة الشمس"}],
+          "worksheet": {"title": "ارسم دورة الماء بثلاث مراحل.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u3-science",
+      "title": "التكيف في الكائنات الحية",
+      "semester": "second",
+      "lessons": [
+        {
+          "id": "u3-science-l1",
+          "title": "البيئات",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف بيئات تعيش فيها كائنات مختلفة.", "أربط الكائن الحي ببيئته."],
+          "video": {"title": "البيئات", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "أين أعيش؟", "prompt": "طابق الكائن الحي بالبيئة الملائمة.", "leftLabel": "الكائن", "rightLabel": "البيئة", "pairs": [{"left": "سمكة", "right": "الماء"}, {"left": "جمل", "right": "البيئة الصحراوية"}, {"left": "ضفدع", "right": "مكان رطب قرب الماء"}]},
+          "assessment": [{"question": "في أي بيئة تعيش السمكة؟", "correct": "الماء"}],
+          "worksheet": {"title": "ارسم كائناً حياً في بيئته.", "printable": true}
+        },
+        {
+          "id": "u3-science-l2",
+          "title": "التكيف",
+          "isPlaceholder": true,
+          "objectives": ["أشرح معنى التكيف بكلمات بسيطة.", "أتعرف كيف تساعد صفة الكائن على العيش."],
+          "video": {"title": "التكيف", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "صفات تساعد على العيش", "prompt": "طابق الصفة بالفائدة التي تقدمها.", "leftLabel": "الصفة", "rightLabel": "الفائدة", "pairs": [{"left": "فراء كثيف", "right": "يساعد على الدفء"}, {"left": "لون قريب من البيئة", "right": "يساعد على الاختباء"}, {"left": "قدم عريضة", "right": "تساعد على الحركة فوق الرمل"}]},
+          "assessment": [{"question": "كيف تساعد الصفة الملائمة الكائن الحي؟", "correct": "تساعده على العيش في بيئته"}],
+          "worksheet": {"title": "ارسم صفة تساعد حيواناً على العيش.", "printable": true}
+        },
+        {
+          "id": "u3-science-l3",
+          "title": "التكيف عند النباتات",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف صفات تساعد النباتات على العيش.", "أربط شكل النبات ببيئته."],
+          "video": {"title": "التكيف عند النباتات", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "نباتات وبيئاتها", "prompt": "طابق صفة النبات بما تساعده عليه.", "leftLabel": "الصفة", "rightLabel": "الفائدة", "pairs": [{"left": "جذور عميقة", "right": "الوصول إلى الماء في التربة"}, {"left": "أوراق صغيرة", "right": "تقليل فقد الماء عند بعض النباتات"}, {"left": "أشواك الصبار", "right": "حماية النبات وتقليل فقد الماء"}]},
+          "assessment": [{"question": "كيف تساعد جذوراً عميقة بعض النباتات؟", "correct": "تصل إلى الماء في التربة"}],
+          "worksheet": {"title": "ارسم نباتاً مناسباً لبيئة جافة.", "printable": true}
+        },
+        {
+          "id": "u3-science-l4",
+          "title": "التكيف عند الحيوانات",
+          "isPlaceholder": true,
+          "objectives": ["ألاحظ صفات تكيف لدى الحيوانات.", "أربط الصفة بالغذاء أو الحركة أو الحماية."],
+          "video": {"title": "التكيف عند الحيوانات", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "حيوانات بصفات مميزة", "prompt": "طابق الحيوان بصفة تساعده.", "leftLabel": "الحيوان", "rightLabel": "الصفة", "pairs": [{"left": "بطة", "right": "أقدام تساعدها على السباحة"}, {"left": "أرنب", "right": "أذنان تساعدانه على سماع الأصوات"}, {"left": "سلحفاة", "right": "صدفة تحمي جسمها"}]},
+          "assessment": [{"question": "ما فائدة صدفة السلحفاة؟", "correct": "تحمي جسمها"}],
+          "worksheet": {"title": "ارسم حيواناً وصفة تساعده على العيش.", "printable": true}
+        },
+        {
+          "id": "u3-science-l5",
+          "title": "التكيف عند الإنسان",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف طرق تكيف الإنسان مع الظروف المختلفة.", "أختار لباساً أو سلوكاً مناسباً للطقس."],
+          "video": {"title": "التكيف عند الإنسان", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "نستعد للطقس", "prompt": "طابق حالة الطقس بما يلائمها.", "leftLabel": "الطقس", "rightLabel": "ما يناسبه", "pairs": [{"left": "جو بارد", "right": "ملابس دافئة"}, {"left": "جو مشمس", "right": "ظل وغطاء للرأس"}, {"left": "مطر", "right": "مظلة أو معطف مناسب"}]},
+          "assessment": [{"question": "ماذا نرتدي في يوم بارد؟", "correct": "ملابس دافئة"}],
+          "worksheet": {"title": "ارسم لباساً مناسباً لحالة طقس تختارها.", "printable": true}
+        },
+        {
+          "id": "u3-science-l6",
+          "title": "أغراض التكيف",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف فوائد التكيف للكائنات الحية.", "أربط التكيف بالحماية والحصول على الغذاء."],
+          "video": {"title": "أغراض التكيف", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "كيف يفيد التكيف؟", "prompt": "طابق الصفة بالغاية التي تساعد على تحقيقها.", "leftLabel": "الصفة", "rightLabel": "الغاية", "pairs": [{"left": "لون التمويه", "right": "الحماية أو الاختباء"}, {"left": "منقار مناسب", "right": "الحصول على الغذاء"}, {"left": "أطراف قوية", "right": "الحركة في البيئة"}]},
+          "assessment": [{"question": "اذكر غاية واحدة من التكيف.", "correct": "الحماية أو الحركة أو الحصول على الغذاء"}],
+          "worksheet": {"title": "ارسم تكيفاً يساعد كائناً حياً.", "printable": true}
+        }
+      ]
+    },
+    {
+      "id": "u4-science",
+      "title": "المادة والحرارة",
+      "semester": "second",
+      "lessons": [
+        {
+          "id": "u4-science-l1",
+          "title": "الخصائص الطبيعية للمواد",
+          "isPlaceholder": true,
+          "objectives": ["ألاحظ خصائص مواد مختلفة.", "أختار مادة مناسبة لاستخدام بسيط."],
+          "video": {"title": "الخصائص الطبيعية للمواد", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مختبر المواد", "prompt": "طابق المادة بالخاصية المناسبة.", "leftLabel": "المادة", "rightLabel": "خاصية", "pairs": [{"left": "الزجاج", "right": "شفاف وقابل للكسر"}, {"left": "الخشب", "right": "صلب ويمكن تشكيله"}, {"left": "القماش", "right": "مرن وناعم"}]},
+          "assessment": [{"question": "أي مادة يمكن رؤية الأشياء من خلالها؟", "correct": "الزجاج الشفاف"}],
+          "worksheet": {"title": "قارن بين مادتين من حولك.", "printable": true}
+        },
+        {
+          "id": "u4-science-l2",
+          "title": "الحرارة وأهميتها",
+          "isPlaceholder": true,
+          "objectives": ["أذكر مصادر للحرارة.", "أتعرف استخدامات الحرارة في الحياة اليومية."],
+          "video": {"title": "الحرارة وأهميتها", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "مصادر واستخدامات الحرارة", "prompt": "طابق مصدر الحرارة باستخدامه.", "leftLabel": "المصدر", "rightLabel": "استخدام", "pairs": [{"left": "الشمس", "right": "تدفئ الأرض وتضيئها"}, {"left": "موقد آمن", "right": "يساعد على طهي الطعام"}, {"left": "مدفأة", "right": "تدفئ الغرفة عند الحاجة"}]},
+          "assessment": [{"question": "اذكر مصدراً طبيعياً للحرارة.", "correct": "الشمس"}],
+          "worksheet": {"title": "ارسم استخداماً آمناً للحرارة.", "printable": true}
+        },
+        {
+          "id": "u4-science-l3",
+          "title": "أثر الحرارة على المواد",
+          "isPlaceholder": true,
+          "objectives": ["ألاحظ تغيرات تحدث للمواد عند تسخينها أو تبريدها.", "أتعرف أن الحرارة قد تغير حالة بعض المواد."],
+          "video": {"title": "أثر الحرارة على المواد", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "تغيرات المادة", "prompt": "طابق تأثير الحرارة بالتغير الذي يحدث.", "leftLabel": "التأثير", "rightLabel": "التغير", "pairs": [{"left": "تسخين الثلج", "right": "ينصهر إلى ماء"}, {"left": "تبريد الماء", "right": "يتجمد في ظروف مناسبة"}, {"left": "تسخين الماء", "right": "يتبخر جزء منه"}]},
+          "assessment": [{"question": "ماذا يحدث للثلج عند اكتساب الحرارة؟", "correct": "ينصهر ويتحول إلى ماء"}],
+          "worksheet": {"title": "ارسم تغيراً واحداً يحدث بفعل الحرارة.", "printable": true}
+        },
+        {
+          "id": "u4-science-l4",
+          "title": "ضربة الشمس",
+          "isPlaceholder": true,
+          "objectives": ["أتعرف بعض علامات الإجهاد الحراري.", "أختار سلوكاً وقائياً وأطلب مساعدة بالغ."],
+          "video": {"title": "ضربة الشمس", "type": "placeholder"},
+          "gameType": "matching",
+          "game": {"title": "سلامة في الجو الحار", "prompt": "طابق الموقف بالتصرف الوقائي المناسب.", "leftLabel": "الموقف", "rightLabel": "التصرف", "pairs": [{"left": "حرارة شديدة", "right": "البقاء في الظل قدر الإمكان"}, {"left": "نشاط في الخارج", "right": "شرب الماء وأخذ استراحة"}, {"left": "شعور بالتعب أو الدوار", "right": "إخبار بالغ وطلب المساعدة"}]},
+          "assessment": [{"question": "ماذا تفعل إذا شعرت بدوار في الحر؟", "correct": "أخبر بالغاً وأطلب المساعدة"}],
+          "worksheet": {"title": "اكتب نصيحة للسلامة في يوم شديد الحرارة.", "printable": true}
+        }
+      ]
+    }
+  ]
+}
