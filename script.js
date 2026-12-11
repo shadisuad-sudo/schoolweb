@@ -315,6 +315,35 @@ window.LessonGames = (function () {
       const places = game.places || (type === "build_city_large"
         ? [{ key: "10000", label: "عشرات الألوف", icon: "🏢" }, { key: "1000", label: "الألوف", icon: "🏬" }, { key: "100", label: "المئات", icon: "🏠" }, { key: "10", label: "العشرات", icon: "🏡" }, { key: "1", label: "الآحاد", icon: "🏘️" }]
         : [{ key: "1000", label: "الألوف", icon: "🏢" }, { key: "100", label: "المئات", icon: "🏬" }, { key: "10", label: "العشرات", icon: "🏠" }, { key: "1", label: "الآحاد", icon: "🏡" }]);
+      if (type === "build_city") {
+        const lots = places.map(function (place, index) {
+          const center = 45 + index * 90;
+          return '<g class="city-svg-lot" data-city-place="' + place.key + '" role="button" tabindex="0" aria-label="حي ' +
+            escapeHtml(place.label) + '"><rect class="city-lot-card" x="' + (center - 41) + '" y="35" width="82" height="165" rx="15"/>' +
+            '<path d="M' + (center - 25) + ' 96v-26l25-19 25 19v26z" fill="#F3CD84" stroke="#76502F" stroke-width="3"/>' +
+            '<path d="m' + (center - 30) + ' 71 30-24 30 24" fill="#CF7650" stroke="#76502F" stroke-width="4" stroke-linejoin="round"/>' +
+            '<rect x="' + (center - 6) + '" y="78" width="12" height="18" rx="2" fill="#90BED2"/>' +
+            '<text class="city-lot-label" x="' + center + '" y="119" text-anchor="middle">' + escapeHtml(place.label) + '</text>' +
+            '<text class="city-lot-count" x="' + center + '" y="140" text-anchor="middle" data-city-count="' + place.key + '">٠</text>' +
+            '<g data-city-blocks="' + place.key + '" transform="translate(' + (center - 20) + ' 176)"></g></g>';
+        }).join("");
+        const supplies = places.map(function (place) {
+          return '<button type="button" class="interactive-piece city-building-piece" draggable="true" data-piece="' + place.key +
+            '" aria-label="مكعب خشبي بقيمة ' + place.key + '"><svg viewBox="0 0 70 58" role="img" aria-label="مكعب خشبي ' +
+            place.key + '"><path d="m8 18 27-13 27 13-27 14z" fill="#E7B76B" stroke="#79562E" stroke-width="3"/>' +
+            '<path d="M8 18v27l27 9V32z" fill="#B97943" stroke="#79562E" stroke-width="3"/>' +
+            '<path d="M35 32v22l27-9V18z" fill="#D99A57" stroke="#79562E" stroke-width="3"/>' +
+            '<text x="35" y="26" text-anchor="middle" font-size="12" font-weight="900" fill="#24324A">' + place.key + '</text></svg></button>';
+        }).join("");
+        return '<p class="game-prompt">' + prompt + '</p><div class="city-target">العدد المطلوب <strong>' + targetValue +
+          '</strong></div><div class="city-scene"><svg class="city-ground-svg" viewBox="0 0 360 236" role="img" aria-label="أرض خضراء لبناء مدينة من مكعبات المنازل">' +
+          '<rect width="360" height="236" rx="20" fill="#DFF4FF"/><circle cx="318" cy="27" r="15" fill="#FFE17A"/>' +
+          '<path d="M0 94q70-19 140 0t140 0 80 0v142H0z" fill="#8BCB70"/><path d="M0 127q90-20 180 0t180 0v109H0z" fill="#72B95D"/>' +
+          '<g class="city-success-mark" data-city-success aria-hidden="true"><circle cx="326" cy="58" r="21" fill="#4D9A42"/>' +
+          '<path d="m315 58 8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+          lots + '</svg></div><p class="city-number">المجموع المبني: <strong data-city-number>٠</strong></p><div class="interactive-pieces city-block-supply">' +
+          supplies + '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
+      }
       return '<p class="game-prompt">' + prompt + '</p><div class="city-target">العدد المطلوب <strong>' + targetValue +
         '</strong></div><div class="city-ground" data-city-ground>' + places.map(function (place) {
           return '<button type="button" class="city-lot" data-city-place="' + place.key + '"><span>' + cityBuilding(place) +
@@ -327,18 +356,30 @@ window.LessonGames = (function () {
         '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "interactive_scale") {
+      const target = Number(game.targetValue || 125);
+      const referenceBoxes = Number(game.referenceBoxes || 0);
+      const referenceValue = Number(game.boxValue || 1000);
+      const rightBoxes = Array.from({ length: referenceBoxes }, function (_, index) {
+        return '<g data-scale-reference-box transform="translate(' + (186 + index * 15) + ' 81)"><rect width="13" height="20" rx="2" fill="#D99A57" stroke="#79562E" stroke-width="2"/>' +
+          '<text x="6.5" y="13" text-anchor="middle" textLength="10" lengthAdjust="spacingAndGlyphs" font-size="7" font-weight="800" fill="#24324A">' +
+          escapeHtml(referenceValue) + '</text></g>';
+      }).join("");
       return '<p class="game-prompt">' + prompt + '</p><div class="scale-target">الوزن المطلوب <strong>' + targetValue +
         '</strong></div><div class="scale-scene"><svg class="scale-svg" viewBox="0 0 300 180" role="img" aria-label="ميزان بكفتين قابل للاتزان">' +
         '<path d="M150 91 113 165h74z" fill="#D39A42" stroke="#9D6B2F" stroke-width="3"/><g data-scale-beam transform="rotate(' +
-        Math.max(-18, Math.min(18, (Number(game.targetValue || 125)) / 8)) + ' 150 40)"><rect x="35" y="31" width="230" height="15" rx="7" fill="#8B5E3C"/>' +
+        Math.max(-18, Math.min(18, target / 8)) + ' 150 40)"><rect x="35" y="31" width="230" height="15" rx="7" fill="#8B5E3C"/>' +
         '<path d="M65 45 45 102M85 45 105 102M215 45 195 102M235 45 255 102" stroke="#79562E" stroke-width="3"/>' +
         '<path d="M35 102Q75 141 115 102zM185 102Q225 141 265 102z" fill="#FFF4D8" stroke="#B88340" stroke-width="4"/>' +
         '<g data-scale-pan><text x="75" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#24324A">أوزانك</text>' +
         '<text x="75" y="143" text-anchor="middle" font-size="17" font-weight="800" fill="#24324A" data-scale-total>٠</text>' +
-        '<text x="75" y="158" text-anchor="middle" font-size="10" fill="#79542C" data-scale-items></text></g>' +
+        '<g data-scale-weights></g></g>' +
         '<text x="225" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#24324A">الوزن</text>' +
-        '<text x="225" y="145" text-anchor="middle" font-size="19" font-weight="800" fill="#24324A">' + targetValue + '</text></g>' +
-        '<circle cx="150" cy="40" r="8" fill="#F2C879" stroke="#79562E" stroke-width="3"/></svg></div><div class="interactive-pieces">' + pieces +
+        (referenceBoxes ? '<text x="225" y="145" text-anchor="middle" font-size="13" font-weight="800" fill="#24324A">' +
+          referenceBoxes + ' × ' + referenceValue + '</text>' + rightBoxes :
+          '<text x="225" y="145" text-anchor="middle" font-size="19" font-weight="800" fill="#24324A">' + targetValue + '</text>') +
+        '</g><circle cx="150" cy="40" r="8" fill="#F2C879" stroke="#79562E" stroke-width="3"/>' +
+        '<g class="scene-success-mark" data-scale-success aria-hidden="true"><circle cx="150" cy="15" r="14" fill="#4D9A42"/>' +
+        '<path d="m143 15 5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="interactive-pieces">' + pieces +
         '</div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "multiplication_lab") {
@@ -441,6 +482,52 @@ window.LessonGames = (function () {
         '</div></div><p class="game-feedback" role="status" aria-live="polite"></p>';
     }
     if (type === "line_ray_builder" || type === "triangle_connect") {
+      if (type === "triangle_connect") {
+        const sides = [
+          "M55 150 160 35",
+          "M160 35 265 150",
+          "M265 150 55 150"
+        ];
+        return '<p class="game-prompt">' + prompt + '</p><div class="triangle-workshop"><svg class="triangle-board" viewBox="0 0 320 205" role="img" aria-label="لوحة بناء مثلث من ثلاثة أعواد خشبية">' +
+          '<rect x="5" y="5" width="310" height="195" rx="20" fill="#F3E2C6"/><path d="M18 178h284" stroke="#D3B184" stroke-width="4" stroke-linecap="round"/>' +
+          sides.map(function (side, index) {
+            return '<g class="triangle-side" data-rod-slot="' + index + '" role="button" tabindex="0" aria-label="ضع عوداً على الضلع ' + (index + 1) + '">' +
+              '<path class="triangle-side-guide" d="' + side + '"/><path class="triangle-side-hit" d="' + side + '"/><path class="triangle-built-rod" d="' + side + '"/></g>';
+          }).join("") +
+          '<circle class="triangle-vertex" cx="55" cy="150" r="11"/><circle class="triangle-vertex" cx="160" cy="35" r="11"/><circle class="triangle-vertex" cx="265" cy="150" r="11"/>' +
+          '<g class="triangle-success-mark" data-triangle-success aria-hidden="true"><circle cx="284" cy="30" r="18" fill="#4D9A42"/>' +
+          '<path d="m275 30 6 6 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>' +
+          '<div class="wood-rod-supply" aria-label="أعواد خشبية للسحب">' + [0, 1, 2].map(function (index) {
+            return '<button type="button" class="wood-rod" draggable="true" data-wood-rod="' + index + '" data-piece="rod-' + index +
+              '" aria-label="عود خشبي ' + (index + 1) + '"><svg viewBox="0 0 110 30" aria-hidden="true"><path d="M10 15h90" stroke="#9A6138" stroke-width="13" stroke-linecap="round"/>' +
+              '<path d="M15 11h80" stroke="#D7A36A" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="15" r="5" fill="#E0B37A"/>' +
+              '<circle cx="98" cy="15" r="5" fill="#7B492C"/></svg></button>';
+          }).join("") + '</div></div><p class="triangle-build-count">الأضلاع المكتملة: <strong data-triangle-count>٠/٣</strong></p>' +
+          '<p class="game-feedback" role="status" aria-live="polite"></p>';
+      }
+      if (game.scene === "road") {
+        return '<p class="game-prompt">' + prompt + '</p><div class="road-scene"><svg class="road-map" viewBox="0 0 320 220" role="img" aria-label="خريطة طريق مستقيم وطريق منحني بين البيت والمدرسة">' +
+          '<rect width="320" height="220" rx="18" fill="#DFF2FF"/><circle cx="270" cy="32" r="18" fill="#FFE17A"/>' +
+          '<path d="M0 126q80-24 160 0t160 0v94H0z" fill="#9BCB79"/><path d="M0 177q80-18 160 0t160 0" fill="none" stroke="#82B45F" stroke-width="3"/>' +
+          '<path d="M73 91H252" stroke="#77818A" stroke-width="28" stroke-linecap="round"/><path d="M73 91H252" stroke="#FFF1B6" stroke-width="3" stroke-dasharray="14 12"/>' +
+          '<path d="M73 146Q155 204 252 146" fill="none" stroke="#77818A" stroke-width="28" stroke-linecap="round"/>' +
+          '<path d="M73 146Q155 204 252 146" fill="none" stroke="#FFF1B6" stroke-width="3" stroke-dasharray="14 12"/>' +
+          '<path class="road-hit-target" data-road-route="straight" d="M73 91H252"/><path class="road-hit-target" data-road-route="curved" d="M73 146Q155 204 252 146"/>' +
+          '<path d="m18 73 28-23 28 23v32H18z" fill="#F3CD84" stroke="#76502F" stroke-width="3"/><path d="m12 74 34-28 34 28" fill="#CF7650" stroke="#76502F" stroke-width="5"/>' +
+          '<rect x="39" y="82" width="15" height="23" fill="#90BED2"/><text x="46" y="121" text-anchor="middle" font-size="12" font-weight="800" fill="#24324A">البيت</text>' +
+          '<path d="M252 62h48v43h-48z" fill="#F8F5E9" stroke="#52647C" stroke-width="3"/><path d="M246 62h60l-8-13h-44z" fill="#E97B67"/>' +
+          '<rect x="261" y="72" width="10" height="12" fill="#9CD3E8"/><rect x="278" y="72" width="10" height="12" fill="#9CD3E8"/>' +
+          '<rect x="270" y="88" width="12" height="17" fill="#C88D55"/><text x="276" y="121" text-anchor="middle" font-size="12" font-weight="800" fill="#24324A">المدرسة</text>' +
+          '<text x="160" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#24324A">مستقيم</text>' +
+          '<text x="160" y="207" text-anchor="middle" font-size="11" font-weight="800" fill="#24324A">منحني</text>' +
+          '<g class="road-success-mark" data-road-success aria-hidden="true"><circle cx="292" cy="25" r="17" fill="#4D9A42"/><path d="m284 25 6 6 11-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>' +
+          '<button type="button" class="road-car" data-road-car aria-label="اسحب السيارة من البيت إلى المدرسة"><svg viewBox="0 0 90 55" role="img" aria-label="سيارة صغيرة">' +
+          '<path d="M12 34 18 20q3-7 11-7h27q7 0 12 7l8 14v10H12z" fill="#F28C55" stroke="#77482F" stroke-width="3"/>' +
+          '<path d="m28 17-5 12h38l-8-12z" fill="#BCE4F3" stroke="#77482F" stroke-width="2"/>' +
+          '<circle cx="27" cy="44" r="8" fill="#35445C"/><circle cx="63" cy="44" r="8" fill="#35445C"/>' +
+          '<circle cx="27" cy="44" r="3" fill="#E6EDF2"/><circle cx="63" cy="44" r="3" fill="#E6EDF2"/></svg></button></div>' +
+          '<p class="game-feedback" role="status" aria-live="polite"></p>';
+      }
       const points = game.points || [[40, 130], [150, 40], [260, 130]];
       const guide = type === "triangle_connect"
         ? '<polyline class="connect-guide" points="' + points.map(function (point) { return point.join(","); }).join(" ") + " " + points[0].join(",") + '"/>'
@@ -692,6 +779,57 @@ window.LessonGames = (function () {
 
   function bindInteractive(root, type, game, showFeedback) {
     let selectedPiece = null;
+    function enablePointerDrop(pieceSelector, targetSelector, onPlace) {
+      root.querySelectorAll(pieceSelector).forEach(function (item) {
+        let pointerId = null;
+        let startX = 0;
+        let startY = 0;
+        item.addEventListener("pointerdown", function (event) {
+          if (event.button !== 0 || item.disabled) return;
+          event.preventDefault();
+          pointerId = event.pointerId;
+          startX = event.clientX;
+          startY = event.clientY;
+          item.classList.add("is-dragging");
+          item.setPointerCapture(pointerId);
+        });
+        item.addEventListener("pointermove", function (event) {
+          if (event.pointerId !== pointerId) return;
+          item.style.transform = "translate3d(" + (event.clientX - startX) + "px," +
+            (event.clientY - startY) + "px,0) scale(1.05)";
+        });
+        function finish(event, place) {
+          if (event.pointerId !== pointerId) return;
+          const target = place ? document.elementFromPoint(event.clientX, event.clientY)?.closest(targetSelector) : null;
+          item.classList.remove("is-dragging");
+          item.style.transform = "";
+          pointerId = null;
+          if (target && root.contains(target)) onPlace(item.dataset.piece || item.dataset.woodRod || item.dataset.roadCar, target);
+        }
+        item.addEventListener("pointerup", function (event) { finish(event, true); });
+        item.addEventListener("pointercancel", function (event) { finish(event, false); });
+      });
+    }
+
+    function playSuccessSound() {
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) return;
+      const audio = new AudioContextConstructor();
+      const oscillator = audio.createOscillator();
+      const volume = audio.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(740, audio.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(1100, audio.currentTime + 0.18);
+      volume.gain.setValueAtTime(0.0001, audio.currentTime);
+      volume.gain.exponentialRampToValueAtTime(0.16, audio.currentTime + 0.025);
+      volume.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.38);
+      oscillator.connect(volume);
+      volume.connect(audio.destination);
+      oscillator.start();
+      oscillator.stop(audio.currentTime + 0.4);
+      oscillator.addEventListener("ended", function () { audio.close(); }, { once: true });
+    }
+
     function connectPieces(pieceSelector, targetSelector, onPlace) {
       root.querySelectorAll(pieceSelector).forEach(function (item) {
         item.addEventListener("click", function () {
@@ -720,7 +858,51 @@ window.LessonGames = (function () {
       });
     }
 
-    if (type === "build_city" || type === "build_city_large" || type === "place_value_blocks") {
+    if (type === "build_city") {
+      const counts = {};
+      const target = Number(game.targetValue || game.target || 0);
+      function update(place) {
+        counts[place] = (counts[place] || 0) + 1;
+        const digit = Math.floor(target / Number(place)) % 10;
+        if (counts[place] > digit) {
+          counts[place] -= 1;
+          showFeedback("تحقق من عدد المكعبات في هذه المنزلة.", false);
+          return;
+        }
+        const blockGroup = root.querySelector('[data-city-blocks="' + place + '"]');
+        const blockIndex = counts[place] - 1;
+        const block = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        block.setAttribute("class", "city-added-block");
+        block.setAttribute("x", String((blockIndex % 3) * 13));
+        block.setAttribute("y", String(-Math.floor(blockIndex / 3) * 13));
+        block.setAttribute("width", "11");
+        block.setAttribute("height", "11");
+        block.setAttribute("rx", "2");
+        blockGroup.appendChild(block);
+        root.querySelector('[data-city-count="' + place + '"]').textContent = String(counts[place]);
+        const built = Object.keys(counts).reduce(function (sum, key) { return sum + counts[key] * Number(key); }, 0);
+        root.querySelector("[data-city-number]").textContent = String(built);
+        const complete = built === target && Object.keys(counts).every(function (key) {
+          return counts[key] === Math.floor(target / Number(key)) % 10;
+        });
+        if (complete) {
+          root.querySelector("[data-city-success]").classList.add("is-visible");
+          playSuccessSound();
+        }
+        showFeedback(complete ? "أحسنت! اكتمل بناء المدينة. ✓" : "أضف مكعبات إلى المنازل الأخرى.", complete);
+      }
+      connectPieces("[data-piece]", "[data-city-place]", function (value, targetLot) {
+        if (value === targetLot.dataset.cityPlace) update(value);
+        else showFeedback("ضع المكعب في الحي الذي يحمل قيمة منزلته.", false);
+      });
+      enablePointerDrop("[data-piece]", "[data-city-place]", function (value, targetLot) {
+        if (value === targetLot.dataset.cityPlace) update(value);
+        else showFeedback("ضع المكعب في الحي الذي يحمل قيمة منزلته.", false);
+      });
+      return;
+    }
+
+    if (type === "build_city_large" || type === "place_value_blocks") {
       const counts = {};
       const target = Number(game.targetValue || game.target || 0);
       function update(place) {
@@ -754,19 +936,56 @@ window.LessonGames = (function () {
           "rotate(" + Math.max(-18, Math.min(18, (target - total) / 8)) + " 150 40)");
       }
       updateBeam();
-      connectPieces("[data-piece]", "[data-scale-pan]", function (value, pan) {
+      const placed = new Map();
+      function placeWeight(value, pan) {
         if (pan.dataset.scalePan === "used") return;
         const piece = root.querySelector('[data-piece="' + value + '"]');
         if (!piece || piece.disabled) return;
         const weight = Number(value);
         total += weight;
         piece.disabled = true;
-        root.querySelector("[data-scale-items]").textContent += " " + value;
+        const position = Array.from({ length: 5 }, function (_, index) { return index; }).find(function (index) {
+          return Array.from(placed.values()).some(function (existing) { return Number(existing.dataset.slot) === index; }) === false;
+        });
+        const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        group.setAttribute("class", "scale-placed-weight");
+        group.setAttribute("data-slot", String(position));
+        group.setAttribute("transform", "translate(" + (42 + (position % 4) * 17) + " " + (128 - Math.floor(position / 4) * 15) + ")");
+        group.setAttribute("data-placed-weight", value);
+        group.setAttribute("role", "button");
+        group.setAttribute("tabindex", "0");
+        group.setAttribute("aria-label", "أزل وزن " + value);
+        group.innerHTML = '<rect width="15" height="13" rx="2"/><text x="7.5" y="9" text-anchor="middle" textLength="12" lengthAdjust="spacingAndGlyphs">' + value + '</text>';
+        function removeWeight(event) {
+          event.stopPropagation();
+          total -= weight;
+          placed.delete(value);
+          group.remove();
+          piece.disabled = false;
+          root.querySelector("[data-scale-success]").classList.remove("is-visible");
+          updateBeam();
+          root.querySelector("[data-scale-total]").textContent = String(total);
+          showFeedback("أزلت الوزن. أعد المحاولة حتى يتوازن الميزان.", false);
+        }
+        group.addEventListener("click", removeWeight);
+        group.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); removeWeight(event); }
+        });
+        placed.set(value, group);
+        root.querySelector("[data-scale-weights]").appendChild(group);
         root.querySelector("[data-scale-total]").textContent = String(total);
         updateBeam();
         const balanced = total === target;
-        showFeedback(balanced ? "توازن الميزان! أحسنت. ⚖️" : total > target ? "الكفة أثقل، اختر وزناً أصغر." : "أضف وزناً حتى يتوازن الميزان.", balanced);
+        if (balanced) {
+          root.querySelector("[data-scale-success]").classList.add("is-visible");
+          playSuccessSound();
+        }
+        showFeedback(balanced ? "توازن الميزان! أحسنت. ✓" : "حاول مرة أخرى حتى يتوازن الميزان.", balanced);
+      }
+      connectPieces("[data-piece]", "[data-scale-pan]", function (value, pan) {
+        placeWeight(value, pan);
       });
+      enablePointerDrop("[data-piece]", "[data-scale-pan]", placeWeight);
       return;
     }
 
@@ -859,6 +1078,52 @@ window.LessonGames = (function () {
         root.querySelector("[data-fence-count]").textContent = fenced.size + "/4";
         showFeedback(fenced.size === 4 ? "أحطت الشكل بالسياج كاملاً! هذا هو المحيط. 🌳" : "أكمل وضع السياج حول الشكل.", fenced.size === 4);
       });
+      return;
+    }
+
+    if (type === "line_ray_builder" && game.scene === "road") {
+      const car = root.querySelector("[data-road-car]");
+      function chooseRoute(value, route) {
+        if (route.dataset.roadRoute === "straight") {
+          car.classList.add("is-at-school");
+          car.classList.remove("is-on-curved-road");
+          root.querySelector("[data-road-success]").classList.add("is-visible");
+          playSuccessSound();
+          showFeedback("أحسنت! اخترت القطعة المستقيمة.", true);
+        } else {
+          car.classList.remove("is-at-school");
+          car.classList.add("is-on-curved-road");
+          root.querySelector("[data-road-success]").classList.remove("is-visible");
+          showFeedback("هذا خط منحني، جرب الطريق المستقيم.", false);
+        }
+      }
+      enablePointerDrop("[data-road-car]", "[data-road-route]", chooseRoute);
+      return;
+    }
+
+    if (type === "triangle_connect") {
+      const builtSides = new Set();
+      const usedRods = new Set();
+      function buildSide(value, targetSide) {
+        const sideIndex = targetSide.dataset.rodSlot;
+        if (usedRods.has(value) || builtSides.has(sideIndex)) return;
+        usedRods.add(value);
+        builtSides.add(sideIndex);
+        const rod = root.querySelector('[data-wood-rod="' + value.replace("rod-", "") + '"]');
+        if (rod) rod.disabled = true;
+        targetSide.classList.add("is-built");
+        const count = builtSides.size;
+        root.querySelector("[data-triangle-count]").textContent = count + "/3";
+        const complete = count === 3;
+        if (complete) {
+          root.querySelector("[data-triangle-success]").classList.add("is-visible");
+          root.querySelector(".triangle-board").classList.add("is-complete");
+          playSuccessSound();
+        }
+        showFeedback(complete ? "أحسنت! اكتمل المثلث من ثلاثة أعواد. ✓" : "أحسنت! أضف عوداً إلى ضلع آخر.", complete);
+      }
+      connectPieces("[data-wood-rod]", "[data-rod-slot]", buildSide);
+      enablePointerDrop("[data-wood-rod]", "[data-rod-slot]", buildSide);
       return;
     }
 
@@ -971,7 +1236,7 @@ window.LessonGames = (function () {
       return;
     }
 
-    if (type === "line_ray_builder" || type === "triangle_connect") {
+    if (type === "line_ray_builder") {
       const points = root.querySelectorAll("[data-connect-point]");
       const lines = root.querySelectorAll("[data-connect-line]");
       const sequence = [];

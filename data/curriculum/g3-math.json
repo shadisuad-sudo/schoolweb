@@ -16,7 +16,7 @@
           "title": "الأعداد ضمن ٩٩٩٩",
           "gameType": "build_city",
           "objectives": ["أمثل الأعداد ضمن ٩٩٩٩", "أكون العدد باستعمال المنازل"],
-          "game": {"title": "بناء المدينة", "prompt": "ابنِ العدد ٣٤٥٢ بوضع مباني المنازل في أحيائها.", "targetValue": 3452},
+          "game": {"title": "بناء المدينة", "prompt": "ابنِ العدد ٣٤٥٢ بوضع مكعبات المنازل على أرض المدينة.", "targetValue": 3452},
           "assessment": [],
           "video": {"title": "الأعداد ضمن ٩٩٩٩", "type": "placeholder"},
           "worksheet": {"title": "كوّن عدداً من أربعة منازل", "printable": true}
@@ -34,9 +34,9 @@
         {
           "id": "u1-l3",
           "title": "المقارنة بين الأعداد ضمن ٩٩٩٩",
-          "gameType": "compare_numberline",
           "objectives": ["أقارن بين عددين", "أحدد موقع العدد على خط الأعداد"],
-          "game": {"title": "مؤشر خط الأعداد", "prompt": "حرّك المؤشر حتى يصل إلى العدد ٧٢٠٠.", "min":0,"max":9999,"step":1,"start":5000,"correct":7200},
+          "gameType": "interactive_scale",
+          "game": {"title": "ميزان المقارنة", "prompt": "وازن الكفة اليسرى مع ٥ صناديق، قيمة كل صندوق ١٠٠٠.", "targetValue": 5000, "referenceBoxes": 5, "boxValue": 1000, "pieces": ["1000", "2000", "3000", "4000", "5000"]},
           "assessment": [],
           "video": {"title": "المقارنة بين الأعداد", "type": "placeholder"},
           "worksheet": {"title": "رتب الأعداد من الأصغر إلى الأكبر", "printable": true}
@@ -177,7 +177,7 @@
           "title": "الشعاع والمستقيم",
           "gameType": "line_ray_builder",
           "objectives": ["أميز المستقيم من الشعاع", "أصل النقاط لرسم مسار هندسي"],
-          "game": {"title":"مرسم الخطوط","prompt":"صل النقاط لتكوين مستقيم.","points":[[45,90],[255,90]]},
+          "game": {"title":"رحلة الطريق","prompt":"اسحب السيارة من البيت إلى المدرسة عبر الطريق المستقيم.","scene":"road"},
           "assessment": [],
           "video": {"title": "الشعاع والمستقيم", "type": "placeholder"},
           "worksheet": {"title": "ارسم شعاعاً ومستقيماً", "printable": true}
@@ -207,7 +207,7 @@
           "title": "المثلث",
           "gameType": "triangle_connect",
           "objectives": ["أتعرف خصائص المثلث", "أصل الرؤوس لتكوين مثلث"],
-          "game": {"title":"وصل رؤوس المثلث","prompt":"صل الرؤوس الثلاثة لإغلاق المثلث.","points":[[45,135],[150,35],[255,135]]},
+          "game": {"title":"ورشة بناء المثلث","prompt":"اسحب الأعواد الخشبية إلى الأضلاع لتكوين المثلث.","points":[[55,150],[160,35],[265,150]]},
           "assessment": [],
           "video": {"title": "المثلث", "type": "placeholder"},
           "worksheet": {"title": "ارسم مثلثات مختلفة", "printable": true}

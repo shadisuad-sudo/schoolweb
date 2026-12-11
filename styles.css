@@ -265,13 +265,24 @@ h2 { font-size: 32px; }
 .grade-three-link { display:block; width:fit-content; margin:16px auto 0; padding:10px 18px; border-radius:999px; background:#FFF0D7; color:#624318; font-size:.78rem; font-weight:800; }
 .interactive-game { overflow:hidden; }
 .interactive-game .game-prompt { color:#35445C; }
-.interactive-piece { display:grid; place-items:center; min-width:64px; min-height:58px; padding:7px; border:2px solid #DCE3E9; border-radius:14px; background:#FFFDF7; color:#24324A; font:inherit; font-size:19px; font-weight:800; cursor:grab; touch-action:manipulation; user-select:none; }
+.interactive-piece { display:grid; place-items:center; min-width:64px; min-height:58px; padding:7px; border:2px solid #DCE3E9; border-radius:14px; background:#FFFDF7; color:#24324A; font:inherit; font-size:19px; font-weight:800; cursor:grab; touch-action:none; user-select:none; }
 .interactive-piece>svg { display:block; width:min(100%,100px); height:46px; }
 .interactive-piece.is-selected { border-color:#4A90D9; background:#DCEEFF; }
 .interactive-piece:disabled { opacity:.45; cursor:default; }
 .interactive-pieces { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
 .city-target,.scale-target,.clock-target { padding:8px 12px; border-radius:12px; background:#FFF4D8; color:#58461F; font-weight:700; }
 .city-target strong,.scale-target strong,.clock-target strong { margin-inline-start:6px; color:#24324A; font-size:24px; }
+.city-scene { width:min(100%,360px); margin:6px auto; overflow:hidden; border:3px solid #6EAA55; border-radius:20px; background:#DFF4FF; box-shadow:0 6px 0 #C4DDAE; }
+.city-ground-svg { display:block; width:100%; height:auto; touch-action:none; }
+.city-svg-lot { cursor:copy; touch-action:none; }
+.city-lot-card { fill:rgba(255,255,255,.7); stroke:#fff; stroke-width:2; transition:fill 180ms ease,stroke 180ms ease; }
+.city-svg-lot:hover .city-lot-card,.city-svg-lot:focus .city-lot-card { fill:#FFF5D6; stroke:#D59A45; outline:none; }
+.city-lot-label { fill:#35445C; font-size:10px; font-weight:800; }
+.city-lot-count { fill:#4D6C19; font-size:14px; font-weight:900; }
+.city-added-block { fill:#D99A57; stroke:#79562E; stroke-width:1.5; transform-box:fill-box; transform-origin:center; animation:block-drop 260ms ease-out both; }
+.city-block-supply { align-items:center; }
+.city-building-piece { min-width:66px; min-height:64px; padding:4px; }
+.city-building-piece>svg { display:block; width:60px; height:50px; }
 .city-ground { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:8px; padding:14px 8px; border:4px solid #A8C686; border-radius:16px; background:linear-gradient(#DDF3FF 0 42%,#CDE3A5 42%); }
 .city-lot { display:grid; justify-items:center; gap:4px; min-width:0; min-height:112px; padding:6px 3px; border:0; border-radius:12px; background:rgba(255,255,255,.62); font:inherit; cursor:pointer; touch-action:manipulation; }
 .city-lot>span { font-size:34px; }
@@ -281,6 +292,37 @@ h2 { font-size: 32px; }
 .city-number strong { color:#4A90D9; font-size:22px; }
 .scale-scene { width:min(100%,360px); margin:6px auto; }
 .scale-svg { display:block; width:100%; height:auto; overflow:visible; }
+.scale-svg [data-scale-beam] { transition:transform 500ms cubic-bezier(.2,.8,.2,1); }
+.scale-placed-weight { cursor:pointer; }
+.scale-placed-weight rect { fill:#E5B46A; stroke:#76502F; stroke-width:1.5; }
+.scale-placed-weight text { fill:#24324A; font-size:6px; font-weight:900; pointer-events:none; }
+.scene-success-mark { opacity:0; transform-box:fill-box; transform-origin:center; pointer-events:none; }
+.scene-success-mark.is-visible { opacity:1; animation:scene-pop 420ms cubic-bezier(.2,1.5,.5,1) both; }
+.triangle-workshop { display:grid; gap:8px; width:min(100%,360px); margin:8px auto; padding:8px; border:3px solid #C99C65; border-radius:18px; background:linear-gradient(#F6E8D0,#EED7B5); box-shadow:0 5px 0 #D4BA92; }
+.triangle-board { display:block; width:100%; height:auto; overflow:visible; touch-action:none; }
+.triangle-side { cursor:copy; }
+.triangle-side-guide { fill:none; stroke:#C5A982; stroke-width:9; stroke-dasharray:6 7; stroke-linecap:round; opacity:.72; }
+.triangle-side-hit { fill:none; stroke:rgba(255,255,255,.001); stroke-width:32; pointer-events:stroke; }
+.triangle-built-rod { fill:none; stroke:#9A6138; stroke-width:13; stroke-linecap:round; opacity:0; transition:opacity 220ms ease; }
+.triangle-side.is-built .triangle-built-rod { opacity:1; animation:rod-snap 300ms cubic-bezier(.2,1.4,.4,1) both; }
+.triangle-vertex { fill:#FFF9E9; stroke:#D28C45; stroke-width:5; }
+.triangle-board.is-complete .triangle-vertex { fill:#C7EAB0; stroke:#4D9A42; }
+.wood-rod-supply { display:flex; flex-wrap:wrap; justify-content:space-around; gap:8px; padding:8px; border-radius:12px; background:#E4C69B; }
+.wood-rod { display:grid; place-items:center; min-width:82px; min-height:44px; padding:4px 8px; border:2px solid #9A6138; border-radius:12px; background:#F8E7C7; box-shadow:0 3px 0 #9A6138; cursor:grab; touch-action:none; }
+.wood-rod svg { display:block; width:68px; height:24px; }
+.wood-rod:disabled { opacity:.4; cursor:default; box-shadow:none; }
+.triangle-build-count { margin:0; text-align:center; font-weight:800; }
+.triangle-build-count strong { color:#4D6C19; font-size:20px; }
+.road-scene { position:relative; width:min(100%,360px); margin:8px auto; overflow:hidden; aspect-ratio:320/220; border:3px solid #8FBD70; border-radius:20px; background:#DFF2FF; box-shadow:0 5px 0 #C4DDAE; touch-action:none; }
+.road-map { position:absolute; inset:0; display:block; width:100%; height:100%; }
+.road-hit-target { fill:none; stroke:rgba(255,255,255,.001); stroke-width:40; pointer-events:stroke; cursor:pointer; }
+.road-car { position:absolute; z-index:2; top:32%; left:13%; display:grid; place-items:center; width:58px; height:42px; padding:0; border:0; border-radius:14px; background:rgba(255,255,255,.2); cursor:grab; touch-action:none; transition:left 650ms cubic-bezier(.2,.8,.2,1),top 650ms cubic-bezier(.2,.8,.2,1),filter 200ms ease; }
+.road-car svg { display:block; width:100%; height:auto; }
+.road-car.is-at-school { top:32%; left:76%; filter:drop-shadow(0 3px 2px rgba(0,0,0,.2)); }
+.road-car.is-on-curved-road { top:57%; left:70%; }
+.road-success-mark { opacity:0; transform-box:fill-box; transform-origin:center; pointer-events:none; }
+.road-success-mark.is-visible { opacity:1; animation:scene-pop 420ms cubic-bezier(.2,1.5,.5,1) both; }
+.is-dragging { z-index:10!important; opacity:.92; cursor:grabbing!important; pointer-events:none!important; transition:none!important; }
 .lab-scene { display:flex; align-items:center; justify-content:space-around; gap:8px; min-height:175px; padding:12px; border-radius:16px; background:linear-gradient(#E3F2FD,#F1E3F7); }
 .lab-bags { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; width:58%; }
 .lab-bag { display:grid; justify-items:center; min-width:64px; min-height:72px; border:0; border-radius:14px; background:#FFF; font-size:30px; cursor:grab; touch-action:manipulation; }
@@ -379,6 +421,7 @@ h2 { font-size: 32px; }
 @media (max-width:390px) {
   .interactive-game { padding:10px; }
   .city-ground { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .city-scene,.road-scene { width:100%; }
   .city-lot { min-height:96px; }
   .candy { font-size:18px; }
   .candy-plate { font-size:20px; }
@@ -388,4 +431,9 @@ h2 { font-size: 32px; }
   .harvest-basket { min-height:106px; }
   .harvest-basket>svg { height:64px; }
   .harvest-fruit { width:38px; height:40px; }
+  .road-car { width:52px; height:38px; }
+  .wood-rod { min-width:76px; }
 }
+@keyframes scene-pop { 0% { opacity:0; transform:scale(.25); } 75% { opacity:1; transform:scale(1.2); } 100% { opacity:1; transform:scale(1); } }
+@keyframes block-drop { 0% { opacity:0; transform:translateY(-10px) scale(.5); } 100% { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes rod-snap { 0% { stroke-dasharray:0 400; } 100% { stroke-dasharray:400 0; } }
