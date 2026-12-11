@@ -1,3 +1,54 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>اختيار الفصل</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
-<body class="app-page"><header class="topbar"><a class="brand" href="home.html"><span class="brand-mark">🫒</span><span>التعلّم</span></a><a class="icon-button" href="subjects.html" aria-label="رجوع إلى المواد">←</a></header><main class="page-content"><div class="page-intro"><p class="eyebrow math-text">رياضيات · الصف الأول</p><h1>رياضيات — الصف الأول</h1><p class="muted">اختر الفصل للوصول إلى الوحدات.</p></div><section class="semester-grid"><a class="semester-card first" href="units.html?semester=first" data-semester="first"><span class="semester-icon">🌱</span><strong>الفصل الأول</strong><small>الوحدات 1–4</small><span class="subject-action">ادخل <span>←</span></span></a><a class="semester-card second" href="units.html?semester=second" data-semester="second"><span class="semester-icon">🌿</span><strong>الفصل الثاني</strong><small>الوحدات 5–11</small><span class="subject-action">ادخل <span>←</span></span></a></section></main><nav class="bottom-nav" aria-label="التنقل الرئيسي"></nav><script src="script.js"></script></body></html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اختيار الفصل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+  <header class="topbar">
+    <a class="brand" href="home.html"><span class="brand-mark">🫒</span><span>التعلّم</span></a>
+    <a class="icon-button" href="subjects.html" aria-label="رجوع إلى المواد">←</a>
+  </header>
+  <main class="page-content">
+    <div class="page-intro">
+      <p class="eyebrow math-text">رياضيات · الصف <span id="grade-name">الأول</span></p>
+      <h1 id="page-title">رياضيات — الصف الأول</h1>
+      <p class="muted">اختر الفصل للوصول إلى الوحدات.</p>
+    </div>
+    <section class="semester-grid">
+      <a class="semester-card first" id="semester-first" href="units.html?semester=first">
+        <span class="semester-icon">🌱</span><strong>الفصل الأول</strong>
+        <small id="first-semester-units">الوحدات 1–4</small>
+        <span class="subject-action">ادخل <span>←</span></span>
+      </a>
+      <a class="semester-card second" id="semester-second" href="units.html?semester=second">
+        <span class="semester-icon">🌿</span><strong>الفصل الثاني</strong>
+        <small>الوحدات 5–11</small>
+        <span class="subject-action">ادخل <span>←</span></span>
+      </a>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي"></nav>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const query = new URLSearchParams(location.search);
+      const grade = query.get("grade") || localStorage.getItem("selected-grade") || "1";
+      const gradeName = grade === "2" ? "الثاني" : "الأول";
+      document.querySelector("#grade-name").textContent = gradeName;
+      document.querySelector("#page-title").textContent = `رياضيات — الصف ${gradeName}`;
+      document.querySelector("#semester-first").href = `units.html?grade=${grade}&semester=first`;
+      document.querySelector("#semester-second").href = `units.html?grade=${grade}&semester=second`;
+      if (grade === "2") {
+        document.querySelector("#first-semester-units").textContent = "الوحدات 1–5";
+        document.querySelector("#semester-second").hidden = true;
+      }
+    })();
+  </script>
+</body>
+</html>

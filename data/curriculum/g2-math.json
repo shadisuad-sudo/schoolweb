@@ -1,0 +1,569 @@
+{
+  "grade": 2,
+  "subject": "رياضيات",
+  "title": "رياضيات الصف الثاني",
+  "totalLessons": 25,
+  "semesters": [
+    {
+      "id": "first",
+      "title": "الفصل الأول",
+      "units": [
+        {
+          "id": "g2-u1",
+          "title": "الأعداد ضمن 99",
+          "semester": "first",
+          "lessons": [
+            {
+              "id": "g2-u1-l1",
+              "title": "المقارنة بين عددين ضمن 99",
+              "objectives": ["سنتعلم المقارنة بين عددين ضمن 99", "سنستخدم إشارات أكبر من وأصغر من ويساوي"],
+              "video": {"title": "المقارنة بين عددين ضمن 99"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق المقارنة مع الإشارة",
+                "type": "matching",
+                "prompt": "اختر الإشارة الصحيحة لكل مقارنة.",
+                "leftLabel": "المقارنة",
+                "rightLabel": "الإشارة",
+                "pairs": [
+                  {"left": "23 ⬜ 29", "right": "<"},
+                  {"left": "35 ⬜ 35", "right": "="},
+                  {"left": "45 ⬜ 32", "right": ">"}
+                ]
+              },
+              "assessment": [{"question": "أيهما أكبر: 23 أم 29؟", "options": ["23", "29", "متساويان"], "correct": "29"}],
+              "worksheet": {"title": "ورقة عمل: المقارنة بين عددين ضمن 99", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u1-l2",
+              "title": "ترتيب الأعداد ضمن 99",
+              "objectives": ["سنرتب الأعداد ضمن 99 تصاعدياً", "سنبدأ بالعدد الأصغر ونتدرج إلى الأكبر"],
+              "video": {"title": "ترتيب الأعداد ضمن 99"},
+              "gameType": "sorting",
+              "game": {
+                "title": "رتب الأعداد تصاعدياً",
+                "type": "sorting",
+                "prompt": "ضع الأعداد من الأصغر إلى الأكبر.",
+                "items": ["42", "18", "27"],
+                "order": ["18", "27", "42"]
+              },
+              "assessment": [{"question": "رتب تصاعدياً: 34، 12، 21", "options": ["12، 21، 34", "34، 21، 12", "21، 12، 34"], "correct": "12، 21، 34"}],
+              "worksheet": {"title": "ورقة عمل: ترتيب الأعداد ضمن 99", "printable": true},
+              "character": "sabra"
+            },
+            {
+              "id": "g2-u1-l3",
+              "title": "العدد الزوجي والعدد الفردي",
+              "objectives": ["سنتعرف إلى العدد الزوجي والعدد الفردي", "سنصنف الأعداد بحسب إمكانية تقسيمها إلى أزواج"],
+              "video": {"title": "العدد الزوجي والعدد الفردي"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق العدد مع نوعه",
+                "type": "matching",
+                "prompt": "صِل كل عدد بنوعه.",
+                "leftLabel": "العدد",
+                "rightLabel": "نوع العدد",
+                "pairs": [
+                  {"left": "12", "right": "زوجي"},
+                  {"left": "15", "right": "فردي"}
+                ]
+              },
+              "assessment": [{"question": "هل العدد 46 زوجي أم فردي؟", "options": ["زوجي", "فردي"], "correct": "زوجي"}],
+              "worksheet": {"title": "ورقة عمل: الأعداد الزوجية والفردية", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u1-l4",
+              "title": "الجمع دون حمل ضمن 99",
+              "objectives": ["سنجمع عددين دون حمل", "سنجد المجموع الكلي للآحاد والعشرات"],
+              "video": {"title": "الجمع دون حمل ضمن 99"},
+              "gameType": "drag-drop",
+              "game": {
+                "title": "اجمع العددين",
+                "type": "drag-drop",
+                "prompt": "اسحب ناتج الجمع إلى السلة.",
+                "equation": "23 + 15 = ؟",
+                "item": "🍎",
+                "target": "سلة الجمع",
+                "options": ["35", "38", "48"],
+                "correct": "38"
+              },
+              "assessment": [{"question": "23 + 15 = ؟", "options": ["38", "35", "48"], "correct": "38"}],
+              "worksheet": {"title": "ورقة عمل: الجمع دون حمل ضمن 99", "printable": true},
+              "character": "sabra"
+            },
+            {
+              "id": "g2-u1-l5",
+              "title": "طرح عددين ضمن 99 دون استلاف",
+              "objectives": ["سنطرح عددين دون استلاف", "سنحسب الفرق بين الآحاد والعشرات"],
+              "video": {"title": "طرح عددين ضمن 99 دون استلاف"},
+              "gameType": "drag-drop",
+              "game": {
+                "title": "أوجد الفرق",
+                "type": "drag-drop",
+                "prompt": "اسحب ناتج الطرح إلى الصندوق.",
+                "equation": "68 - 24 = ؟",
+                "item": "⭐",
+                "operator": "-",
+                "target": "صندوق الطرح",
+                "options": ["44", "42", "54"],
+                "correct": "44"
+              },
+              "assessment": [{"question": "68 - 24 = ؟", "options": ["44", "42", "54"], "correct": "44"}],
+              "worksheet": {"title": "ورقة عمل: الطرح دون استلاف ضمن 99", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u1-l6",
+              "title": "ورقة عمل (مراجعة الوحدة)",
+              "objectives": ["سنراجع مقارنة الأعداد وترتيبها", "سنتدرب على الجمع والطرح دون حمل أو استلاف"],
+              "video": {"title": "مراجعة الوحدة الأولى"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق العملية مع ناتجها",
+                "type": "matching",
+                "prompt": "صِل كل عملية بإجابتها الصحيحة.",
+                "leftLabel": "العملية",
+                "rightLabel": "الناتج",
+                "pairs": [
+                  {"left": "23 + 15", "right": "38"},
+                  {"left": "68 - 24", "right": "44"},
+                  {"left": "29 أكبر أم 23؟", "right": "29"}
+                ]
+              },
+              "assessment": [{"question": "46 + 23 = ؟", "options": ["69", "68", "59"], "correct": "69"}],
+              "worksheet": {"title": "ورقة عمل (مراجعة الوحدة)", "printable": true},
+              "character": "sabra"
+            }
+          ]
+        },
+        {
+          "id": "g2-u2",
+          "title": "الأعداد ضمن 999",
+          "semester": "first",
+          "lessons": [
+            {
+              "id": "g2-u2-l1",
+              "title": "الأعداد ضمن 199",
+              "objectives": ["سنتعرف إلى الأعداد ضمن 199", "سنمثل العدد بالمئات والعشرات والآحاد"],
+              "video": {"title": "الأعداد ضمن 199"},
+              "gameType": "counting",
+              "game": {
+                "title": "كوّن العدد",
+                "type": "counting",
+                "prompt": "ما العدد الذي تمثله مئة واحدة وثلاث عشرات وأربع آحاد؟",
+                "visual": "100 + 30 + 4",
+                "options": ["134", "143", "104"],
+                "correct": "134"
+              },
+              "assessment": [{"question": "ما العدد الذي يتكون من 100 + 20 + 6؟", "options": ["126", "162", "206"], "correct": "126"}],
+              "worksheet": {"title": "ورقة عمل: الأعداد ضمن 199", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u2-l2",
+              "title": "الأعداد ضمن 999",
+              "objectives": ["سنتعرف إلى الأعداد حتى 999", "سنقرأ الأعداد المكونة من مئات وعشرات وآحاد"],
+              "video": {"title": "الأعداد ضمن 999"},
+              "gameType": "counting",
+              "game": {
+                "title": "اختر العدد التالي",
+                "type": "counting",
+                "prompt": "أكمل العد: 497، 498، ؟",
+                "visual": "497 ← 498 ← ؟",
+                "options": ["499", "500", "489"],
+                "correct": "499"
+              },
+              "assessment": [{"question": "ما العدد الذي يأتي بعد 638؟", "options": ["637", "639", "648"], "correct": "639"}],
+              "worksheet": {"title": "ورقة عمل: الأعداد ضمن 999", "printable": true},
+              "character": "sabra"
+            },
+            {
+              "id": "g2-u2-l3",
+              "title": "القيمة المنزلية للأعداد ضمن 999",
+              "objectives": ["سنتعرف إلى قيمة الرقم حسب منزلته", "سنميز المئات والعشرات والآحاد في العدد"],
+              "video": {"title": "القيمة المنزلية للأعداد ضمن 999"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق الرقم مع قيمته المنزلية",
+                "type": "matching",
+                "prompt": "صِل الرقم في منزله بقيمته.",
+                "leftLabel": "الرقم ومنزلته",
+                "rightLabel": "القيمة",
+                "pairs": [
+                  {"left": "5 في العدد 583", "right": "500"},
+                  {"left": "8 في العدد 583", "right": "80"},
+                  {"left": "3 في العدد 583", "right": "3"}
+                ]
+              },
+              "assessment": [{"question": "ما قيمة الرقم 6 في العدد 462؟", "options": ["60", "6", "400"], "correct": "60"}],
+              "worksheet": {"title": "ورقة عمل: القيمة المنزلية للأعداد ضمن 999", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u2-l4",
+              "title": "مقارنة الأعداد ضمن 999",
+              "objectives": ["سنقارن الأعداد المكونة من ثلاث منازل", "سنستخدم إشارات المقارنة المناسبة"],
+              "video": {"title": "مقارنة الأعداد ضمن 999"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق المقارنة مع الإشارة",
+                "type": "matching",
+                "prompt": "اختر إشارة المقارنة الصحيحة.",
+                "leftLabel": "المقارنة",
+                "rightLabel": "الإشارة",
+                "pairs": [
+                  {"left": "607 ⬜ 670", "right": "<"},
+                  {"left": "425 ⬜ 425", "right": "="},
+                  {"left": "891 ⬜ 819", "right": ">"}
+                ]
+              },
+              "assessment": [{"question": "أيهما أكبر: 607 أم 670؟", "options": ["607", "670", "متساويان"], "correct": "670"}],
+              "worksheet": {"title": "ورقة عمل: مقارنة الأعداد ضمن 999", "printable": true},
+              "character": "sabra"
+            },
+            {
+              "id": "g2-u2-l5",
+              "title": "ترتيب الأعداد ضمن 999",
+              "objectives": ["سنرتب الأعداد ضمن 999 تصاعدياً", "سنقارن المئات ثم العشرات ثم الآحاد"],
+              "video": {"title": "ترتيب الأعداد ضمن 999"},
+              "gameType": "sorting",
+              "game": {
+                "title": "رتب الأعداد تصاعدياً",
+                "type": "sorting",
+                "prompt": "ضع الأعداد من الأصغر إلى الأكبر.",
+                "items": ["381", "138", "318"],
+                "order": ["138", "318", "381"]
+              },
+              "assessment": [{"question": "رتب تصاعدياً: 318، 138، 381", "options": ["138، 318، 381", "381، 318، 138", "318، 138، 381"], "correct": "138، 318، 381"}],
+              "worksheet": {"title": "ورقة عمل: ترتيب الأعداد ضمن 999", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u2-l6",
+              "title": "الأعداد الزوجية والفردية ضمن 999",
+              "objectives": ["سنحدد الأعداد الزوجية والفردية ضمن 999", "سنتحقق من منزلة الآحاد لتصنيف العدد"],
+              "video": {"title": "الأعداد الزوجية والفردية ضمن 999"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق العدد مع نوعه",
+                "type": "matching",
+                "prompt": "صِل كل عدد بنوعه.",
+                "leftLabel": "العدد",
+                "rightLabel": "نوع العدد",
+                "pairs": [
+                  {"left": "542", "right": "زوجي"},
+                  {"left": "317", "right": "فردي"}
+                ]
+              },
+              "assessment": [{"question": "هل العدد 735 زوجي أم فردي؟", "options": ["زوجي", "فردي"], "correct": "فردي"}],
+              "worksheet": {"title": "ورقة عمل: الأعداد الزوجية والفردية ضمن 999", "printable": true},
+              "character": "sabra"
+            },
+            {
+              "id": "g2-u2-l7",
+              "title": "ورقة عمل (مراجعة الوحدة)",
+              "objectives": ["سنراجع قراءة الأعداد حتى 999", "سنتدرب على القيمة المنزلية والمقارنة والترتيب"],
+              "video": {"title": "مراجعة وحدة الأعداد ضمن 999"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق العدد مع مكوناته",
+                "type": "matching",
+                "prompt": "صِل العدد بمجموع مئاته وعشراته وآحاده.",
+                "leftLabel": "العدد",
+                "rightLabel": "الصورة الموسعة",
+                "pairs": [
+                  {"left": "126", "right": "100 + 20 + 6"},
+                  {"left": "305", "right": "300 + 5"},
+                  {"left": "470", "right": "400 + 70"}
+                ]
+              },
+              "assessment": [{"question": "ما قيمة الرقم 6 في العدد 462؟", "options": ["60", "6", "400"], "correct": "60"}],
+              "worksheet": {"title": "ورقة عمل (مراجعة الوحدة)", "printable": true},
+              "character": "nawara"
+            }
+          ]
+        },
+        {
+          "id": "g2-u3",
+          "title": "الهندسة والقياس (1)",
+          "semester": "first",
+          "lessons": [
+            {
+              "id": "g2-u3-l1",
+              "title": "القطعة المستقيمة والخط المنحني",
+              "objectives": ["سنتعرف إلى القطعة المستقيمة والخط المنحني", "سنميز الخطوط المستقيمة من المنحنية في الأشياء حولنا"],
+              "video": {"title": "القطعة المستقيمة والخط المنحني"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق الشيء مع نوع خطه",
+                "type": "matching",
+                "prompt": "صِل الشيء بوصف الخط المناسب.",
+                "leftLabel": "الشيء",
+                "rightLabel": "الخط",
+                "pairs": [
+                  {"left": "حافة المسطرة", "right": "مستقيم"},
+                  {"left": "حافة الطبق", "right": "منحني"},
+                  {"left": "طرف القوس", "right": "منحني"}
+                ]
+              },
+              "assessment": [{"question": "أي شيء له حافة مستقيمة؟", "options": ["المسطرة", "الطبق الدائري", "قوس قزح"], "correct": "المسطرة"}],
+              "worksheet": {"title": "ورقة عمل: القطعة المستقيمة والخط المنحني", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u3-l2",
+              "title": "المربع",
+              "objectives": ["سنتعرف إلى شكل المربع", "سنلاحظ أن للمربع أربعة أضلاع متساوية وأربع زوايا"],
+              "video": {"title": "المربع"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق الشكل مع صفاته",
+                "type": "matching",
+                "prompt": "صِل الشكل بصفته الصحيحة.",
+                "leftLabel": "الشكل",
+                "rightLabel": "الصفة",
+                "pairs": [
+                  {"left": "المربع", "right": "أربعة أضلاع متساوية"},
+                  {"left": "المثلث", "right": "ثلاثة أضلاع"},
+                  {"left": "الدائرة", "right": "ليس لها زوايا"}
+                ]
+              },
+              "assessment": [{"question": "كم ضلعاً متساوياً للمربع؟", "options": ["3", "4", "5"], "correct": "4"}],
+              "worksheet": {"title": "ورقة عمل: المربع", "printable": true},
+              "character": "sabra"
+            },
+            {
+              "id": "g2-u3-l3",
+              "title": "المستطيل",
+              "objectives": ["سنتعرف إلى شكل المستطيل", "سنميز ضلعيه الطويلين وضلعَيه القصيرين"],
+              "video": {"title": "المستطيل"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق المجسم مع الشيء",
+                "type": "matching",
+                "prompt": "صِل المستطيل بالشيء الذي يشبهه.",
+                "leftLabel": "الشكل",
+                "rightLabel": "شيء من حولنا",
+                "pairs": [
+                  {"left": "المستطيل", "right": "باب"},
+                  {"left": "المربع", "right": "بلاطة مربعة"},
+                  {"left": "الدائرة", "right": "غطاء دائري"}
+                ]
+              },
+              "assessment": [{"question": "أي شيء يشبه المستطيل؟", "options": ["باب", "عملة", "كرة"], "correct": "باب"}],
+              "worksheet": {"title": "ورقة عمل: المستطيل", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u3-l4",
+              "title": "المثلث",
+              "objectives": ["سنتعرف إلى شكل المثلث", "سنعد أضلاع المثلث وزواياه"],
+              "video": {"title": "المثلث"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق الشكل بعدد أضلاعه",
+                "type": "matching",
+                "prompt": "صِل كل شكل بعدد أضلاعه.",
+                "leftLabel": "الشكل",
+                "rightLabel": "عدد الأضلاع",
+                "pairs": [
+                  {"left": "المثلث", "right": "3"},
+                  {"left": "المربع", "right": "4 أضلاع متساوية"},
+                  {"left": "المستطيل", "right": "4 أضلاع"}
+                ]
+              },
+              "assessment": [{"question": "كم ضلعاً للمثلث؟", "options": ["2", "3", "4"], "correct": "3"}],
+              "worksheet": {"title": "ورقة عمل: المثلث", "printable": true},
+              "character": "sabra"
+            },
+            {
+              "id": "g2-u3-l5",
+              "title": "الدائرة",
+              "objectives": ["سنتعرف إلى شكل الدائرة", "سنلاحظ أن الدائرة ليس لها أضلاع مستقيمة أو زوايا"],
+              "video": {"title": "الدائرة"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق الشكل مع وصفه",
+                "type": "matching",
+                "prompt": "اختر الوصف المناسب لكل شكل.",
+                "leftLabel": "الشكل",
+                "rightLabel": "الوصف",
+                "pairs": [
+                  {"left": "الدائرة", "right": "لا أضلاع مستقيمة لها"},
+                  {"left": "المثلث", "right": "ثلاثة أضلاع"},
+                  {"left": "المربع", "right": "أربعة أضلاع متساوية"}
+                ]
+              },
+              "assessment": [{"question": "أي شكل ليس له زوايا؟", "options": ["المربع", "الدائرة", "المثلث"], "correct": "الدائرة"}],
+              "worksheet": {"title": "ورقة عمل: الدائرة", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u3-l6",
+              "title": "ورقة عمل (مراجعة الوحدة)",
+              "objectives": ["سنراجع خصائص المربع والمستطيل والمثلث والدائرة", "سنميز الخط المستقيم من الخط المنحني"],
+              "video": {"title": "مراجعة الهندسة والقياس (1)"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق الشكل مع صفته",
+                "type": "matching",
+                "prompt": "راجع الأشكال بوصل كل شكل بصفته.",
+                "leftLabel": "الشكل",
+                "rightLabel": "الصفة",
+                "pairs": [
+                  {"left": "المثلث", "right": "ثلاثة أضلاع"},
+                  {"left": "المربع", "right": "أربعة أضلاع متساوية"},
+                  {"left": "الدائرة", "right": "لا زوايا لها"}
+                ]
+              },
+              "assessment": [{"question": "أي شكل له ثلاثة أضلاع؟", "options": ["الدائرة", "المثلث", "المربع"], "correct": "المثلث"}],
+              "worksheet": {"title": "ورقة عمل (مراجعة الوحدة)", "printable": true},
+              "character": "sabra"
+            }
+          ]
+        },
+        {
+          "id": "g2-u4",
+          "title": "البيانات (1)",
+          "semester": "first",
+          "lessons": [
+            {
+              "id": "g2-u4-l1",
+              "title": "البيانات",
+              "objectives": ["سنتعرف إلى البيانات بوصفها معلومات نجمعها", "سنصنف الأشياء في مجموعات ونعد عناصرها"],
+              "video": {"title": "البيانات"},
+              "gameType": "matching",
+              "game": {
+                "title": "صنف الأشياء في مجموعاتها",
+                "type": "matching",
+                "prompt": "صِل كل شيء بالمجموعة المناسبة.",
+                "leftLabel": "الشيء",
+                "rightLabel": "المجموعة",
+                "pairs": [
+                  {"left": "تفاحة", "right": "فواكه"},
+                  {"left": "قلم", "right": "أدوات مدرسية"},
+                  {"left": "كرة", "right": "ألعاب"}
+                ]
+              },
+              "assessment": [{"question": "ماذا نسمي المعلومات التي نجمعها عن الأشياء؟", "options": ["بيانات", "أشكال", "عمليات"], "correct": "بيانات"}],
+              "worksheet": {"title": "ورقة عمل: البيانات", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u4-l2",
+              "title": "تمثيل البيانات بالصور",
+              "objectives": ["سنتعلم تمثيل البيانات بالصور", "سنقرأ مفتاح الصورة ونستخدمه لمعرفة العدد"],
+              "video": {"title": "تمثيل البيانات بالصور"},
+              "gameType": "counting",
+              "game": {
+                "title": "اقرأ التمثيل بالصور",
+                "type": "counting",
+                "prompt": "كل صورة تمثل طالبين. كم طالباً تمثل ثلاث صور؟",
+                "item": "🧒",
+                "displayCount": 3,
+                "visual": "🧒 🧒 🧒  (كل صورة = طالبان)",
+                "options": ["3", "6", "9"],
+                "correct": "6"
+              },
+              "assessment": [{"question": "إذا كانت كل صورة تمثل طالبين، فكم طالباً تمثل 4 صور؟", "options": ["6", "8", "10"], "correct": "8"}],
+              "worksheet": {"title": "ورقة عمل: تمثيل البيانات بالصور", "printable": true},
+              "character": "sabra"
+            },
+            {
+              "id": "g2-u4-l3",
+              "title": "ورقة عمل (مراجعة الوحدة)",
+              "objectives": ["سنراجع جمع البيانات وتصنيفها", "سنتدرب على قراءة التمثيل بالصور ومفتاحه"],
+              "video": {"title": "مراجعة البيانات (1)"},
+              "gameType": "counting",
+              "game": {
+                "title": "احسب الأشياء في التمثيل",
+                "type": "counting",
+                "prompt": "كل نجمة تمثل كتابين. كم كتاباً تمثل أربع نجمات؟",
+                "item": "⭐",
+                "displayCount": 4,
+                "visual": "⭐ ⭐ ⭐ ⭐  (كل نجمة = كتابان)",
+                "options": ["4", "8", "10"],
+                "correct": "8"
+              },
+              "assessment": [{"question": "كل صورة تمثل 3 كرات. كم كرة تمثل صورتان؟", "options": ["5", "6", "9"], "correct": "6"}],
+              "worksheet": {"title": "ورقة عمل (مراجعة الوحدة)", "printable": true},
+              "character": "nawara"
+            }
+          ]
+        },
+        {
+          "id": "g2-u5",
+          "title": "الجمع والطرح مع الحمل",
+          "semester": "first",
+          "lessons": [
+            {
+              "id": "g2-u5-l1",
+              "title": "جمع عددين مع الحمل",
+              "objectives": ["سنجمع عددين مع إعادة التجميع", "سنتعلم حمل عشرة آحاد إلى منزلة العشرات"],
+              "video": {"title": "جمع عددين مع الحمل"},
+              "gameType": "drag-drop",
+              "game": {
+                "title": "اجمع مع الحمل",
+                "type": "drag-drop",
+                "prompt": "اجمع العددين ثم اسحب الإجابة الصحيحة.",
+                "equation": "27 + 18 = ؟",
+                "item": "🟠",
+                "target": "صندوق الجمع",
+                "options": ["35", "45", "46"],
+                "correct": "45"
+              },
+              "assessment": [{"question": "27 + 18 = ؟", "options": ["35", "45", "46"], "correct": "45"}],
+              "worksheet": {"title": "ورقة عمل: جمع عددين مع الحمل", "printable": true},
+              "character": "sabra"
+            },
+            {
+              "id": "g2-u5-l2",
+              "title": "طرح عددين مع الاستلاف",
+              "objectives": ["سنطرح عددين مع إعادة التجميع", "سنتعلم استلاف عشرة عند الحاجة إلى طرح الآحاد"],
+              "video": {"title": "طرح عددين مع الاستلاف"},
+              "gameType": "drag-drop",
+              "game": {
+                "title": "اطرح مع الاستلاف",
+                "type": "drag-drop",
+                "prompt": "أوجد الفرق ثم اسحب الإجابة الصحيحة.",
+                "equation": "52 - 28 = ؟",
+                "item": "⭐",
+                "operator": "-",
+                "target": "صندوق الطرح",
+                "options": ["24", "34", "26"],
+                "correct": "24"
+              },
+              "assessment": [{"question": "52 - 28 = ؟", "options": ["24", "34", "26"], "correct": "24"}],
+              "worksheet": {"title": "ورقة عمل: طرح عددين مع الاستلاف", "printable": true},
+              "character": "nawara"
+            },
+            {
+              "id": "g2-u5-l3",
+              "title": "ورقة عمل (مراجعة الوحدة)",
+              "objectives": ["سنراجع الجمع مع الحمل والطرح مع الاستلاف", "سنتحقق من الإجابة بالتقدير أو بالعملية العكسية"],
+              "video": {"title": "مراجعة الجمع والطرح مع الحمل"},
+              "gameType": "matching",
+              "game": {
+                "title": "طابق العملية مع ناتجها",
+                "type": "matching",
+                "prompt": "صِل كل عملية بناتجها.",
+                "leftLabel": "العملية",
+                "rightLabel": "الناتج",
+                "pairs": [
+                  {"left": "27 + 18", "right": "45"},
+                  {"left": "52 - 28", "right": "24"},
+                  {"left": "36 + 27", "right": "63"}
+                ]
+              },
+              "assessment": [{"question": "36 + 27 = ؟", "options": ["53", "63", "73"], "correct": "63"}],
+              "worksheet": {"title": "ورقة عمل (مراجعة الوحدة)", "printable": true},
+              "character": "sabra"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

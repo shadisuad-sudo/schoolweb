@@ -496,9 +496,20 @@ window.LessonGames = (function () {
   return { render: render, bind: bind };
 })();
 
-// محمل بيانات المنهج للصفحات التي تقرأ JSON؛ يعمل عبر خادم static، مع fallback داخل الصفحة عند file://.
-window.loadCurriculum = async function (source = "data/curriculum/g1-math.json") {
-  const response = await fetch(source);
-  if (!response.ok) throw new Error(`تعذر تحميل ${source}`);
+window.getSelectedGrade = function () {
+  const queryGrade = new URLSearchParams(window.location.search).get("grade");
+  return queryGrade || localStorage.getItem("selected-grade") || "1";
+};
+
+window.getCurriculumUnits = function (curriculum) {
+  if (Array.isArray(curriculum.units)) return curriculum.units;
+  return (curriculum.semesters || []).flatMap(function (semester) { return semester.units || []; });
+};
+
+window.loadCurriculum = async function (source) {
+  const grade = window.getSelectedGrade();
+  const curriculumPath = source || `data/curriculum/g${grade === "2" ? "2" : "1"}-math.json`;
+  const response = await fetch(curriculumPath);
+  if (!response.ok) throw new Error(`تعذر تحميل ${curriculumPath}`);
   return response.json();
 };
