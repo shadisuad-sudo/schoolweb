@@ -10,6 +10,7 @@ import {
   subjectOptions,
   gradeOptions,
 } from "../curricula.js";
+import { useCustomLessons } from "../customLessons.js";
 
 function lessonPath(lessonId, grade, subject) {
   return `/lesson/${lessonId}?grade=${grade}&subject=${subject}`;
@@ -76,7 +77,22 @@ export default function LessonsPage() {
   const curriculum = supportedSubject ? getCurriculum(grade, subject) : undefined;
   const availableGrades = getAvailableGrades(subject);
   const fallbackGrade = availableGrades[0] || 1;
-  const units = curriculum ? getUnits(curriculum) : [];
+  const { lessons: customLessons, error: customError, loaded: customLessonsLoaded } = useCustomLessons();
+  const staticUnits = curriculum ? getUnits(curriculum) : [];
+  const matchingCustomLessons = customLessons
+    .filter((lesson) => lesson.grade === grade && lesson.subject === subject)
+    .map((lesson) => ({ ...lesson, unitTitle: "دروس مضافة", unitId: `custom-${grade}-${subject}` }));
+  const units = [
+    ...(matchingCustomLessons.length > 0
+      ? [{
+        id: `custom-${grade}-${subject}`,
+        title: "دروس مضافة من لوحة التحكم",
+        semesterTitle: "محتوى محلي",
+        lessons: matchingCustomLessons,
+      }]
+      : []),
+    ...staticUnits,
+  ];
   const curriculumKey = `${grade}-${subject}`;
   const progressKey = `learning-progress-${curriculumKey}`;
   const [unitState, setUnitState] = useState({ key: "", expanded: [] });
@@ -89,17 +105,20 @@ export default function LessonsPage() {
     : readCompletedLessonIds(progressKey);
 
   useEffect(() => {
-    if (curriculum) {
-      document.title = `${getSubjectLabel(subject)} الصف ${getGradeLabel(grade)} | الوحدات والدروس`;
-    }
-  }, [curriculum, grade, subject]);
+    document.title = `${getSubjectLabel(subject)} الصف ${getGradeLabel(grade)} | الوحدات والدروس`;
+  }, [grade, subject]);
 
   if (!curriculum) {
-    if (supportedSubject) {
+    if (!customLessonsLoaded) {
+      return <main className="lessons-shell" dir="rtl"><p className="admin-empty">جارٍ تحميل الدروس المحلية...</p></main>;
+    }
+    if (matchingCustomLessons.length === 0 && supportedSubject) {
       return <Navigate to={`/lessons/${fallbackGrade}/${subject}`} replace />;
     }
-    const safeGrade = gradeOptions.some((option) => option.value === grade) ? grade : 1;
-    return <Navigate to={`/lessons/${safeGrade}/math`} replace />;
+    if (matchingCustomLessons.length === 0) {
+      const safeGrade = gradeOptions.some((option) => option.value === grade) ? grade : 1;
+      return <Navigate to={`/lessons/${safeGrade}/math`} replace />;
+    }
   }
 
   function toggleUnit(unitId) {
@@ -138,6 +157,8 @@ export default function LessonsPage() {
           <span>{units.reduce((count, unit) => count + unit.lessons.length, 0)} درساً</span>
         </div>
       </section>
+
+      {customError && <p className="admin-feedback is-error" role="alert">{customError}</p>}
 
       <div className="unit-list">
         {units.map((unit, index) => (

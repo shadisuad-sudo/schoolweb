@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import GameEngine from "./GameEngine.jsx";
@@ -11,6 +11,7 @@ import {
   getSubjectLabel,
   getUnits,
 } from "../curricula.js";
+import { useCustomLessons } from "../customLessons.js";
 const sections = [
   { id: "warmup", label: "التهيئة", icon: "🎬" },
   { id: "objectives", label: "الأهداف", icon: "🎯" },
@@ -23,8 +24,132 @@ const arabicDigits = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "�
 const normalize = (value) => String(value ?? "").replace(/[٠-٩]/g, (digit) => arabicDigits[digit]).trim();
 
 function getLessons(curriculum) {
+  if (!curriculum) return [];
   return getUnits(curriculum).flatMap((unit) =>
     unit.lessons.map((lesson) => ({ ...lesson, unitTitle: unit.title, unitId: unit.id })),
+  );
+}
+
+function getSafeExternalUrl(value) {
+  if (typeof value !== "string") return "";
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function getYouTubeEmbedUrl(value) {
+  const safeUrl = getSafeExternalUrl(value);
+  if (!safeUrl) return "";
+  const url = new URL(safeUrl);
+  if (!["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"].includes(url.hostname)) return "";
+  const videoId = url.hostname === "youtu.be"
+    ? url.pathname.slice(1)
+    : url.searchParams.get("v") || url.pathname.match(/^\/(?:embed\/|shorts\/)?([\w-]{11})/)?.[1];
+  return videoId && /^[\w-]{11}$/.test(videoId)
+    ? `https://www.youtube-nocookie.com/embed/${videoId}`
+    : "";
+}
+
+function VideoSection({ lesson }) {
+  const video = lesson.video;
+  const uploadedSource = video?.mimeType?.startsWith("video/")
+    && video.dataUrl?.startsWith(`data:${video.mimeType};base64,`)
+    ? video.dataUrl
+    : "";
+  const externalUrl = getSafeExternalUrl(video?.url);
+  const youtubeUrl = getYouTubeEmbedUrl(externalUrl);
+  const directVideo = Boolean(externalUrl && /\.(mp4|webm|ogg)(?:$|[?#])/i.test(externalUrl));
+  const title = video?.title || lesson.title;
+
+  return (
+    <div className="video-card">
+      {uploadedSource || directVideo ? (
+        <video className="lesson-video" controls preload="metadata" src={uploadedSource || externalUrl}>
+          <p>يتعذر تشغيل الفيديو. <a href={uploadedSource || externalUrl}>افتحه في نافذة جديدة.</a></p>
+        </video>
+      ) : youtubeUrl ? (
+        <iframe
+          className="lesson-video-embed"
+          src={youtubeUrl}
+          title={title}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      ) : (
+        <div className="video-illustration" aria-hidden="true">📺</div>
+      )}
+      <div className="video-copy">
+        <p className="eyebrow">محتوى مرئي</p>
+        <h2>{title}</h2>
+        {video?.question && <p>{video.question}</p>}
+        {!uploadedSource && !youtubeUrl && !directVideo && (
+          externalUrl
+            ? <a className="media-open-link" href={externalUrl} target="_blank" rel="noopener noreferrer">افتح الفيديو في نافذة جديدة</a>
+            : <span className="video-note">محتوى الفيديو غير متوفر لهذا الدرس حالياً.</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function LessonImages({ images = [] }) {
+  const safeImages = images.filter((image) => (
+    typeof image?.dataUrl === "string" && /^data:image\/[a-z0-9.+-]+;base64,/i.test(image.dataUrl)
+  ));
+  if (!safeImages.length) return null;
+
+  return (
+    <div className="lesson-images">
+      <h3>صور الدرس</h3>
+      <div className="lesson-image-gallery">
+        {safeImages.map((image, index) => (
+          <figure key={`${image.name || "image"}-${index}`}>
+            <img src={image.dataUrl} alt={image.alt || image.name || `صورة الدرس ${index + 1}`} loading="lazy" />
+            {image.name && <figcaption>{image.name}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WorksheetSection({ lesson }) {
+  const worksheet = lesson.worksheet;
+  const dataUrl = typeof worksheet?.dataUrl === "string"
+    && worksheet.dataUrl.startsWith("data:application/pdf;base64,")
+    ? worksheet.dataUrl
+    : "";
+  const externalUrl = getSafeExternalUrl(worksheet?.url);
+  const source = dataUrl || externalUrl;
+
+  return (
+    <div className="content-card worksheet-card">
+      <span className="worksheet-icon" aria-hidden="true">✏️</span>
+      <p className="eyebrow">نشاط بعد اللعب</p>
+      <h2>{worksheet?.title || "ورقة عمل الدرس"}</h2>
+      {source ? (
+        <>
+          <a
+            className="media-open-link"
+            href={source}
+            download={dataUrl ? (worksheet.fileName || "worksheet.pdf") : undefined}
+            target={dataUrl ? undefined : "_blank"}
+            rel={dataUrl ? undefined : "noopener noreferrer"}
+          >
+            {dataUrl ? "تنزيل ورقة العمل PDF" : "فتح ورقة العمل"}
+          </a>
+          <iframe className="worksheet-preview" src={source} title={worksheet?.title || "معاينة ورقة العمل"} />
+        </>
+      ) : (
+        <p>جرّب حل النشاط على ورقة، ثم شارك إجابتك مع معلمك.</p>
+      )}
+      <button type="button" className="secondary-button" onClick={() => window.print()}>اطبع الصفحة</button>
+    </div>
   );
 }
 
@@ -87,34 +212,17 @@ function SectionContent({ active, lesson, subject }) {
               </motion.li>
             ))}
           </ul>
+          <LessonImages images={lesson.images} />
         </div>
       );
     case "video":
-      return (
-        <div className="video-card">
-          <div className="video-illustration" aria-hidden="true">📺</div>
-          <div>
-            <p className="eyebrow">محتوى مرئي</p>
-            <h2>{lesson.video?.title || lesson.title}</h2>
-            {lesson.video?.question && <p>{lesson.video.question}</p>}
-            <span className="video-note">محتوى الفيديو غير متوفر لهذا الدرس حالياً.</span>
-          </div>
-        </div>
-      );
+      return <VideoSection lesson={lesson} />;
     case "game":
       return <GameEngine lesson={lesson} subject={subject} />;
     case "assessment":
       return <AssessmentSection questions={lesson.assessment} />;
     case "worksheet":
-      return (
-        <div className="content-card worksheet-card">
-          <span className="worksheet-icon" aria-hidden="true">✏️</span>
-          <p className="eyebrow">نشاط بعد اللعب</p>
-          <h2>{lesson.worksheet?.title || "ورقة عمل الدرس"}</h2>
-          <p>جرّب حل النشاط على ورقة، ثم شارك إجابتك مع معلمك.</p>
-          <button type="button" className="secondary-button" onClick={() => window.print()}>اطبع الصفحة</button>
-        </div>
-      );
+      return <WorksheetSection lesson={lesson} />;
     default:
       return null;
   }
@@ -127,16 +235,40 @@ export default function LessonViewer() {
   const subjectParam = searchParams.get("subject") || "math";
   const subject = Object.hasOwn(curriculaBySubject, subjectParam) ? subjectParam : "math";
   const gradeParam = Number(searchParams.get("grade") || "1");
-  const availableGrades = getAvailableGrades(subject);
+  const { lessons: customLessons, error: customLessonsError, loaded: customLessonsLoaded } = useCustomLessons();
+  const availableGrades = [...new Set([
+    ...getAvailableGrades(subject),
+    ...customLessons.filter((item) => item.subject === subject).map((item) => item.grade),
+  ])];
   const firstAvailableGrade = availableGrades[0];
-  const grade = availableGrades.includes(gradeParam) ? gradeParam : firstAvailableGrade;
+  const grade = availableGrades.includes(gradeParam) ? gradeParam : firstAvailableGrade || 1;
   const curriculum = getCurriculum(grade, subject);
   const subjectName = getSubjectLabel(subject);
   const [sectionState, setSectionState] = useState({ lessonKey: "", section: "warmup" });
-  const units = useMemo(() => getUnits(curriculum), [curriculum]);
-  const allLessons = useMemo(() => getLessons(curriculum), [curriculum]);
+  const matchingCustomLessons = customLessons.filter((item) => item.grade === grade && item.subject === subject);
+  const staticUnits = curriculum ? getUnits(curriculum) : [];
+  const staticLessons = getLessons(curriculum);
+  const units = [
+    ...(matchingCustomLessons.length > 0
+      ? [{
+        id: `custom-${grade}-${subject}`,
+        title: "دروس مضافة من لوحة التحكم",
+        lessons: matchingCustomLessons,
+      }]
+      : []),
+    ...staticUnits,
+  ];
+  const allLessons = [
+    ...matchingCustomLessons.map((item) => ({
+      ...item,
+      unitTitle: "دروس مضافة من لوحة التحكم",
+      unitId: `custom-${grade}-${subject}`,
+    })),
+    ...staticLessons,
+  ];
   const currentIndex = allLessons.findIndex((lesson) => lesson.id === lessonId);
   const lesson = allLessons[currentIndex >= 0 ? currentIndex : 0];
+  const isCustomRouteLoading = lessonId.startsWith("custom-") && !customLessonsLoaded;
   const lessonKey = `${grade}-${subject}-${lesson.id}`;
   const unit = units.find((item) => item.id === lesson.unitId);
   const activeSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";
@@ -151,9 +283,10 @@ export default function LessonViewer() {
 
   useEffect(() => {
     if (lessonId !== lesson.id || gradeParam !== grade || subjectParam !== subject) {
+      if (isCustomRouteLoading) return;
       navigate(lessonPath(lesson.id), { replace: true });
     }
-  }, [grade, gradeParam, lesson.id, lessonId, navigate, subject, subjectParam]);
+  }, [grade, gradeParam, isCustomRouteLoading, lesson.id, lessonId, navigate, subject, subjectParam]);
 
   const changeLesson = (event) => navigate(lessonPath(event.target.value));
   const moveLesson = (offset) => {
@@ -161,8 +294,13 @@ export default function LessonViewer() {
     if (next) navigate(lessonPath(next.id));
   };
 
+  if (isCustomRouteLoading) {
+    return <main className="app-shell" dir="rtl"><p className="admin-empty">جارٍ تحميل الدرس المضاف...</p></main>;
+  }
+
   return (
     <main className="app-shell" dir="rtl">
+      {customLessonsError && <p className="admin-feedback is-error" role="alert">{customLessonsError}</p>}
       <div className="lesson-progress" aria-label={`الدرس ${currentIndex + 1} من ${allLessons.length}`}>
         <span style={{ width: `${((currentIndex + 1) / allLessons.length) * 100}%` }} />
       </div>

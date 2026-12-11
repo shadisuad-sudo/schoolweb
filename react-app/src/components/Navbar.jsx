@@ -4,13 +4,16 @@ import {
   gradeOptions,
   subjectOptions,
 } from "../curricula.js";
+import { hasCustomLessonsFor } from "../customLessons.js";
 
-export default function Navbar({ grade, subject }) {
+export default function Navbar({ grade, subject, customLessons }) {
   const navigate = useNavigate();
 
   function changeGrade(event) {
     const nextGrade = Number(event.target.value);
-    const nextSubject = getCurriculum(nextGrade, subject) ? subject : "math";
+    const hasAvailableLessons = getCurriculum(nextGrade, subject)
+      || hasCustomLessonsFor(customLessons, nextGrade, subject);
+    const nextSubject = hasAvailableLessons ? subject : "math";
     navigate(`/lessons/${nextGrade}/${nextSubject}`);
   }
 
@@ -41,7 +44,7 @@ export default function Navbar({ grade, subject }) {
                 <option
                   key={option.value}
                   value={option.value}
-                  disabled={!getCurriculum(grade, option.value)}
+                  disabled={!getCurriculum(grade, option.value) && !hasCustomLessonsFor(customLessons, grade, option.value)}
                 >
                   {option.label}
                 </option>
@@ -49,7 +52,10 @@ export default function Navbar({ grade, subject }) {
             </select>
           </label>
         </div>
-        <Link className="nav-home" to="/">الرئيسية</Link>
+        <div className="nav-actions">
+          <Link className="nav-home" to="/">الرئيسية</Link>
+          <Link className="nav-admin" to="/admin">لوحة التحكم</Link>
+        </div>
       </div>
     </header>
   );

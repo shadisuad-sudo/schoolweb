@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { getCurriculum, gradeOptions, subjectOptions } from "../curricula.js";
+import { hasCustomLessonsFor, useCustomLessons } from "../customLessons.js";
 import Character from "./Character.jsx";
 import { GradeIllustration, SubjectIcon } from "./EducationIllustrations.jsx";
 
 export default function HomePage() {
   const [grade, setGrade] = useState(1);
+  const { lessons: customLessons } = useCustomLessons();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -65,7 +67,8 @@ export default function HomePage() {
         </div>
         <div className="subject-cards">
           {subjectOptions.map((option) => {
-            const available = Boolean(getCurriculum(grade, option.value));
+            const available = Boolean(getCurriculum(grade, option.value))
+              || hasCustomLessonsFor(customLessons, grade, option.value);
             return (
               <motion.button
                 type="button"
