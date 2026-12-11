@@ -21,6 +21,7 @@ export function readLessonMedia() {
       entry
       && typeof entry === "object"
       && !Array.isArray(entry)
+      && (entry.externalGameUrl === undefined || typeof entry.externalGameUrl === "string")
       && (entry.videoUrl === undefined || typeof entry.videoUrl === "string")
       && (entry.worksheetPdfUrl === undefined || typeof entry.worksheetPdfUrl === "string")
       && (entry.imageUrls === undefined
@@ -63,6 +64,7 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
       grade: Number(grade),
       subject,
       title: id,
+      external_game_url: media.externalGameUrl || null,
       lesson_data: { media_key: id },
       media,
     };
@@ -82,11 +84,14 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
 async function loadLessonMedia() {
   if (!isSupabaseConfigured) return readLessonMedia();
 
-  const { data, error } = await supabase.from("lessons").select("id, lesson_data, media");
+  const { data, error } = await supabase.from("lessons").select("id, lesson_data, media, external_game_url");
   if (error) throw error;
   return Object.fromEntries(data
     .filter((row) => row.media)
-    .map((row) => [row.lesson_data?.media_key || row.id, row.media]));
+    .map((row) => [row.lesson_data?.media_key || row.id, {
+      ...row.media,
+      externalGameUrl: row.external_game_url ?? row.media.externalGameUrl ?? "",
+    }]));
 }
 
 export function useLessonMedia() {

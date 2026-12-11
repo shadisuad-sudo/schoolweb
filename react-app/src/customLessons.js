@@ -40,6 +40,7 @@ function lessonRow(lesson) {
     grade: lesson.grade,
     subject: lesson.subject,
     title: lesson.title,
+    external_game_url: lesson.externalGameUrl || null,
     lesson_data: lesson,
   };
 }
@@ -83,7 +84,11 @@ async function loadCustomLessons() {
       && typeof row.lesson_data === "object"
       && !row.lesson_data.media_key
     ))
-    .map((row) => ({ ...row.lesson_data, id: row.id }));
+    .map((row) => ({
+      ...row.lesson_data,
+      id: row.id,
+      externalGameUrl: row.external_game_url ?? row.lesson_data.externalGameUrl ?? "",
+    }));
 }
 
 export function hasCustomLessonsFor(lessons, grade, subject) {

@@ -39,10 +39,14 @@
      grade integer,
      subject text,
      title text,
+     external_game_url text,
      lesson_data jsonb,
      media jsonb,
      created_at timestamptz not null default now()
    );
+
+   alter table public.lessons
+     add column if not exists external_game_url text;
 
    alter table public.lessons enable row level security;
 
@@ -59,6 +63,8 @@
      on storage.objects for insert to anon
      with check (bucket_id = 'lesson-assets');
    ```
+
+   يحفظ التطبيق رابط اللعبة في العمود `external_game_url`، ويعرضه ضمن بيانات الدرس باسم `externalGameUrl`. أمر `ALTER TABLE` أعلاه يضيف العمود بأمان إذا كان جدول `lessons` موجوداً مسبقاً.
 
    إذا أعدت تشغيل الاستعلام بعد إنشائه بنجاح، قد تظهر رسالة أن السياسات موجودة مسبقاً؛ لا تنشئ نسخاً مكررة منها.
 

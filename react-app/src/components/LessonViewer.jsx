@@ -144,6 +144,8 @@ function withStoredMedia(lesson, media = {}) {
 
   return {
     ...lesson,
+    externalGameUrl: getSafeExternalUrl(media.externalGameUrl)
+      || getSafeExternalUrl(lesson.externalGameUrl),
     video: videoMimeType
       ? { title: lesson.title, type: "uploaded", mimeType: videoMimeType, dataUrl: media.videoUrl }
       : videoUrl
@@ -237,6 +239,32 @@ function AssessmentSection({ questions = [] }) {
   );
 }
 
+function GameSection({ lesson, subject }) {
+  const externalGameUrl = getSafeExternalUrl(lesson.externalGameUrl);
+  if (!externalGameUrl) return <GameEngine lesson={lesson} subject={subject} />;
+
+  return (
+    <div className="external-game-card">
+      <div className="external-game-heading">
+        <span className="game-sparkle" aria-hidden="true">🎮</span>
+        <div>
+          <p className="eyebrow">نشاط تفاعلي خارجي</p>
+          <h2>{lesson.title}</h2>
+        </div>
+      </div>
+      <p className="external-game-description">افتح اللعبة في تبويب جديد للبدء بالنشاط التفاعلي.</p>
+      <a
+        className="primary-button external-game-open"
+        href={externalGameUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        افتح اللعبة
+      </a>
+    </div>
+  );
+}
+
 function SectionContent({ active, lesson, subject }) {
   switch (active) {
     case "warmup":
@@ -258,7 +286,7 @@ function SectionContent({ active, lesson, subject }) {
     case "video":
       return <VideoSection lesson={lesson} />;
     case "game":
-      return <GameEngine lesson={lesson} subject={subject} />;
+      return <GameSection lesson={lesson} subject={subject} />;
     case "assessment":
       return <AssessmentSection questions={lesson.assessment} />;
     case "worksheet":

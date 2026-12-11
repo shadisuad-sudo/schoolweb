@@ -220,6 +220,7 @@ function makeMediaDraft(key, savedMedia = {}) {
 
   return {
     key,
+    externalGameUrl: savedMedia.externalGameUrl || "",
     videoUrl: isVideoDataUrl ? "" : videoValue,
     videoFile: isVideoDataUrl
       ? {
@@ -269,6 +270,7 @@ export default function AdminDashboard() {
   const [worksheetAsset, setWorksheetAsset] = useState(null);
   const [imageAssets, setImageAssets] = useState([]);
   const [gameType, setGameType] = useState("counting");
+  const [externalGameUrl, setExternalGameUrl] = useState("");
   const [gamePrompt, setGamePrompt] = useState("");
   const [gameAnswer, setGameAnswer] = useState("");
   const [answerOptionsText, setAnswerOptionsText] = useState("1\n2\n3");
@@ -303,6 +305,7 @@ export default function AdminDashboard() {
     ? attachmentDraft
     : makeMediaDraft(selectedMediaKey, savedMediaForSelectedLesson);
   const {
+    externalGameUrl: attachedExternalGameUrl,
     videoUrl: attachedVideoUrl,
     videoFile: attachedVideoFile,
     worksheetUrl: attachedWorksheetUrl,
@@ -460,7 +463,9 @@ export default function AdminDashboard() {
           ? await uploadLessonAsset(mediaKey, attachedWorksheetFile.name, attachedWorksheetFile.dataUrl)
           : attachedWorksheetFile.dataUrl)
         : validateExternalUrl(attachedWorksheetUrl, "ورقة العمل");
+      const externalGameUrl = validateExternalUrl(attachedExternalGameUrl, "اللعبة الخارجية");
       const mediaEntry = {
+        externalGameUrl,
         videoUrl,
         worksheetPdfUrl,
         imageUrls: await Promise.all(attachedImages.map((image) => (
@@ -470,7 +475,7 @@ export default function AdminDashboard() {
         ))),
       };
 
-      const hasMedia = videoUrl || worksheetPdfUrl || mediaEntry.imageUrls.length;
+      const hasMedia = externalGameUrl || videoUrl || worksheetPdfUrl || mediaEntry.imageUrls.length;
       await saveLessonMediaEntry(mediaKey, mediaGrade, mediaSubject, hasMedia ? mediaEntry : null);
       setMediaFeedback({
         type: "success",
@@ -579,6 +584,7 @@ export default function AdminDashboard() {
     setWorksheetAsset(null);
     setImageAssets([]);
     setGameType("counting");
+    setExternalGameUrl("");
     setGamePrompt("");
     setGameAnswer("");
     setAnswerOptionsText("1\n2\n3");
@@ -628,6 +634,7 @@ export default function AdminDashboard() {
       url: image.url,
     })));
     setGameType(lesson.gameType);
+    setExternalGameUrl(lesson.externalGameUrl || "");
     setGamePrompt(game.prompt || "");
     setGameAnswer(game.correct || "");
     setAnswerOptionsText((game.options || []).join("\n") || "1\n2\n3");
@@ -675,6 +682,7 @@ export default function AdminDashboard() {
         storyCorrect,
       });
       const videoHref = videoAsset ? "" : validateExternalUrl(videoUrl, "الفيديو");
+      const externalGameHref = validateExternalUrl(externalGameUrl, "اللعبة الخارجية");
       const existingLesson = lessons.find((item) => item.id === editingId);
       if (editingId && !existingLesson) throw new Error("تعذر العثور على الدرس المطلوب تعديله.");
       const id = editingId || getLocalId();
@@ -727,6 +735,7 @@ export default function AdminDashboard() {
           size,
           ...(isSupabaseConfigured && dataUrl ? { url } : { dataUrl, url }),
         })),
+        externalGameUrl: externalGameHref,
         gameType,
         game,
         assessment: [],
@@ -865,6 +874,15 @@ export default function AdminDashboard() {
 
           <div className="admin-fields-grid admin-attachment-fields">
             <label className="admin-field-wide">
+              رابط اللعبة الخارجية HTTPS (اختياري)
+              <input
+                type="url"
+                value={attachedExternalGameUrl}
+                onChange={(event) => updateAttachmentDraft({ externalGameUrl: event.target.value })}
+                placeholder="https://wordwall.net/embed/..."
+              />
+            </label>
+            <label className="admin-field-wide">
               رابط فيديو HTTPS أو YouTube
               <input
                 type="url"
@@ -961,6 +979,15 @@ export default function AdminDashboard() {
               إزالة ورقة العمل المرتبطة
             </button>
           )}
+          {attachedExternalGameUrl && (
+            <button
+              type="button"
+              className="admin-delete-button admin-clear-attachment"
+              onClick={() => updateAttachmentDraft({ externalGameUrl: "" })}
+            >
+              إزالة رابط اللعبة الخارجية
+            </button>
+          )}
 
           <p className="admin-file-meter">حجم الملفات المرتبطة: {formatSize(selectedAttachmentSize)} من {formatSize(MAX_LESSON_ASSETS_BYTES)}</p>
           <button type="submit" className="primary-button admin-submit" disabled={!selectedMediaLesson || isReadingFiles || !mediaStorageLoaded || Boolean(mediaStorageError)}>
@@ -1050,6 +1077,15 @@ export default function AdminDashboard() {
             <label className="admin-field-wide">
               سؤال أو تعليمات اللعبة
               <input value={gamePrompt} onChange={(event) => setGamePrompt(event.target.value)} placeholder="مثال: كم نجمة في السماء؟" />
+            </label>
+            <label className="admin-field-wide">
+              رابط اللعبة الخارجية (URL، اختياري)
+              <input
+                type="url"
+                value={externalGameUrl}
+                onChange={(event) => setExternalGameUrl(event.target.value)}
+                placeholder="https://wordwall.net/embed/..."
+              />
             </label>
             {gameType === "counting" && (
               <>
