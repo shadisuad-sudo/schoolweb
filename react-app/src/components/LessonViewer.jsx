@@ -50,7 +50,7 @@ function getYouTubeEmbedUrl(value) {
     ? url.pathname.slice(1)
     : url.searchParams.get("v") || url.pathname.match(/^\/(?:embed\/|shorts\/)?([\w-]{11})/)?.[1];
   return videoId && /^[\w-]{11}$/.test(videoId)
-    ? `https://www.youtube-nocookie.com/embed/${videoId}`
+    ? `https://www.youtube.com/embed/${videoId}?feature=oembed`
     : "";
 }
 
@@ -88,6 +88,11 @@ function VideoSection({ lesson }) {
         <p className="eyebrow">محتوى مرئي</p>
         <h2>{title}</h2>
         {video?.question && <p>{video.question}</p>}
+        {youtubeUrl && (
+          <a className="media-open-link" href={externalUrl} target="_blank" rel="noopener noreferrer">
+            إذا لم يعمل المشغل، شاهد الفيديو على YouTube
+          </a>
+        )}
         {!uploadedSource && !youtubeUrl && !directVideo && (
           externalUrl
             ? <a className="media-open-link" href={externalUrl} target="_blank" rel="noopener noreferrer">افتح الفيديو في نافذة جديدة</a>
