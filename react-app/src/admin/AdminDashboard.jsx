@@ -18,6 +18,11 @@ import { createRecordId, isSupabaseConfigured, uploadLessonAsset } from "../supa
 const MAX_FILE_BYTES = 1_000_000;
 const MAX_LESSON_ASSETS_BYTES = 1_500_000;
 const MAX_IMAGES = 3;
+const PRESENTATION_MIME_TYPES = {
+  pdf: "application/pdf",
+  ppt: "application/vnd.ms-powerpoint",
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+};
 
 const gameTypeOptions = [
   { value: "counting", label: "العدّ" },
@@ -224,11 +229,42 @@ async function readHtmlGameAsset(file) {
   };
 }
 
-function mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset) {
+async function readPresentationAsset(file) {
+  const extension = file.name.split(".").pop()?.toLowerCase();
+  const type = Object.hasOwn(PRESENTATION_MIME_TYPES, extension)
+    ? PRESENTATION_MIME_TYPES[extension]
+    : "";
+  if (!type) throw new Error("اختر ملف PDF أو PowerPoint بصيغة .ppt أو .pptx.");
+  if (file.size > MAX_FILE_BYTES) throw new Error("يجب أن يكون ملف العرض أصغر من 1MB.");
+  const dataUrl = await readFileAsDataUrl(file);
+  const separator = dataUrl.indexOf(",");
+  if (separator < 0) throw new Error(`تعذرت قراءة الملف ${file.name}.`);
+  return {
+    name: file.name,
+    size: file.size,
+    type,
+    dataUrl: `data:${type};base64,${dataUrl.slice(separator + 1)}`,
+  };
+}
+
+function validatePresentationUrl(value) {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  if (
+    /^data:application\/pdf;base64,[a-z0-9+/=]+$/i.test(trimmed)
+    || /^data:application\/vnd\.(?:ms-powerpoint|openxmlformats-officedocument\.presentationml\.presentation);base64,[a-z0-9+/=]+$/i.test(trimmed)
+  ) {
+    return trimmed;
+  }
+  return validateExternalUrl(trimmed, "العرض التقديمي");
+}
+
+function mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset, presentationAsset) {
   return (videoAsset?.size || 0)
     + (worksheetAsset?.size || 0)
     + imageAssets.reduce((total, asset) => total + asset.size, 0)
-    + (gameAsset?.size || 0);
+    + (gameAsset?.size || 0)
+    + (presentationAsset?.size || 0);
 }
 
 function getStoredAssetSize(asset) {
@@ -256,6 +292,11 @@ function makeMediaDraft(key, savedMedia = {}) {
   const isVideoDataUrl = videoValue.startsWith("data:video/");
   const worksheetValue = savedMedia.worksheetPdfUrl || "";
   const isWorksheetDataUrl = worksheetValue.startsWith("data:application/pdf;");
+  const presentationValue = savedMedia.presentationUrl || "";
+  const presentationMimeType = presentationValue.match(/^data:(application\/[^;,]+);base64,/i)?.[1]
+    || savedMedia.presentationMimeType
+    || "";
+  const isPresentationDataUrl = Boolean(presentationMimeType && presentationValue.startsWith("data:"));
 
   return {
     key,
@@ -263,6 +304,17 @@ function makeMediaDraft(key, savedMedia = {}) {
     gameFileUrl: savedMedia.gameFileUrl || "",
     gameFileName: savedMedia.gameFileName || "",
     gameFile: null,
+    presentationUrl: isPresentationDataUrl ? "" : presentationValue,
+    presentationFile: isPresentationDataUrl
+      ? {
+        name: savedMedia.presentationFileName || "presentation",
+        size: getStoredAssetSize({ dataUrl: presentationValue }),
+        type: presentationMimeType,
+        dataUrl: presentationValue,
+      }
+      : null,
+    presentationFileName: savedMedia.presentationFileName || "",
+    presentationMimeType,
     videoUrl: isVideoDataUrl ? "" : videoValue,
     videoFile: isVideoDataUrl
       ? {
@@ -301,10 +353,12 @@ export default function AdminDashboard() {
   const worksheetInputRef = useRef(null);
   const imagesInputRef = useRef(null);
   const gameInputRef = useRef(null);
+  const presentationInputRef = useRef(null);
   const attachedVideoInputRef = useRef(null);
   const attachedWorksheetInputRef = useRef(null);
   const attachedImagesInputRef = useRef(null);
   const attachedGameInputRef = useRef(null);
+  const attachedPresentationInputRef = useRef(null);
   const [grade, setGrade] = useState(1);
   const [subject, setSubject] = useState("math");
   const [title, setTitle] = useState("");
@@ -316,6 +370,10 @@ export default function AdminDashboard() {
   const [gameAsset, setGameAsset] = useState(null);
   const [gameFileUrl, setGameFileUrl] = useState("");
   const [gameFileName, setGameFileName] = useState("");
+  const [presentationUrl, setPresentationUrl] = useState("");
+  const [presentationAsset, setPresentationAsset] = useState(null);
+  const [presentationFileName, setPresentationFileName] = useState("");
+  const [presentationMimeType, setPresentationMimeType] = useState("");
   const [gameType, setGameType] = useState("counting");
   const [externalGameUrl, setExternalGameUrl] = useState("");
   const [gamePrompt, setGamePrompt] = useState("");
@@ -375,6 +433,10 @@ export default function AdminDashboard() {
     gameFile: attachedGameFile,
     gameFileUrl: attachedGameFileUrl,
     gameFileName: attachedGameFileName,
+    presentationUrl: attachedPresentationUrl,
+    presentationFile: attachedPresentationFile,
+    presentationFileName: attachedPresentationFileName,
+    presentationMimeType: attachedPresentationMimeType,
     videoUrl: attachedVideoUrl,
     videoFile: attachedVideoFile,
     worksheetUrl: attachedWorksheetUrl,
@@ -400,6 +462,7 @@ export default function AdminDashboard() {
     if (attachedWorksheetInputRef.current) attachedWorksheetInputRef.current.value = "";
     if (attachedImagesInputRef.current) attachedImagesInputRef.current.value = "";
     if (attachedGameInputRef.current) attachedGameInputRef.current.value = "";
+    if (attachedPresentationInputRef.current) attachedPresentationInputRef.current.value = "";
   }
 
   useEffect(() => {
@@ -416,7 +479,7 @@ export default function AdminDashboard() {
       return;
     }
     if (file.size > MAX_FILE_BYTES
-      || mediaSize(null, attachedWorksheetFile, attachedImages, attachedGameFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
+      || mediaSize(null, attachedWorksheetFile, attachedImages, attachedGameFile, attachedPresentationFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setMediaFeedback({ type: "error", text: "اختر فيديو أصغر من 1MB، ومجموع الملفات لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -449,7 +512,7 @@ export default function AdminDashboard() {
       return;
     }
     if (file.size > MAX_FILE_BYTES
-      || mediaSize(attachedVideoFile, null, attachedImages, attachedGameFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
+      || mediaSize(attachedVideoFile, null, attachedImages, attachedGameFile, attachedPresentationFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setMediaFeedback({ type: "error", text: "اختر ملف PDF أصغر من 1MB، ومجموع الملفات لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -488,7 +551,7 @@ export default function AdminDashboard() {
       return;
     }
     if (files.some((file) => file.size > MAX_FILE_BYTES)
-      || mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile)
+      || mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile, attachedPresentationFile)
         + files.reduce((total, file) => total + file.size, 0) > MAX_LESSON_ASSETS_BYTES) {
       setMediaFeedback({ type: "error", text: "كل ملف يجب أن يكون أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
@@ -513,7 +576,7 @@ export default function AdminDashboard() {
     const file = event.target.files?.[0];
     if (!file) return;
     setMediaFeedback(null);
-    if (mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    if (mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, undefined, attachedPresentationFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setMediaFeedback({ type: "error", text: "يجب أن يكون ملف اللعبة أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -542,6 +605,32 @@ export default function AdminDashboard() {
       gameFileName: selected?.name || "",
     });
     if (attachedGameInputRef.current) attachedGameInputRef.current.value = "";
+  }
+
+  async function handleAttachedPresentationFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setMediaFeedback(null);
+    if (mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile) + file.size > MAX_LESSON_ASSETS_BYTES) {
+      setMediaFeedback({ type: "error", text: "يجب أن يكون ملف العرض أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
+      event.target.value = "";
+      return;
+    }
+    setIsReadingFiles(true);
+    try {
+      const presentationFile = await readPresentationAsset(file);
+      updateAttachmentDraft({
+        presentationFile,
+        presentationUrl: "",
+        presentationFileName: presentationFile.name,
+        presentationMimeType: presentationFile.type,
+      });
+    } catch (readError) {
+      setMediaFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة ملف العرض." });
+      event.target.value = "";
+    } finally {
+      setIsReadingFiles(false);
+    }
   }
 
   function removeAttachedImage(index) {
@@ -574,10 +663,18 @@ export default function AdminDashboard() {
           ? await uploadLessonAsset(mediaKey, attachedGameFile.name, attachedGameFile.dataUrl)
           : attachedGameFile.dataUrl)
         : validateGameFileUrl(attachedGameFileUrl);
+      const presentationUrl = attachedPresentationFile
+        ? (isSupabaseConfigured
+          ? await uploadLessonAsset(mediaKey, attachedPresentationFile.name, attachedPresentationFile.dataUrl)
+          : attachedPresentationFile.dataUrl)
+        : validatePresentationUrl(attachedPresentationUrl);
       const mediaEntry = {
         externalGameUrl,
         gameFileUrl,
         gameFileName: attachedGameFile?.name || attachedGameFileName,
+        presentationUrl,
+        presentationFileName: attachedPresentationFile?.name || attachedPresentationFileName,
+        presentationMimeType: attachedPresentationFile?.type || attachedPresentationMimeType,
         videoUrl,
         worksheetPdfUrl,
         imageUrls: await Promise.all(attachedImages.map((image) => (
@@ -587,14 +684,19 @@ export default function AdminDashboard() {
         ))),
       };
 
-      const hasMedia = externalGameUrl || gameFileUrl || videoUrl || worksheetPdfUrl || mediaEntry.imageUrls.length;
+      const hasMedia = externalGameUrl || gameFileUrl || presentationUrl || videoUrl || worksheetPdfUrl || mediaEntry.imageUrls.length;
       await saveLessonMediaEntry(mediaKey, mediaGrade, mediaSubject, hasMedia ? mediaEntry : null);
       updateAttachmentDraft({
         gameFile: null,
         gameFileUrl,
         gameFileName: attachedGameFile?.name || attachedGameFileName,
+        presentationFile: null,
+        presentationUrl,
+        presentationFileName: attachedPresentationFile?.name || attachedPresentationFileName,
+        presentationMimeType: attachedPresentationFile?.type || attachedPresentationMimeType,
       });
       if (attachedGameInputRef.current) attachedGameInputRef.current.value = "";
+      if (attachedPresentationInputRef.current) attachedPresentationInputRef.current.value = "";
       setMediaFeedback({
         type: "success",
         text: `تم حفظ الوسائط ${isSupabaseConfigured ? "في Supabase" : "محلياً"} لدرس «${selectedMediaLesson.title}».`,
@@ -616,7 +718,7 @@ export default function AdminDashboard() {
       event.target.value = "";
       return;
     }
-    if (file.size > MAX_FILE_BYTES || mediaSize(null, worksheetAsset, imageAssets, gameAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    if (file.size > MAX_FILE_BYTES || mediaSize(null, worksheetAsset, imageAssets, gameAsset, presentationAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setFeedback({ type: "error", text: "الملفات المحلية محدودة الحجم؛ اختر فيديو أصغر من 1MB أو استخدم رابط فيديو." });
       event.target.value = "";
       return;
@@ -641,7 +743,7 @@ export default function AdminDashboard() {
       event.target.value = "";
       return;
     }
-    if (file.size > MAX_FILE_BYTES || mediaSize(videoAsset, null, imageAssets, gameAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    if (file.size > MAX_FILE_BYTES || mediaSize(videoAsset, null, imageAssets, gameAsset, presentationAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setFeedback({ type: "error", text: "الملفات المحلية محدودة الحجم؛ اختر ملف PDF أصغر من 1MB." });
       event.target.value = "";
       return;
@@ -672,7 +774,7 @@ export default function AdminDashboard() {
       return;
     }
     if (files.some((file) => file.size > MAX_FILE_BYTES)
-      || mediaSize(videoAsset, worksheetAsset, [], gameAsset) + files.reduce((total, file) => total + file.size, 0) > MAX_LESSON_ASSETS_BYTES) {
+      || mediaSize(videoAsset, worksheetAsset, [], gameAsset, presentationAsset) + files.reduce((total, file) => total + file.size, 0) > MAX_LESSON_ASSETS_BYTES) {
       setFeedback({ type: "error", text: "كل ملف يجب أن يكون أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -697,7 +799,7 @@ export default function AdminDashboard() {
     const file = event.target.files?.[0];
     if (!file) return;
     setFeedback(null);
-    if (mediaSize(videoAsset, worksheetAsset, imageAssets) + file.size > MAX_LESSON_ASSETS_BYTES) {
+    if (mediaSize(videoAsset, worksheetAsset, imageAssets, undefined, presentationAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
       setFeedback({ type: "error", text: "يجب أن يكون ملف اللعبة أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
       event.target.value = "";
       return;
@@ -724,6 +826,30 @@ export default function AdminDashboard() {
     if (gameInputRef.current) gameInputRef.current.value = "";
   }
 
+  async function handlePresentationFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setFeedback(null);
+    if (mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset) + file.size > MAX_LESSON_ASSETS_BYTES) {
+      setFeedback({ type: "error", text: "يجب أن يكون ملف العرض أصغر من 1MB، ومجموع ملفات الدرس لا يتجاوز 1.5MB." });
+      event.target.value = "";
+      return;
+    }
+    setIsReadingFiles(true);
+    try {
+      const selectedPresentation = await readPresentationAsset(file);
+      setPresentationAsset(selectedPresentation);
+      setPresentationUrl("");
+      setPresentationFileName(selectedPresentation.name);
+      setPresentationMimeType(selectedPresentation.type);
+    } catch (readError) {
+      setFeedback({ type: "error", text: readError instanceof Error ? readError.message : "تعذرت قراءة ملف العرض." });
+      event.target.value = "";
+    } finally {
+      setIsReadingFiles(false);
+    }
+  }
+
   function resetForm() {
     formRef.current?.reset();
     setTitle("");
@@ -735,6 +861,10 @@ export default function AdminDashboard() {
     setGameAsset(null);
     setGameFileUrl("");
     setGameFileName("");
+    setPresentationUrl("");
+    setPresentationAsset(null);
+    setPresentationFileName("");
+    setPresentationMimeType("");
     setGameType("counting");
     setExternalGameUrl("");
     setGamePrompt("");
@@ -752,6 +882,7 @@ export default function AdminDashboard() {
     if (worksheetInputRef.current) worksheetInputRef.current.value = "";
     if (imagesInputRef.current) imagesInputRef.current.value = "";
     if (gameInputRef.current) gameInputRef.current.value = "";
+    if (presentationInputRef.current) presentationInputRef.current.value = "";
   }
 
   function startEditing(lesson) {
@@ -789,6 +920,22 @@ export default function AdminDashboard() {
     setGameAsset(null);
     setGameFileUrl(lesson.gameFileUrl || "");
     setGameFileName(lesson.gameFileName || "");
+    const savedPresentationUrl = lesson.presentationUrl || "";
+    const savedPresentationMimeType = lesson.presentationMimeType
+      || savedPresentationUrl.match(/^data:(application\/[^;,]+);base64,/i)?.[1]
+      || "";
+    const isSavedPresentation = savedPresentationUrl.startsWith("data:");
+    setPresentationAsset(isSavedPresentation
+      ? {
+        name: lesson.presentationFileName || "presentation",
+        size: getStoredAssetSize({ dataUrl: savedPresentationUrl }),
+        type: savedPresentationMimeType,
+        dataUrl: savedPresentationUrl,
+      }
+      : null);
+    setPresentationUrl(isSavedPresentation ? "" : savedPresentationUrl);
+    setPresentationFileName(lesson.presentationFileName || "");
+    setPresentationMimeType(savedPresentationMimeType);
     setGameType(lesson.gameType);
     setExternalGameUrl(lesson.externalGameUrl || "");
     setGamePrompt(game.prompt || "");
@@ -845,6 +992,9 @@ export default function AdminDashboard() {
       const uploadedGameFileUrl = gameAsset && isSupabaseConfigured
         ? await uploadLessonAsset(id, gameAsset.name, gameAsset.dataUrl)
         : gameAsset?.dataUrl || validateGameFileUrl(gameFileUrl);
+      const uploadedPresentationUrl = presentationAsset && isSupabaseConfigured
+        ? await uploadLessonAsset(id, presentationAsset.name, presentationAsset.dataUrl)
+        : presentationAsset?.dataUrl || validatePresentationUrl(presentationUrl);
       const uploadedVideoUrl = videoAsset && isSupabaseConfigured
         ? await uploadLessonAsset(id, videoAsset.name, videoAsset.dataUrl)
         : "";
@@ -897,6 +1047,9 @@ export default function AdminDashboard() {
         externalGameUrl: externalGameHref,
         gameFileUrl: uploadedGameFileUrl,
         gameFileName: gameAsset?.name || gameFileName,
+        presentationUrl: uploadedPresentationUrl,
+        presentationFileName: presentationAsset?.name || presentationFileName,
+        presentationMimeType: presentationAsset?.type || presentationMimeType,
         gameType,
         game,
         assessment: [],
@@ -932,8 +1085,8 @@ export default function AdminDashboard() {
     }
   }
 
-  const selectedAssetSize = mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset);
-  const selectedAttachmentSize = mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile);
+  const selectedAssetSize = mediaSize(videoAsset, worksheetAsset, imageAssets, gameAsset, presentationAsset);
+  const selectedAttachmentSize = mediaSize(attachedVideoFile, attachedWorksheetFile, attachedImages, attachedGameFile, attachedPresentationFile);
 
   return (
     <main className="admin-shell" dir="rtl">
@@ -1035,7 +1188,7 @@ export default function AdminDashboard() {
 
           <div className="admin-fields-grid admin-attachment-fields">
             <label className="admin-field-wide">
-              رابط اللعبة الخارجية HTTPS (اختياري)
+              رابط لعبة تفاعلية HTTPS (اختياري)
               <input
                 type="url"
                 value={attachedExternalGameUrl}
@@ -1068,6 +1221,39 @@ export default function AdminDashboard() {
               {(attachedGameFile || attachedGameFileUrl) && (
                 <small>اللعبة المرتبطة: {attachedGameFile?.name || attachedGameFileName || "لعبة HTML"}</small>
               )}
+            </label>
+            <label className="admin-field-wide">
+              رابط عرض تقديمي HTTPS (PDF أو PowerPoint)
+              <input
+                type="url"
+                value={attachedPresentationUrl}
+                onChange={(event) => {
+                  const nextUrl = event.target.value;
+                  updateAttachmentDraft({
+                    presentationUrl: nextUrl,
+                    ...(nextUrl ? {
+                      presentationFile: null,
+                      presentationFileName: "",
+                      presentationMimeType: "",
+                    } : {}),
+                  });
+                  if (nextUrl && attachedPresentationInputRef.current) {
+                    attachedPresentationInputRef.current.value = "";
+                  }
+                }}
+                placeholder="https://example.com/presentation.pdf"
+              />
+              {attachedPresentationFile && <small>عرض مرتبط: {attachedPresentationFile.name}</small>}
+            </label>
+            <label>
+              أو ارفع PDF أو PowerPoint (حتى 1MB)
+              <input
+                ref={attachedPresentationInputRef}
+                type="file"
+                accept=".pdf,.ppt,.pptx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                onChange={handleAttachedPresentationFile}
+                disabled={isReadingFiles}
+              />
             </label>
             <label className="admin-field-wide">
               رابط فيديو HTTPS أو YouTube
@@ -1187,6 +1373,23 @@ export default function AdminDashboard() {
               إزالة لعبة HTML المرتبطة
             </button>
           )}
+          {(attachedPresentationFile || attachedPresentationUrl) && (
+            <button
+              type="button"
+              className="admin-delete-button admin-clear-attachment"
+              onClick={() => {
+                updateAttachmentDraft({
+                  presentationFile: null,
+                  presentationUrl: "",
+                  presentationFileName: "",
+                  presentationMimeType: "",
+                });
+                if (attachedPresentationInputRef.current) attachedPresentationInputRef.current.value = "";
+              }}
+            >
+              إزالة العرض التقديمي المرتبط
+            </button>
+          )}
 
           <p className="admin-file-meter">حجم الملفات المرتبطة: {formatSize(selectedAttachmentSize)} من {formatSize(MAX_LESSON_ASSETS_BYTES)}</p>
           <button type="submit" className="primary-button admin-submit" disabled={!selectedMediaLesson || isReadingFiles || !mediaStorageLoaded || Boolean(mediaStorageError)}>
@@ -1300,6 +1503,51 @@ export default function AdminDashboard() {
                 إزالة لعبة HTML
               </button>
             )}
+            <label className="admin-field-wide">
+              رابط عرض تقديمي HTTPS (PDF أو PowerPoint)
+              <input
+                type="url"
+                value={presentationUrl}
+                onChange={(event) => {
+                  setPresentationUrl(event.target.value);
+                  if (event.target.value) {
+                    setPresentationAsset(null);
+                    setPresentationFileName("");
+                    setPresentationMimeType("");
+                    if (presentationInputRef.current) presentationInputRef.current.value = "";
+                  }
+                }}
+                placeholder="https://example.com/presentation.pdf"
+              />
+            </label>
+            <label>
+              أو ارفع PDF أو PowerPoint (حتى 1MB)
+              <input
+                ref={presentationInputRef}
+                type="file"
+                accept=".pdf,.ppt,.pptx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                onChange={handlePresentationFile}
+                disabled={isReadingFiles}
+              />
+              {(presentationAsset || presentationUrl) && (
+                <small>العرض المرتبط: {presentationAsset?.name || presentationFileName || "عرض تقديمي"}</small>
+              )}
+            </label>
+            {(presentationAsset || presentationUrl) && (
+              <button
+                type="button"
+                className="admin-delete-button admin-clear-attachment"
+                onClick={() => {
+                  setPresentationAsset(null);
+                  setPresentationUrl("");
+                  setPresentationFileName("");
+                  setPresentationMimeType("");
+                  if (presentationInputRef.current) presentationInputRef.current.value = "";
+                }}
+              >
+                إزالة العرض التقديمي
+              </button>
+            )}
           </div>
           <p className="admin-file-meter">حجم الملفات المختارة: {formatSize(selectedAssetSize)} من {formatSize(MAX_LESSON_ASSETS_BYTES)}</p>
         </section>
@@ -1318,7 +1566,7 @@ export default function AdminDashboard() {
               <input value={gamePrompt} onChange={(event) => setGamePrompt(event.target.value)} placeholder="مثال: كم نجمة في السماء؟" />
             </label>
             <label className="admin-field-wide">
-              رابط اللعبة الخارجية (URL، اختياري)
+              رابط لعبة تفاعلية (URL، اختياري)
               <input
                 type="url"
                 value={externalGameUrl}

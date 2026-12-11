@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { createRecordId, isSupabaseConfigured, supabase } from "./supabaseClient.js";
+import {
+  createRecordId,
+  isMissingSupabaseColumnError,
+  isSupabaseConfigured,
+  supabase,
+} from "./supabaseClient.js";
 
 export const LESSON_MEDIA_KEY = "lesson_media";
 export const LESSON_MEDIA_EVENT = "schoolweb:lesson-media-updated";
@@ -24,6 +29,9 @@ export function readLessonMedia() {
       && (entry.externalGameUrl === undefined || typeof entry.externalGameUrl === "string")
       && (entry.gameFileUrl === undefined || typeof entry.gameFileUrl === "string")
       && (entry.gameFileName === undefined || typeof entry.gameFileName === "string")
+      && (entry.presentationUrl === undefined || typeof entry.presentationUrl === "string")
+      && (entry.presentationFileName === undefined || typeof entry.presentationFileName === "string")
+      && (entry.presentationMimeType === undefined || typeof entry.presentationMimeType === "string")
       && (entry.videoUrl === undefined || typeof entry.videoUrl === "string")
       && (entry.worksheetPdfUrl === undefined || typeof entry.worksheetPdfUrl === "string")
       && (entry.imageUrls === undefined
@@ -61,25 +69,36 @@ export async function saveLessonMediaEntry(id, grade, subject, media) {
 
   const existingRow = mediaRows.find((row) => row.lesson_data?.media_key === id || row.id === id);
   let query;
+  let row;
   if (media) {
-    const row = {
+    row = {
       grade: Number(grade),
       subject,
       title: id,
       external_game_url: media.externalGameUrl || null,
       game_file_url: media.gameFileUrl || null,
+      presentation_url: media.presentationUrl || null,
       lesson_data: { media_key: id },
       media,
     };
-    query = existingRow
-      ? supabase.from("lessons").update(row).eq("id", existingRow.id)
-      : supabase.from("lessons").insert({ ...row, id: createRecordId() });
+    const save = (record) => existingRow
+      ? supabase.from("lessons").update(record).eq("id", existingRow.id)
+      : supabase.from("lessons").insert({ ...record, id: createRecordId() });
+    query = save(row);
   } else if (existingRow) {
     query = supabase.from("lessons").delete().eq("id", existingRow.id);
   } else {
     return;
   }
-  const { error } = await query;
+  let { error } = await query;
+  if (media && isMissingSupabaseColumnError(error, "presentation_url")) {
+    const record = { ...row };
+    delete record.presentation_url;
+    const compatibleQuery = existingRow
+      ? supabase.from("lessons").update(record).eq("id", existingRow.id)
+      : supabase.from("lessons").insert({ ...record, id: createRecordId() });
+    ({ error } = await compatibleQuery);
+  }
   if (error) throw error;
   window.dispatchEvent(new Event(LESSON_MEDIA_EVENT));
 }
@@ -95,6 +114,7 @@ async function loadLessonMedia() {
       ...row.media,
       externalGameUrl: row.external_game_url ?? row.media.externalGameUrl ?? "",
       gameFileUrl: row.game_file_url ?? row.media.gameFileUrl ?? "",
+      presentationUrl: row.media.presentationUrl ?? "",
     }]));
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { isSupabaseConfigured, supabase } from "./supabaseClient.js";
+import { isMissingSupabaseColumnError, isSupabaseConfigured, supabase } from "./supabaseClient.js";
 
 export const CUSTOM_LESSONS_KEY = "custom_lessons";
 export const CUSTOM_LESSONS_EVENT = "schoolweb:custom-lessons-updated";
@@ -42,6 +42,7 @@ function lessonRow(lesson) {
     title: lesson.title,
     external_game_url: lesson.externalGameUrl || null,
     game_file_url: lesson.gameFileUrl || null,
+    presentation_url: lesson.presentationUrl || null,
     lesson_data: lesson,
   };
 }
@@ -55,10 +56,16 @@ export async function saveCustomLesson(lesson, isNew) {
     return;
   }
 
-  const query = isNew
-    ? supabase.from("lessons").insert(lessonRow(lesson))
-    : supabase.from("lessons").update(lessonRow(lesson)).eq("id", lesson.id);
-  const { error } = await query;
+  const row = lessonRow(lesson);
+  const save = (record) => isNew
+    ? supabase.from("lessons").insert(record)
+    : supabase.from("lessons").update(record).eq("id", lesson.id);
+  let { error } = await save(row);
+  if (isMissingSupabaseColumnError(error, "presentation_url")) {
+    const compatibleRow = { ...row };
+    delete compatibleRow.presentation_url;
+    ({ error } = await save(compatibleRow));
+  }
   if (error) throw error;
   window.dispatchEvent(new Event(CUSTOM_LESSONS_EVENT));
 }
@@ -90,6 +97,7 @@ async function loadCustomLessons() {
       id: row.id,
       externalGameUrl: row.external_game_url ?? row.lesson_data.externalGameUrl ?? "",
       gameFileUrl: row.game_file_url ?? row.lesson_data.gameFileUrl ?? "",
+      presentationUrl: row.presentation_url ?? row.lesson_data.presentationUrl ?? "",
     }));
 }
 

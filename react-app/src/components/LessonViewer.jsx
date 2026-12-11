@@ -17,7 +17,9 @@ const sections = [
   { id: "warmup", label: "التهيئة", icon: "🎬" },
   { id: "objectives", label: "الأهداف", icon: "🎯" },
   { id: "video", label: "الفيديو", icon: "📺" },
+  { id: "play", label: "العب", icon: "🎮" },
   { id: "game", label: "اللعبة", icon: "🎮" },
+  { id: "presentation", label: "عرض تقديمي", icon: "📊" },
   { id: "assessment", label: "تحقق", icon: "🌟" },
   { id: "worksheet", label: "الورقة", icon: "📝" },
 ];
@@ -52,6 +54,22 @@ function getSafeGameFileUrl(value) {
       && /\.html?$/i.test(url.pathname)
       ? url.href
       : "";
+  } catch {
+    return "";
+  }
+}
+
+function getSafePresentationUrl(value) {
+  if (typeof value !== "string") return "";
+  if (
+    /^data:application\/pdf;base64,[a-z0-9+/=]+$/i.test(value)
+    || /^data:application\/vnd\.(?:ms-powerpoint|openxmlformats-officedocument\.presentationml\.presentation);base64,[a-z0-9+/=]+$/i.test(value)
+  ) {
+    return value;
+  }
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
   } catch {
     return "";
   }
@@ -165,6 +183,10 @@ function withStoredMedia(lesson, media = {}) {
     gameFileUrl: getSafeGameFileUrl(media.gameFileUrl)
       || getSafeGameFileUrl(lesson.gameFileUrl),
     gameFileName: media.gameFileName || lesson.gameFileName || "",
+    presentationUrl: getSafePresentationUrl(media.presentationUrl)
+      || getSafePresentationUrl(lesson.presentationUrl),
+    presentationFileName: media.presentationFileName || lesson.presentationFileName || "",
+    presentationMimeType: media.presentationMimeType || lesson.presentationMimeType || "",
     video: videoMimeType
       ? { title: lesson.title, type: "uploaded", mimeType: videoMimeType, dataUrl: media.videoUrl }
       : videoUrl
@@ -307,6 +329,82 @@ function GameSection({ lesson, subject }) {
   );
 }
 
+function PlaySection({ lesson }) {
+  const gameFileUrl = getSafeGameFileUrl(lesson.gameFileUrl);
+  const externalGameUrl = getSafeExternalUrl(lesson.externalGameUrl);
+  const source = gameFileUrl || externalGameUrl;
+  if (!source) return null;
+
+  return (
+    <div className="external-game-card uploaded-game-card">
+      <div className="external-game-heading">
+        <span className="game-sparkle" aria-hidden="true">🎮</span>
+        <div>
+          <p className="eyebrow">{gameFileUrl ? "لعبة HTML مرفوعة" : "لعبة تفاعلية"}</p>
+          <h2>{lesson.gameFileName || lesson.title}</h2>
+        </div>
+      </div>
+      <iframe
+        className="uploaded-game-frame"
+        src={source}
+        title={lesson.gameFileName || `لعبة ${lesson.title}`}
+        sandbox="allow-scripts allow-forms allow-popups"
+        referrerPolicy="no-referrer"
+        loading="lazy"
+      />
+      <a className="media-open-link" href={source} target="_blank" rel="noopener noreferrer">
+        إذا لم تعمل اللعبة داخل الصفحة، افتحها في نافذة جديدة
+      </a>
+    </div>
+  );
+}
+
+function PresentationSection({ lesson }) {
+  const source = getSafePresentationUrl(lesson.presentationUrl);
+  if (!source) return null;
+
+  const mimeType = lesson.presentationMimeType
+    || source.match(/^data:(application\/[^;,]+);base64,/i)?.[1]
+    || "";
+  const fileLabel = lesson.presentationFileName || lesson.title;
+  const isPdf = mimeType === "application/pdf" || /\.pdf(?:$|[?#])/i.test(source);
+  const frameSource = isPdf ? source : "";
+
+  return (
+    <div className="external-game-card presentation-card">
+      <div className="external-game-heading">
+        <span className="game-sparkle" aria-hidden="true">📊</span>
+        <div>
+          <p className="eyebrow">{isPdf ? "ملف PDF" : "عرض تقديمي"}</p>
+          <h2>{fileLabel}</h2>
+        </div>
+      </div>
+      {frameSource ? (
+        <iframe
+          className="presentation-frame"
+          src={frameSource}
+          title={`عرض تقديمي: ${fileLabel}`}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+        />
+      ) : (
+        <p className="external-game-description">
+          افتح أو نزّل ملف PowerPoint لعرضه في تطبيق متوافق.
+        </p>
+      )}
+      <a
+        className="media-open-link"
+        href={source}
+        download={source.startsWith("data:") ? fileLabel : undefined}
+        target={source.startsWith("data:") ? undefined : "_blank"}
+        rel={source.startsWith("data:") ? undefined : "noopener noreferrer"}
+      >
+        {source.startsWith("data:") ? "تنزيل العرض التقديمي" : "فتح أو تنزيل العرض التقديمي"}
+      </a>
+    </div>
+  );
+}
+
 function SectionContent({ active, lesson, subject }) {
   switch (active) {
     case "warmup":
@@ -327,8 +425,12 @@ function SectionContent({ active, lesson, subject }) {
       );
     case "video":
       return <VideoSection lesson={lesson} />;
+    case "play":
+      return <PlaySection lesson={lesson} />;
     case "game":
       return <GameSection lesson={lesson} subject={subject} />;
+    case "presentation":
+      return <PresentationSection lesson={lesson} />;
     case "assessment":
       return <AssessmentSection questions={lesson.assessment} />;
     case "worksheet":
@@ -388,7 +490,12 @@ export default function LessonViewer() {
     && !allLessons.some((item) => item.id === lessonId);
   const lessonKey = `${grade}-${subject}-${lesson.id}`;
   const unit = units.find((item) => item.id === lesson.unitId);
-  const activeSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";
+  const lessonSections = sections.filter((section) => (
+    (section.id !== "play" || getSafeGameFileUrl(lessonWithMedia.gameFileUrl) || getSafeExternalUrl(lessonWithMedia.externalGameUrl))
+    && (section.id !== "presentation" || getSafePresentationUrl(lessonWithMedia.presentationUrl))
+  ));
+  const requestedSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";
+  const activeSection = lessonSections.some((section) => section.id === requestedSection) ? requestedSection : "warmup";
   const setActiveSection = (section) => setSectionState({ lessonKey, section });
   const lessonPath = (id, selectedGrade = grade, selectedSubject = subject) => {
     const subjectQuery = selectedSubject === "math" ? "" : `&subject=${selectedSubject}`;
@@ -439,7 +546,7 @@ export default function LessonViewer() {
       </section>
 
       <nav className="section-tabs" aria-label="أقسام الدرس">
-        {sections.map((section) => (
+        {lessonSections.map((section) => (
           <button
             type="button"
             key={section.id}
@@ -462,7 +569,7 @@ export default function LessonViewer() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
-            aria-label={sections.find((section) => section.id === activeSection)?.label}
+            aria-label={lessonSections.find((section) => section.id === activeSection)?.label}
           >
             <SectionContent active={activeSection} lesson={lessonWithMedia} subject={subject} />
           </motion.section>

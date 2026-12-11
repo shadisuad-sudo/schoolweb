@@ -142,7 +142,7 @@
 .lesson-heading h1 { margin: 12px 0 2px; font-size: clamp(22px, 5vw, 30px); line-height: 1.35; }
 .placeholder-notice { margin: 8px 0 0; padding: 8px 11px; border-radius: 12px; background: #fff3d8; color: #80621f; font-size: 12px; line-height: 1.6; }
 
-.section-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 10px 0 16px; }
+.section-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 6px; margin: 10px 0 16px; }
 .section-tab { display: grid; place-items: center; gap: 2px; min-width: 0; min-height: 62px; padding: 6px 2px; border: 1px solid transparent; border-radius: 15px; background: rgba(255,255,255,.68); color: var(--muted); font-size: 11px; font-weight: 800; transition: background .18s ease, transform .18s ease, color .18s ease; }
 .section-tab span:first-child { font-size: 20px; }
 .section-tab.is-active { border-color: #d3e3c2; background: #e6f1dc; color: var(--green-deep); box-shadow: 0 3px 0 #d4e4c4; }
@@ -182,6 +182,7 @@
 .external-game-description { margin:0; color:#5f6e7c; font-size:13px; line-height:1.7; }
 .external-game-open { display:inline-flex; justify-self:start; align-items:center; justify-content:center; text-decoration:none; }
 .uploaded-game-frame { width:100%; height:min(72vh, 620px); min-height:360px; border:1px solid #dbe3d3; border-radius:16px; background:#fff; }
+.presentation-frame { width:100%; min-height:560px; border:1px solid #dbe3d3; border-radius:16px; background:#fff; }
 .video-copy { flex: 1 1 200px; min-width: 0; }
 .video-card h2,.worksheet-card h2 { margin: 5px 0; font-size: 19px; }
 .video-card p:not(.eyebrow),.worksheet-card p:not(.eyebrow) { color: #5f6e7c; font-size: 13px; line-height: 1.7; }
@@ -403,6 +404,7 @@
   .video-copy { grid-row: 1; }
   .external-game-card { padding:12px; }
   .uploaded-game-frame { height:56vh; min-height:340px; }
+  .presentation-frame { min-height:420px; }
 }
 
 @media (max-width: 390px) {

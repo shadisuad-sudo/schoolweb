@@ -19,6 +19,12 @@ export const isSupabaseConfigured = Boolean(
 );
 export const supabase = isSupabaseConfigured ? createClient(supabaseUrl, supabaseAnonKey) : null;
 
+export function isMissingSupabaseColumnError(error, column) {
+  return error?.code === "42703"
+    && typeof error.message === "string"
+    && error.message.toLowerCase().includes(column.toLowerCase());
+}
+
 export function createRecordId() {
   return globalThis.crypto?.randomUUID?.()
     || "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (character) => {
