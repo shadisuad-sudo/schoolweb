@@ -214,20 +214,26 @@ export default function LessonsPage() {
                             <Link className="lesson-entry-link" to={lessonPath(lesson.id, grade, subject)}>
                               <LessonIcon subject={subject} lesson={lesson} index={lessonIndex} />
                               <span className="lesson-entry-title">{lesson.title}</span>
-                              <span className="lesson-link-arrow" aria-hidden="true">←</span>
+                              <span className="lesson-start-action">
+                                <span>ابدأ</span>
+                                <span aria-hidden="true">←</span>
+                              </span>
                             </Link>
                             <div className="lesson-progress-row">
-                              <div
-                                className="lesson-progress-track"
-                                role="progressbar"
-                                aria-label={`تقدم درس ${lesson.title}`}
-                                aria-valuemin={0}
-                                aria-valuemax={100}
-                                aria-valuenow={progress}
-                              >
-                                <span style={{ width: `${progress}%` }} />
+                              <div className="lesson-progress-meter">
+                                <span className="lesson-progress-label">التقدم</span>
+                                <div
+                                  className="lesson-progress-track"
+                                  role="progressbar"
+                                  aria-label={`تقدم درس ${lesson.title}`}
+                                  aria-valuemin={0}
+                                  aria-valuemax={100}
+                                  aria-valuenow={progress}
+                                >
+                                  <span style={{ width: `${progress}%` }} />
+                                </div>
+                                <span className="lesson-progress-value">{progress}%</span>
                               </div>
-                              <span className="lesson-progress-value">{progress}%</span>
                               <button
                                 type="button"
                                 className="lesson-complete-toggle"

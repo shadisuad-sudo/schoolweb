@@ -78,21 +78,27 @@
 .unit-lesson-count { flex: 0 0 auto; }
 .unit-toggle-icon { display: grid; flex: 0 0 32px; place-items: center; width: 32px; height: 32px; border-radius: 11px; background: rgba(255,255,255,.78); color: var(--subject-deep, var(--green-deep)); font-size: 22px; font-weight: 900; }
 .unit-panel { overflow: hidden; }
-.lesson-link-list { display: grid; gap: 8px; margin: 0; padding: 12px; list-style: none; }
-.lesson-entry { overflow: hidden; border: 1px solid rgba(218, 227, 207, .85); border-radius: 15px; background: var(--card); }
-.lesson-entry-link { display: flex; align-items: center; gap: 11px; min-height: 54px; padding: 8px 10px 4px; color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.6; text-decoration: none; }
-.lesson-entry-link:hover { color: var(--subject-deep, var(--green-deep)); }
-.lesson-entry-title { flex: 1; min-width: 0; }
-.lesson-icon { display: grid; flex: 0 0 40px; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--subject-accent, var(--green-deep)); background: var(--subject-soft, #eff4e9); }
+.lesson-link-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 12px; list-style: none; }
+.lesson-link-list > li { min-width: 0; }
+.lesson-entry { height: 100%; overflow: hidden; border: 1px solid rgba(218, 227, 207, .85); border-radius: 18px; background: var(--card); box-shadow: 0 4px 14px rgba(48, 65, 40, .045); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.lesson-entry:hover,.lesson-entry:focus-within { transform: translateY(-2px); border-color: var(--subject-accent, var(--green)); box-shadow: 0 9px 22px rgba(48, 65, 40, .09); }
+.lesson-entry-link { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "icon title" "icon action"; align-items: center; gap: 4px 12px; min-height: 100px; padding: 14px 14px 12px; color: var(--ink); text-decoration: none; }
+.lesson-entry-link:focus-visible { outline: 2px solid var(--subject-accent, var(--green)); outline-offset: -4px; border-radius: 16px; }
+.lesson-entry-title { grid-area: title; display: block; min-width: 0; font-size: clamp(17px, 2.1vw, 20px); font-weight: 800; line-height: 1.55; }
+.lesson-icon { grid-area: icon; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: var(--subject-accent, var(--green-deep)); background: var(--subject-soft, #eff4e9); }
 .lesson-icon svg { display: block; width: 33px; height: 33px; }
-.lesson-progress-row { display: flex; align-items: center; gap: 8px; padding: 0 11px 9px 61px; }
+.lesson-start-action { grid-area: action; display: inline-flex; align-items: center; justify-self: start; gap: 6px; padding: 7px 11px; border-radius: 10px; background: var(--subject-soft, #eff4e9); color: var(--subject-deep, var(--green-deep)); font-size: 12px; font-weight: 900; opacity: 0; transform: translateX(-4px); transition: opacity .16s ease, transform .16s ease; }
+.lesson-entry:hover .lesson-start-action,.lesson-entry:focus-within .lesson-start-action { opacity: 1; transform: translateX(0); }
+.lesson-progress-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid #f0f2ec; }
+.lesson-progress-meter { display: flex; min-width: 0; align-items: center; gap: 7px; }
+.lesson-progress-label { color: #647064; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .lesson-progress-track { flex: 1; height: 7px; overflow: hidden; border-radius: 999px; background: #e8ece5; }
 .lesson-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--subject-accent, var(--green)); transition: width .3s ease; }
 .lesson-progress-value { min-width: 31px; color: #5f6e7c; font-size: 10px; font-weight: 800; text-align: center; }
-.lesson-complete-toggle { min-height: 28px; padding: 3px 8px; border: 1px solid var(--subject-line, #dce5d2); border-radius: 9px; background: #fff; color: var(--subject-deep, var(--green-deep)); font-size: 10px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.lesson-complete-toggle { min-height: 30px; padding: 4px 9px; border: 1px solid var(--subject-line, #dce5d2); border-radius: 10px; background: #fff; color: var(--subject-deep, var(--green-deep)); font-size: 10px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: background .16s ease, border-color .16s ease; }
+.lesson-complete-toggle:hover { border-color: var(--subject-accent, var(--green)); background: var(--subject-soft, #eff4e9); }
 .is-completed .lesson-entry { border-color: var(--subject-accent, var(--green)); background: #fff; }
 .is-completed .lesson-complete-toggle { border-color: var(--subject-accent, var(--green)); background: var(--subject-soft, #e9f2df); }
-.lesson-link-arrow { margin-right: auto; color: #81976e; font-size: 18px; }
 
 .admin-shell { width: min(100% - 32px, 980px); margin: 0 auto; padding: 30px 0 60px; }
 .admin-heading,.admin-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
@@ -409,6 +415,15 @@
   .game-card { padding: 24px; }
   .counting-sky { min-height: 220px; }
   .operation-scene { min-height: 200px; }
+  .lesson-link-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .lesson-link-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px), (hover: none) {
+  .lesson-start-action { opacity: 1; transform: translateX(0); }
 }
 
 @media (max-width: 640px) {
@@ -469,10 +484,12 @@
   .unit-lesson-count { padding: 5px 7px; font-size: 10px; }
   .unit-toggle-icon { flex-basis: 28px; width: 28px; height: 28px; }
   .lesson-link-list { padding: 9px; }
-  .lesson-entry-link { gap: 8px; padding: 7px 7px 4px; font-size: 13px; }
-  .lesson-icon { flex-basis: 36px; width: 36px; height: 36px; }
+  .lesson-entry-link { gap: 4px 8px; padding: 12px 10px 10px; }
+  .lesson-icon { width: 36px; height: 36px; }
   .lesson-icon svg { width: 30px; height: 30px; }
-  .lesson-progress-row { gap: 5px; padding-right: 8px; padding-left: 51px; }
+  .lesson-progress-row { gap: 5px; padding: 8px 9px 10px; }
+  .lesson-progress-meter { gap: 5px; }
+  .lesson-progress-label { font-size: 10px; }
   .lesson-complete-toggle { padding-right: 6px; padding-left: 6px; }
   .section-tabs { gap: 4px; }
   .section-tab { min-height: 58px; padding-right: 1px; padding-left: 1px; font-size: 9px; }
