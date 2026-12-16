@@ -445,9 +445,33 @@ function AssessmentSection({ questions = [] }) {
   );
 }
 
+function getExternalGameEmbedUrl(value) {
+  const safeUrl = getSafeExternalUrl(value);
+  if (!safeUrl) return "";
+  const url = new URL(safeUrl);
+  if (url.username || url.password) return "";
+
+  if (
+    ["wordwall.net", "www.wordwall.net"].includes(url.hostname)
+    && /^\/embed\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)
+  ) {
+    return url.href;
+  }
+
+  if (["learningapps.org", "www.learningapps.org"].includes(url.hostname)) {
+    const appId = url.pathname === "/watch" ? url.searchParams.get("v") : "";
+    if (appId && /^[A-Za-z0-9_-]+$/.test(appId)) {
+      return `https://learningapps.org/watch?v=${encodeURIComponent(appId)}`;
+    }
+  }
+
+  return "";
+}
+
 function PlaySection({ lesson, gameOption }) {
   const gameFileUrl = gameOption.type === "file" ? gameOption.url : "";
   const source = gameOption.url;
+  const externalEmbedUrl = gameFileUrl ? "" : getExternalGameEmbedUrl(source);
   const [loadedGame, setLoadedGame] = useState({ url: "", html: "", error: "" });
 
   useEffect(() => {
@@ -491,19 +515,23 @@ function PlaySection({ lesson, gameOption }) {
       </div>
       {isLoading && <p role="status">جارٍ تحميل اللعبة...</p>}
       {loadError && <p className="admin-feedback is-error" role="alert">{loadError}</p>}
-      {!isLoading && !loadError && (
+      {!gameFileUrl && !externalEmbedUrl && (
+        <p className="external-game-description">لا يمكن عرض هذه اللعبة داخل الصفحة؛ استخدم الرابط الخارجي.</p>
+      )}
+      {!isLoading && !loadError && (gameFileUrl || externalEmbedUrl) && (
         <iframe
           className="uploaded-game-frame"
-          src={gameFileUrl ? undefined : source}
+          src={gameFileUrl ? undefined : externalEmbedUrl}
           srcDoc={gameFileUrl ? loadedGame.html : undefined}
           title={gameOption.label || `لعبة ${lesson.title}`}
-          sandbox="allow-scripts allow-forms allow-popups"
+          sandbox={gameFileUrl ? "allow-scripts allow-forms allow-popups" : "allow-scripts allow-same-origin allow-forms allow-popups"}
           referrerPolicy="no-referrer"
           loading="lazy"
+          allowFullScreen
         />
       )}
       <a className="media-open-link" href={source} target="_blank" rel="noopener noreferrer">
-        إذا لم تعمل اللعبة داخل الصفحة، افتحها في نافذة جديدة
+        افتح اللعبة في نافذة جديدة
       </a>
     </div>
   );
