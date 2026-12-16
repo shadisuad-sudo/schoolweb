@@ -70,6 +70,11 @@ function readCompletedLessonIds(key) {
   return parsed;
 }
 
+const SEMESTERS = [
+  { id: "first", title: "الفصل الأول", icon: "📘" },
+  { id: "second", title: "الفصل الثاني", icon: "📗" },
+];
+
 export default function LessonsPage() {
   const { grade: gradeParam, subject } = useParams();
   const grade = Number(gradeParam);
@@ -82,19 +87,20 @@ export default function LessonsPage() {
   const matchingCustomLessons = customLessons
     .filter((lesson) => lesson.grade === grade && lesson.subject === subject)
     .map((lesson) => ({ ...lesson, unitTitle: "دروس مضافة", unitId: `custom-${grade}-${subject}` }));
-  const units = [
-    ...(matchingCustomLessons.length > 0
-      ? [{
-        id: `custom-${grade}-${subject}`,
-        title: "دروس مضافة من لوحة التحكم",
-        semesterTitle: "محتوى محلي",
-        lessons: matchingCustomLessons,
-      }]
-      : []),
-    ...staticUnits,
-  ];
+  const localUnits = matchingCustomLessons.length > 0
+    ? [{
+      id: `custom-${grade}-${subject}`,
+      title: "دروس مضافة من لوحة التحكم",
+      semesterTitle: "محتوى محلي",
+      lessons: matchingCustomLessons,
+    }]
+    : [];
   const curriculumKey = `${grade}-${subject}`;
   const progressKey = `learning-progress-${curriculumKey}`;
+  const [semesterState, setSemesterState] = useState({ key: "", active: "first" });
+  const activeSemester = semesterState.key === curriculumKey ? semesterState.active : "first";
+  const semesterUnits = staticUnits.filter((unit) => unit.semester === activeSemester || unit.semester === "both");
+  const units = [...localUnits, ...semesterUnits];
   const [unitState, setUnitState] = useState({ key: "", expanded: [] });
   const [progressState, setProgressState] = useState({ key: "", completed: [] });
   const expandedUnitIds = unitState.key === curriculumKey
@@ -131,6 +137,19 @@ export default function LessonsPage() {
     setUnitState({ key: curriculumKey, expanded });
   }
 
+  function selectSemester(semester) {
+    if (semester === activeSemester) return;
+    const nextUnits = [
+      ...localUnits,
+      ...staticUnits.filter((unit) => unit.semester === semester || unit.semester === "both"),
+    ];
+    setSemesterState({ key: curriculumKey, active: semester });
+    setUnitState({
+      key: curriculumKey,
+      expanded: nextUnits.slice(0, 1).map((unit) => unit.id),
+    });
+  }
+
   function toggleCompleted(lessonId) {
     const completed = completedLessonIds.includes(lessonId)
       ? completedLessonIds.filter((id) => id !== lessonId)
@@ -159,6 +178,28 @@ export default function LessonsPage() {
       </section>
 
       {customError && <p className="admin-feedback is-error" role="alert">{customError}</p>}
+
+      <div className="semester-switcher" role="group" aria-label="اختر الفصل الدراسي">
+        {SEMESTERS.map((semester) => {
+          const count = staticUnits.filter((unit) => (
+            unit.semester === semester.id || unit.semester === "both"
+          )).length;
+          const isActive = activeSemester === semester.id;
+          return (
+            <button
+              type="button"
+              className={`semester-button${isActive ? " is-active" : ""}`}
+              key={semester.id}
+              aria-pressed={isActive}
+              onClick={() => selectSemester(semester.id)}
+            >
+              <span className="semester-icon" aria-hidden="true">{semester.icon}</span>
+              <span className="semester-title">{semester.title}</span>
+              <span className="semester-unit-count">{count} وحدات</span>
+            </button>
+          );
+        })}
+      </div>
 
       <div className="unit-list">
         {units.map((unit, index) => (

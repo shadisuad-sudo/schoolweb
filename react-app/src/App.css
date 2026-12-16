@@ -64,6 +64,16 @@
 .lessons-intro > p:not(.eyebrow) { margin: 4px 0 14px; color: #536273; font-size: 14px; line-height: 1.7; }
 .curriculum-summary { display: flex; flex-wrap: wrap; gap: 8px; }
 .curriculum-summary span,.unit-lesson-count { padding: 6px 10px; border-radius: 999px; background: var(--subject-soft, #e9f2df); color: var(--subject-deep, var(--green-deep)); font-size: 12px; font-weight: 800; }
+.semester-switcher { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.semester-button { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "icon title" "icon count"; align-items: center; justify-content: center; gap: 2px 10px; min-width: 0; min-height: 82px; padding: 12px 18px; border: 2px solid var(--subject-line, #dce8d2); border-radius: 20px; background: #fff; color: var(--semester-accent); text-align: right; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.semester-button:first-child { --semester-accent: #397da5; --semester-soft: #eff7fc; }
+.semester-button:last-child { --semester-accent: #648c43; --semester-soft: #f1f8eb; }
+.semester-button:hover { transform: translateY(-2px); border-color: var(--semester-accent); background: var(--semester-soft); }
+.semester-button:focus-visible { outline: 3px solid var(--subject-accent, var(--green)); outline-offset: 3px; }
+.semester-button.is-active { border-color: var(--semester-accent); background: var(--semester-accent); color: #fff; box-shadow: 0 7px 18px rgba(42, 75, 96, .18); }
+.semester-icon { grid-area: icon; font-size: 32px; line-height: 1; }
+.semester-title { grid-area: title; font-size: clamp(16px, 2.2vw, 20px); font-weight: 900; }
+.semester-unit-count { grid-area: count; font-size: 12px; font-weight: 700; opacity: .8; }
 .unit-list { display: grid; gap: 14px; }
 .unit-card { overflow: hidden; border: 1px solid var(--subject-line, #e1e8d9); border-radius: 22px; background: var(--subject-soft, var(--card)); box-shadow: 0 5px 16px rgba(62, 84, 42, .05); }
 .unit-card-heading { display: flex; width: 100%; align-items: center; gap: 12px; padding: 16px 18px; border: 0; background: var(--subject-soft, #f5f8ee); color: var(--ink); text-align: right; cursor: pointer; }
@@ -477,6 +487,11 @@
   .subject-card strong { font-size: 13px; }
   .subject-card small { font-size: 10px; }
   .lessons-intro { padding: 18px; }
+  .semester-switcher { gap: 8px; }
+  .semester-button { gap: 2px 7px; min-height: 72px; padding: 10px 9px; border-radius: 16px; }
+  .semester-icon { font-size: 27px; }
+  .semester-title { font-size: 14px; }
+  .semester-unit-count { font-size: 10px; }
   .unit-card-heading { gap: 8px; padding: 13px 12px; }
   .unit-number { flex-basis: 36px; width: 36px; height: 36px; }
   .unit-card-heading h2 { font-size: 15px; }
