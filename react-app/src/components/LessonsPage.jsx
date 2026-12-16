@@ -6,6 +6,10 @@ import grade2Cover from "../assets/grade-2-style.jpg";
 import grade3Cover from "../assets/grade-3-style.jpg";
 import grade4Cover from "../assets/grade-4-style.jpg";
 import "./LessonExperience.css";
+const gradeOneMathLessonImages = import.meta.glob(
+  "../assets/lessons/g1-math/*.png",
+  { eager: true, import: "default" },
+);
 import {
   getAvailableGrades,
   getCurriculum,
@@ -261,13 +265,16 @@ export default function LessonsPage() {
                     {unit.lessons.map((lesson, lessonIndex) => {
                       const completed = completedLessonIds.includes(lesson.id);
                       const progress = completed ? 100 : 0;
+                      const lessonImage = grade === 1 && subject === "math"
+                        ? gradeOneMathLessonImages[`../assets/lessons/g1-math/${lesson.id}.png`]
+                        : undefined;
                       return (
                         <li key={lesson.id} className={completed ? "is-completed" : ""}>
                           <div className="lesson-entry">
                             <Link className="lesson-entry-link" to={lessonPath(lesson.id, grade, subject)}>
                               <img
                                 className="lesson-entry-image"
-                                src={gradeCovers[grade] || grade1Cover}
+                                src={lessonImage || gradeCovers[grade] || grade1Cover}
                                 alt=""
                                 loading="lazy"
                               />
