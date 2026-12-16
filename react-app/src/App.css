@@ -29,7 +29,7 @@
 .home-section-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .home-section-heading > span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 11px; background: #e6f1dc; color: var(--green-deep); font-size: 14px; font-weight: 900; }
 .home-section-heading h2 { margin: 0; font-size: 21px; }
-.grade-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grade-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .grade-card,.subject-card { display: grid; justify-items: center; gap: 8px; min-width: 0; padding: 14px 10px; border: 1px solid #e1e8d9; border-radius: 20px; background: var(--card); box-shadow: 0 5px 16px rgba(62, 84, 42, .05); cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
 .grade-card { position: relative; isolation: isolate; min-height: 220px; overflow: hidden; align-content: end; padding: 14px 10px; }
 .grade-card:hover,.subject-card:not(:disabled):hover { transform: translateY(-2px); border-color: #b6d09e; }
@@ -39,7 +39,7 @@
 .grade-card-4 { border-color: #e2d9f0; background: #f6f1fc; }
 .grade-card.is-selected { box-shadow: 0 0 0 3px rgba(86, 129, 165, .16), 0 8px 18px rgba(62, 84, 42, .08); }
 .grade-card::after { position: absolute; z-index: 1; inset: 28% 0 0; background: linear-gradient(180deg, transparent 0%, rgba(18, 30, 39, .16) 38%, rgba(18, 30, 39, .86) 100%); content: ""; pointer-events: none; }
-.grade-art { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: center 30%; transition: transform .3s ease; }
+.grade-art { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: center; transition: transform .3s ease; }
 .grade-card:hover .grade-art,.grade-card:focus-visible .grade-art,.subject-art:hover { transform: scale(1.06); }
 .grade-card-number { position: relative; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: rgba(255, 255, 255, .9); color: #243746; font-size: 18px; font-weight: 900; }
 .grade-card-2 .grade-card-number { color: #4b733a; }
@@ -55,10 +55,6 @@
 .subject-card strong { font-size: 16px; }
 .subject-card small { color: #536273; font-size: 12px; line-height: 1.55; }
 .subject-card:disabled { background: #f2f3ef; color: #8a9284; cursor: not-allowed; box-shadow: none; }
-
-@media (min-width: 1024px) {
-  .grade-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 
 .lessons-shell[data-subject="math"] { --subject-accent: #397da5; --subject-soft: #eff7fc; --subject-line: #d6e8f4; --subject-deep: #285d7b; }
 .lessons-shell[data-subject="arabic"] { --subject-accent: #648c43; --subject-soft: #f1f8eb; --subject-line: #dbe9d1; --subject-deep: #496d35; }
@@ -415,10 +411,13 @@
   .game-card { padding: 24px; }
   .counting-sky { min-height: 220px; }
   .operation-scene { min-height: 200px; }
+  .grade-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lesson-link-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1024px) {
+  .grade-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grade-card { min-height: 180px; }
   .lesson-link-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
