@@ -5,6 +5,16 @@ import grade1Cover from "../assets/grade-1-style.jpg";
 import grade2Cover from "../assets/grade-2-style.jpg";
 import grade3Cover from "../assets/grade-3-style.jpg";
 import grade4Cover from "../assets/grade-4-style.jpg";
+import sciencePlantClass from "../assets/new pic/WhatsApp Image 2026-12-16 at 10.52.48 PM.jpeg";
+import arabicClassroom from "../assets/new pic/WhatsApp Image 2026-12-16 at 10.45.35 PM.jpeg";
+import arabicOliveStory from "../assets/new pic/d.jpeg";
+import mathClassroom from "../assets/new pic/منم.jpeg";
+import mathOperationsClass from "../assets/new pic/ل.jpeg";
+import arabicHomeland from "../assets/new pic/ت.jpeg";
+import sciencePlantExperiment from "../assets/new pic/WhatsApp Image 2026-12-16 at 10.47.36 PM.jpeg";
+import mathGeometryClass from "../assets/new pic/WhatsApp Image 2026-12-1ي6 at 10.52.48 PM.jpeg";
+import arabicOlivePoster from "../assets/new pic/WhatsApp Image 2026-12-16 at 10.45.42 PM.jpeg";
+import arabicLearningGroup from "../assets/new pic/لل.jpeg";
 import "./LessonExperience.css";
 import {
   getAvailableGrades,
@@ -87,10 +97,29 @@ const gradeCovers = {
   4: grade4Cover,
 };
 
+const subjectLessonCovers = {
+  math: [mathClassroom, mathOperationsClass],
+  arabic: [
+    arabicClassroom,
+    arabicOliveStory,
+    arabicHomeland,
+    arabicOlivePoster,
+    arabicLearningGroup,
+  ],
+  science: [sciencePlantClass, sciencePlantExperiment],
+};
+
+function getLessonCover(subject, title, grade, index) {
+  if (subject === "arabic" && /زيتون/.test(title)) return arabicOliveStory;
+  if (subject === "arabic" && /وطن/.test(title)) return arabicHomeland;
+  if (subject === "math" && /شكل|هندسة|مربع|مستطيل|مثلث|دائرة/.test(title)) return mathGeometryClass;
+  const subjectCovers = subjectLessonCovers[subject];
+  return subjectCovers?.[index % subjectCovers.length] || gradeCovers[grade] || grade1Cover;
+}
+
 export default function LessonsPage() {
   const { grade: gradeParam, subject } = useParams();
   const grade = Number(gradeParam);
-  const lessonCover = gradeCovers[grade] || grade1Cover;
   const supportedSubject = subjectOptions.some((option) => option.value === subject);
   const curriculum = supportedSubject ? getCurriculum(grade, subject) : undefined;
   const availableGrades = getAvailableGrades(subject);
@@ -268,7 +297,7 @@ export default function LessonsPage() {
                             <Link className="lesson-entry-link" to={lessonPath(lesson.id, grade, subject)}>
                               <img
                                 className="lesson-entry-image"
-                                src={lessonCover}
+                                src={getLessonCover(subject, lesson.title, grade, index + lessonIndex)}
                                 alt=""
                                 loading="lazy"
                               />
