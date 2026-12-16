@@ -134,6 +134,23 @@ function getYouTubeEmbedUrl(value) {
     : "";
 }
 
+function getVimeoEmbedUrl(value) {
+  const safeUrl = getSafeExternalUrl(value);
+  if (!safeUrl) return "";
+  const url = new URL(safeUrl);
+  if (!["vimeo.com", "www.vimeo.com", "player.vimeo.com"].includes(url.hostname)) return "";
+  const match = url.hostname === "player.vimeo.com"
+    ? url.pathname.match(/^\/video\/(\d+)\/?$/)
+    : url.pathname.match(/^\/(\d+)(?:\/([A-Za-z0-9]+))?\/?$/);
+  const videoId = match?.[1];
+  if (!videoId) return "";
+  const privacyHash = match?.[2] || url.searchParams.get("h");
+  const hashParam = privacyHash && /^[A-Za-z0-9]+$/.test(privacyHash)
+    ? `?h=${encodeURIComponent(privacyHash)}`
+    : "";
+  return `https://player.vimeo.com/video/${videoId}${hashParam}`;
+}
+
 function VideoSection({ lesson }) {
   const video = lesson.video;
   const uploadedSource = video?.mimeType?.startsWith("video/")
@@ -145,12 +162,20 @@ function VideoSection({ lesson }) {
     ...(uploadedSource ? [{ url: uploadedSource, label: video?.title || "فيديو مرفوع", uploaded: true }] : []),
     ...externalUrls.map((url, index) => ({ url, label: `فيديو ${index + 1}`, uploaded: false })),
   ];
-  const [selectedUrl, setSelectedUrl] = useState(videoOptions[0]?.url || "");
+  const firstPlayableVideo = videoOptions.find((option) => (
+    option.uploaded
+    || getYouTubeEmbedUrl(option.url)
+    || getVimeoEmbedUrl(option.url)
+    || /\.(mp4|webm|ogg)(?:$|[?#])/i.test(option.url)
+  ));
+  const [selectedUrl, setSelectedUrl] = useState(firstPlayableVideo?.url || videoOptions[0]?.url || "");
   const selectedVideo = videoOptions.find((option) => option.url === selectedUrl) || videoOptions[0];
   const selectedSource = selectedVideo?.url || "";
   const selectedUploadedSource = selectedVideo?.uploaded ? selectedSource : "";
   const externalUrl = selectedVideo?.uploaded ? "" : selectedSource;
   const youtubeUrl = getYouTubeEmbedUrl(externalUrl);
+  const vimeoUrl = getVimeoEmbedUrl(externalUrl);
+  const embeddedVideoUrl = youtubeUrl || vimeoUrl;
   const directVideo = Boolean(externalUrl && /\.(mp4|webm|ogg)(?:$|[?#])/i.test(externalUrl));
   const title = videoOptions.length > 1 ? selectedVideo?.label : video?.title || lesson.title;
 
@@ -170,10 +195,10 @@ function VideoSection({ lesson }) {
         <video className="lesson-video" controls preload="metadata" src={selectedUploadedSource || externalUrl}>
           <p>يتعذر تشغيل الفيديو. <a href={selectedUploadedSource || externalUrl}>افتحه في نافذة جديدة.</a></p>
         </video>
-      ) : youtubeUrl ? (
+      ) : embeddedVideoUrl ? (
         <iframe
           className="lesson-video-embed"
-          src={youtubeUrl}
+          src={embeddedVideoUrl}
           title={title}
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
@@ -187,12 +212,12 @@ function VideoSection({ lesson }) {
         <p className="eyebrow">محتوى مرئي</p>
         <h2>{title}</h2>
         {video?.question && <p>{video.question}</p>}
-        {youtubeUrl && (
+        {embeddedVideoUrl && (
           <a className="media-open-link" href={externalUrl} target="_blank" rel="noopener noreferrer">
-            إذا لم يعمل المشغل، شاهد الفيديو على YouTube
+            إذا لم يعمل المشغل، افتح الفيديو في نافذة جديدة
           </a>
         )}
-        {!selectedUploadedSource && !youtubeUrl && !directVideo && externalUrl && (
+        {!selectedUploadedSource && !embeddedVideoUrl && !directVideo && externalUrl && (
           <a className="media-open-link" href={externalUrl} target="_blank" rel="noopener noreferrer">افتح الفيديو في نافذة جديدة</a>
         )}
         {!selectedSource && <span className="video-note">محتوى الفيديو غير متوفر لهذا الدرس حالياً.</span>}

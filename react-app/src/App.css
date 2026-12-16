@@ -199,9 +199,9 @@
 .objective-list li { display: flex; align-items: flex-start; gap: 10px; padding: 13px; border-radius: 15px; background: #f0f6e8; font-size: 14px; line-height: 1.7; }
 .objective-list li span { display: grid; flex: 0 0 24px; place-items: center; height: 24px; border-radius: 50%; background: #d4e9bf; color: var(--green-deep); font-weight: 900; }
 
-.video-card { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 190px; padding: 22px; background: linear-gradient(135deg, #e8f5fb, #fff8df); }
-.video-illustration { display: grid; flex: 0 0 78px; place-items: center; height: 78px; border-radius: 24px; background: #fff; font-size: 40px; }
-.lesson-video,.lesson-video-embed { flex: 1 1 58%; width: min(100%, 560px); min-width: 0; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #17212b; }
+.video-card { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; min-height: 190px; padding: 22px; background: linear-gradient(135deg, #e8f5fb, #fff8df); }
+.video-illustration { display: grid; width: 78px; height: 78px; place-items: center; border-radius: 24px; background: #fff; font-size: 40px; }
+.lesson-video,.lesson-video-embed { display: block; width: 100%; min-width: 0; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #17212b; }
 .lesson-video { height: auto; }
 .media-source-selector { display: grid; gap: 7px; width: min(100%, 320px); color: #465563; font-size: 13px; font-weight: 800; }
 .media-source-selector select { width: 100%; min-width: 0; min-height: 42px; padding: 8px 10px; border: 1px solid #d9e1d4; border-radius: 11px; background: #fff; color: var(--ink); font: inherit; }
@@ -215,7 +215,7 @@
 .uploaded-game-frame { width:100%; height:min(72vh, 620px); min-height:360px; border:1px solid #dbe3d3; border-radius:16px; background:#fff; }
 .presentation-frame { width:100%; min-height:560px; border:1px solid #dbe3d3; border-radius:16px; background:#fff; }
 .presentation-links { display:flex; flex-wrap:wrap; gap:8px; }
-.video-copy { flex: 1 1 200px; min-width: 0; }
+.video-copy { display: grid; gap: 4px; min-width: 0; }
 .video-card h2,.worksheet-card h2 { margin: 5px 0; font-size: 19px; }
 .video-card p:not(.eyebrow),.worksheet-card p:not(.eyebrow) { color: #5f6e7c; font-size: 13px; line-height: 1.7; }
 .video-note { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; }
