@@ -13,18 +13,50 @@ import {
 } from "../curricula.js";
 import { useCustomLessons } from "../customLessons.js";
 import { getLessonMediaKey, useLessonMedia } from "../lessonMedia.js";
+import "./LessonExperience.css";
 const sections = [
-  { id: "warmup", label: "التهيئة", icon: "🎬" },
-  { id: "objectives", label: "الأهداف", icon: "🎯" },
-  { id: "video", label: "الفيديو", icon: "📺" },
-  { id: "game", label: "اللعبة التفاعلية", icon: "🎮" },
-  { id: "external-game", label: "اللعبة الخارجية", icon: "🌐" },
-  { id: "presentation", label: "عرض تقديمي", icon: "📊" },
-  { id: "assessment", label: "تحقق", icon: "🌟" },
-  { id: "worksheet", label: "الورقة", icon: "📝" },
+  { id: "warmup", label: "التهيئة" },
+  { id: "objectives", label: "الأهداف" },
+  { id: "video", label: "الفيديو" },
+  { id: "game", label: "اللعبة التفاعلية" },
+  { id: "external-game", label: "اللعبة الخارجية" },
+  { id: "presentation", label: "عرض تقديمي" },
+  { id: "assessment", label: "تحقق" },
+  { id: "worksheet", label: "الورقة" },
 ];
 const arabicDigits = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
 const normalize = (value) => String(value ?? "").replace(/[٠-٩]/g, (digit) => arabicDigits[digit]).trim();
+
+function SectionTabIcon({ sectionId }) {
+  const commonProps = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+  };
+
+  switch (sectionId) {
+    case "warmup":
+      return <svg viewBox="0 0 24 24" {...commonProps}><rect x="3" y="5" width="13" height="14" rx="3" /><path d="m16 10 5-3v10l-5-3z" /></svg>;
+    case "objectives":
+      return <svg viewBox="0 0 24 24" {...commonProps}><circle cx="11" cy="12" r="8" /><circle cx="11" cy="12" r="4" /><path d="m14 14 6 6m-2-6 2 2" /></svg>;
+    case "video":
+      return <svg viewBox="0 0 24 24" {...commonProps}><rect x="3" y="4" width="18" height="14" rx="3" /><path d="m10 8 5 3-5 3zM8 21h8m-4-3v3" /></svg>;
+    case "game":
+      return <svg viewBox="0 0 24 24" {...commonProps}><path d="M7 9h10a4 4 0 0 1 3.8 5.2l-.7 2.3a2 2 0 0 1-3.2.9L14 15h-4l-2.9 2.4a2 2 0 0 1-3.2-.9l-.7-2.3A4 4 0 0 1 7 9Z" /><path d="M8 11v4m-2-2h4m6-1h.01M18 14h.01" /></svg>;
+    case "external-game":
+      return <svg viewBox="0 0 24 24" {...commonProps}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>;
+    case "presentation":
+      return <svg viewBox="0 0 24 24" {...commonProps}><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8m-4-4v4m-5-5v-4h3v4m2 0V9h3v7m2 0v-2h2" /></svg>;
+    case "assessment":
+      return <svg viewBox="0 0 24 24" {...commonProps}><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /><path d="m9 12 2 2 4-4" /></svg>;
+    case "worksheet":
+      return <svg viewBox="0 0 24 24" {...commonProps}><path d="M6 3h8l5 5v13H6z" /><path d="M14 3v5h5m-9 4h5m-5 4h5m-5 4h3" /></svg>;
+    default:
+      return null;
+  }
+}
 
 function getLessons(curriculum) {
   if (!curriculum) return [];
@@ -725,11 +757,13 @@ export default function LessonViewer() {
             type="button"
             key={section.id}
             className={activeSection === section.id ? "section-tab is-active" : "section-tab"}
+            data-section={section.id}
             aria-current={activeSection === section.id ? "page" : undefined}
+            aria-pressed={activeSection === section.id}
             onClick={() => setActiveSection(section.id)}
           >
-            <span aria-hidden="true">{section.icon}</span>
-            <span>{section.label}</span>
+            <span className="section-tab-icon" aria-hidden="true"><SectionTabIcon sectionId={section.id} /></span>
+            <span className="section-tab-label">{section.label}</span>
           </button>
         ))}
       </nav>

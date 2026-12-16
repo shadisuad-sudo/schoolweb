@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, Navigate, useParams } from "react-router-dom";
+import grade1Cover from "../assets/grade-1-style.jpg";
+import grade2Cover from "../assets/grade-2-style.jpg";
+import grade3Cover from "../assets/grade-3-style.jpg";
+import grade4Cover from "../assets/grade-4-style.jpg";
+import "./LessonExperience.css";
 import {
   getAvailableGrades,
   getCurriculum,
@@ -75,9 +80,17 @@ const SEMESTERS = [
   { id: "second", title: "الفصل الثاني", icon: "📗" },
 ];
 
+const gradeCovers = {
+  1: grade1Cover,
+  2: grade2Cover,
+  3: grade3Cover,
+  4: grade4Cover,
+};
+
 export default function LessonsPage() {
   const { grade: gradeParam, subject } = useParams();
   const grade = Number(gradeParam);
+  const lessonCover = gradeCovers[grade] || grade1Cover;
   const supportedSubject = subjectOptions.some((option) => option.value === subject);
   const curriculum = supportedSubject ? getCurriculum(grade, subject) : undefined;
   const availableGrades = getAvailableGrades(subject);
@@ -253,11 +266,20 @@ export default function LessonsPage() {
                         <li key={lesson.id} className={completed ? "is-completed" : ""}>
                           <div className="lesson-entry">
                             <Link className="lesson-entry-link" to={lessonPath(lesson.id, grade, subject)}>
+                              <img
+                                className="lesson-entry-image"
+                                src={lessonCover}
+                                alt=""
+                                loading="lazy"
+                              />
+                              <span className="lesson-entry-shade" aria-hidden="true" />
                               <LessonIcon subject={subject} lesson={lesson} index={lessonIndex} />
                               <span className="lesson-entry-title">{lesson.title}</span>
                               <span className="lesson-start-action">
-                                <span>ابدأ</span>
-                                <span aria-hidden="true">←</span>
+                                <span>ابدأ الدرس</span>
+                                <svg viewBox="0 0 20 20" aria-hidden="true">
+                                  <path d="M4 10h11m-4-4 4 4-4 4" />
+                                </svg>
                               </span>
                             </Link>
                             <div className="lesson-progress-row">
