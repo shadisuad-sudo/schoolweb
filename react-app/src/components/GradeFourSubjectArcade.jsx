@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import "./GradeFourSubjectArcade.css";
 import GradeFourDigestionPlatformer from "./GradeFourDigestionPlatformer.jsx";
+import GradeFourArcadeQuest from "./GradeFourArcadeQuest.jsx";
+import GradeFourScienceArcade from "./GradeFourScienceArcade.jsx";
+import { gradeFourArcadeMissions } from "./gradeFourArcadeMissions.js";
 
 function ArcadeFrame({ title, icon, prompt, message, complete, onReset, children }) {
   return (
@@ -1011,9 +1014,15 @@ export default function GradeFourSubjectArcade({ lesson }) {
       return <FoodPreservationGame />;
     case "u1-science-l4":
       return <GradeFourDigestionPlatformer />;
+    case "u1-science-l5":
+    case "u1-science-l6":
+    case "u1-science-l7":
+      return <GradeFourScienceArcade lessonId={lesson.id} />;
     case "u2-science-l2":
       return <CircuitPuzzleGame />;
     default:
-      return null;
+      return gradeFourArcadeMissions[lesson.id]
+        ? <GradeFourArcadeQuest lesson={lesson} mission={gradeFourArcadeMissions[lesson.id]} />
+        : null;
   }
 }
