@@ -22,6 +22,18 @@ const gradeTwoArabicLessonImages = import.meta.glob(
   "../assets/lessons/g2-arabic/*.jpg",
   { eager: true, import: "default" },
 );
+const gradeThreeMathLessonImages = import.meta.glob(
+  "../assets/lessons/g3-math/*.jpg",
+  { eager: true, import: "default" },
+);
+const gradeThreeArabicLessonImages = import.meta.glob(
+  "../assets/lessons/g3-arabic/*.jpg",
+  { eager: true, import: "default" },
+);
+const gradeThreeScienceLessonImages = import.meta.glob(
+  "../assets/lessons/g3-science/*.jpg",
+  { eager: true, import: "default" },
+);
 import {
   getAvailableGrades,
   getCurriculum,
@@ -285,7 +297,13 @@ export default function LessonsPage() {
                             ? gradeTwoMathLessonImages[`../assets/lessons/g2-math/${lesson.id}.jpg`]
                             : grade === 2 && subject === "arabic"
                               ? gradeTwoArabicLessonImages[`../assets/lessons/g2-arabic/${lesson.id}.jpg`]
-                              : undefined;
+                              : grade === 3 && subject === "math"
+                                ? gradeThreeMathLessonImages[`../assets/lessons/g3-math/${lesson.id}.jpg`]
+                                : grade === 3 && subject === "arabic"
+                                  ? gradeThreeArabicLessonImages[`../assets/lessons/g3-arabic/${lesson.id}.jpg`]
+                                  : grade === 3 && subject === "science"
+                                    ? gradeThreeScienceLessonImages[`../assets/lessons/g3-science/${lesson.id}.jpg`]
+                                    : undefined;
                       return (
                         <li key={lesson.id} className={completed ? "is-completed" : ""}>
                           <div className="lesson-entry">
