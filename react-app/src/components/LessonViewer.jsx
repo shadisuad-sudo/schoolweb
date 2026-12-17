@@ -15,6 +15,9 @@ import GradeFourMathArcade from "./GradeFourMathArcade.jsx";
 import GradeFourUnitOneArcade from "./GradeFourUnitOneArcade.jsx";
 import GradeFourUnitTwoArcade from "./GradeFourUnitTwoArcade.jsx";
 import GradeFourSquarePuzzle from "./GradeFourSquarePuzzle.jsx";
+import GradeFourJerusalemArcade from "./GradeFourJerusalemArcade.jsx";
+import GradeFourSubjectArcade from "./GradeFourSubjectArcade.jsx";
+import { gradeFourSubjectArcadeLessons } from "./gradeFourSubjectArcadeLessons.js";
 import {
   curriculaBySubject,
   getAvailableGrades,
@@ -701,6 +704,10 @@ function SectionContent({ active, lesson, subject }) {
     case "new-game":
       return <OrchardMultiplesGame />;
     case "arcade-game":
+      if (lesson.id === "u1-arabic-l2") return <GradeFourJerusalemArcade lesson={lesson} />;
+      if (gradeFourSubjectArcadeLessons[subject]?.includes(lesson.id)) {
+        return <GradeFourSubjectArcade lesson={lesson} />;
+      }
       if (["u1-l2", "u1-l3", "u1-l4", "u1-l5", "u1-l6"].includes(lesson.id)) {
         return <GradeFourUnitOneArcade lesson={lesson} />;
       }
@@ -783,9 +790,14 @@ export default function LessonViewer() {
     || getSafeExternalUrls(lessonWithMedia.externalGameUrls, lessonWithMedia.externalGameUrl).length,
   );
   const hasNewGame = grade === 4 && subject === "math" && lesson.id === "u7-l2";
-  const hasArcadeGame = grade === 4
+  const hasArabicArcade = grade === 4
+    && subject === "arabic"
+    && lesson.id === "u1-arabic-l2";
+  const hasSubjectArcade = grade === 4
+    && Boolean(gradeFourSubjectArcadeLessons[subject]?.includes(lesson.id));
+  const hasArcadeGame = hasArabicArcade || hasSubjectArcade || (grade === 4
     && subject === "math"
-    && lesson.id !== "u7-l2";
+    && lesson.id !== "u7-l2");
   const lessonSections = sections.filter((section) => (
     (section.id !== "game" || hasEmbeddedGame)
     && (section.id !== "new-game" || hasNewGame)
