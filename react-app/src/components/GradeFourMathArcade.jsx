@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import SuccessEffects from "./SuccessEffects.jsx";
+import GradeFourArcadeQuest from "./GradeFourArcadeQuest.jsx";
+import { gradeFourArcadeMissions } from "./gradeFourArcadeMissions.js";
 import "./GradeFourMathArcade.css";
 
 const missions = {
@@ -98,6 +100,11 @@ export default function GradeFourMathArcade({ lesson }) {
   const palette = `g4-arcade-theme-${lesson.id.split("-")[0]}`;
   const rightItems = [...pairs].reverse();
   const currentSortIndex = options.findIndex((_, index) => !Object.hasOwn(sorted, index));
+  const plannedMission = gradeFourArcadeMissions[lesson.id];
+
+  if (plannedMission) {
+    return <GradeFourArcadeQuest lesson={lesson} mission={plannedMission} />;
+  }
 
   function startGame() {
     setPhase("playing");
