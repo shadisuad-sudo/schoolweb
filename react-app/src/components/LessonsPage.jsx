@@ -10,6 +10,10 @@ const gradeOneMathLessonImages = import.meta.glob(
   "../assets/lessons/g1-math/*.png",
   { eager: true, import: "default" },
 );
+const gradeOneArabicLessonImages = import.meta.glob(
+  "../assets/lessons/g1-arabic/*.png",
+  { eager: true, import: "default" },
+);
 import {
   getAvailableGrades,
   getCurriculum,
@@ -267,7 +271,9 @@ export default function LessonsPage() {
                       const progress = completed ? 100 : 0;
                       const lessonImage = grade === 1 && subject === "math"
                         ? gradeOneMathLessonImages[`../assets/lessons/g1-math/${lesson.id}.png`]
-                        : undefined;
+                        : grade === 1 && subject === "arabic"
+                          ? gradeOneArabicLessonImages[`../assets/lessons/g1-arabic/${lesson.id}.png`]
+                          : undefined;
                       return (
                         <li key={lesson.id} className={completed ? "is-completed" : ""}>
                           <div className="lesson-entry">
