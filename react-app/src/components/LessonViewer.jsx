@@ -3,6 +3,18 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import GameEngine from "./GameEngine.jsx";
 import WarmupSection from "./WarmupSection.jsx";
+import OrchardMultiplesGame from "./OrchardMultiplesGame.jsx";
+import EvenNumbersArcade from "./EvenNumbersArcade.jsx";
+import DivisibilityThreeMazeGame from "./DivisibilityThreeMazeGame.jsx";
+import {
+  DivisibilityFiveSortingGame,
+  DivisibilityReviewDetectiveGame,
+  DivisibilitySixCircuitGame,
+} from "./DivisibilityUnitGames.jsx";
+import GradeFourMathArcade from "./GradeFourMathArcade.jsx";
+import GradeFourUnitOneArcade from "./GradeFourUnitOneArcade.jsx";
+import GradeFourUnitTwoArcade from "./GradeFourUnitTwoArcade.jsx";
+import GradeFourSquarePuzzle from "./GradeFourSquarePuzzle.jsx";
 import {
   curriculaBySubject,
   getAvailableGrades,
@@ -19,6 +31,8 @@ const sections = [
   { id: "objectives", label: "الأهداف" },
   { id: "video", label: "الفيديو" },
   { id: "game", label: "اللعبة التفاعلية" },
+  { id: "new-game", label: "مغامرة البستان" },
+  { id: "arcade-game", label: "لعبة أركيد" },
   { id: "external-game", label: "اللعبة الخارجية" },
   { id: "presentation", label: "عرض تقديمي" },
   { id: "assessment", label: "تحقق" },
@@ -45,6 +59,10 @@ function SectionTabIcon({ sectionId }) {
       return <svg viewBox="0 0 24 24" {...commonProps}><rect x="3" y="4" width="18" height="14" rx="3" /><path d="m10 8 5 3-5 3zM8 21h8m-4-3v3" /></svg>;
     case "game":
       return <svg viewBox="0 0 24 24" {...commonProps}><path d="M7 9h10a4 4 0 0 1 3.8 5.2l-.7 2.3a2 2 0 0 1-3.2.9L14 15h-4l-2.9 2.4a2 2 0 0 1-3.2-.9l-.7-2.3A4 4 0 0 1 7 9Z" /><path d="M8 11v4m-2-2h4m6-1h.01M18 14h.01" /></svg>;
+    case "new-game":
+      return <svg viewBox="0 0 24 24" {...commonProps}><path d="M20 4c-8.5.2-14 3.8-14 10a5 5 0 0 0 8 4c3.4-2.5 5.5-7.5 6-14Z" /><path d="M5 20c3.2-4.1 6.2-7.1 11-10" /></svg>;
+    case "arcade-game":
+      return <svg viewBox="0 0 24 24" {...commonProps}><path d="M8 3h8l2 4v14H6V7l2-4Z" /><path d="M9 12h6m-5 4h.01m4-.01h.01" /></svg>;
     case "external-game":
       return <svg viewBox="0 0 24 24" {...commonProps}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>;
     case "presentation":
@@ -680,6 +698,22 @@ function SectionContent({ active, lesson, subject }) {
       return <VideoSection lesson={lesson} />;
     case "game":
       return <EmbeddedGameSection lesson={lesson} subject={subject} />;
+    case "new-game":
+      return <OrchardMultiplesGame />;
+    case "arcade-game":
+      if (["u1-l2", "u1-l3", "u1-l4", "u1-l5", "u1-l6"].includes(lesson.id)) {
+        return <GradeFourUnitOneArcade lesson={lesson} />;
+      }
+      if (lesson.id === "u10-l2") return <GradeFourSquarePuzzle lesson={lesson} />;
+      if (["u2-l2", "u2-l3", "u2-l4", "u2-l5", "u2-l6", "u2-l7"].includes(lesson.id)) {
+        return <GradeFourUnitTwoArcade lesson={lesson} />;
+      }
+      if (lesson.id === "u7-l3") return <EvenNumbersArcade />;
+      if (lesson.id === "u7-l4") return <DivisibilityThreeMazeGame />;
+      if (lesson.id === "u7-l5") return <DivisibilitySixCircuitGame />;
+      if (lesson.id === "u7-l6") return <DivisibilityFiveSortingGame />;
+      if (lesson.id === "u7-l7") return <DivisibilityReviewDetectiveGame />;
+      return <GradeFourMathArcade lesson={lesson} />;
     case "external-game":
       return <ExternalGameSection lesson={lesson} />;
     case "presentation":
@@ -748,8 +782,14 @@ export default function LessonViewer() {
     getSafeGameFileUrl(lessonWithMedia.gameFileUrl)
     || getSafeExternalUrls(lessonWithMedia.externalGameUrls, lessonWithMedia.externalGameUrl).length,
   );
+  const hasNewGame = grade === 4 && subject === "math" && lesson.id === "u7-l2";
+  const hasArcadeGame = grade === 4
+    && subject === "math"
+    && lesson.id !== "u7-l2";
   const lessonSections = sections.filter((section) => (
     (section.id !== "game" || hasEmbeddedGame)
+    && (section.id !== "new-game" || hasNewGame)
+    && (section.id !== "arcade-game" || hasArcadeGame)
     && (section.id !== "external-game" || hasExternalGame)
     && (section.id !== "presentation" || getSafePresentationUrls(lessonWithMedia.presentationUrls, lessonWithMedia.presentationUrl).length)
   ));

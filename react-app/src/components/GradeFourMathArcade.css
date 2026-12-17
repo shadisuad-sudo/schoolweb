@@ -1,0 +1,357 @@
+.g4-arcade {
+  --arcade-accent: #32735d;
+  --arcade-accent-deep: #285d4d;
+  --arcade-wash: #f3faed;
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 28px);
+  overflow: hidden;
+  border: 1px solid #dce5d8;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--arcade-accent) 10%, transparent), transparent 30%),
+    linear-gradient(150deg, #fcfff8, #fffdf6 58%, #f3faff);
+  box-shadow: 0 22px 58px rgba(43, 82, 61, .13);
+  color: #293a3e;
+}
+
+.g4-arcade-theme-u1 { --arcade-accent: #397f8a; --arcade-accent-deep: #27616c; --arcade-wash: #eaf8fa; }
+.g4-arcade-theme-u2 { --arcade-accent: #a26d37; --arcade-accent-deep: #79512b; --arcade-wash: #fff4e4; }
+.g4-arcade-theme-u3,
+.g4-arcade-theme-u8 { --arcade-accent: #596bb2; --arcade-accent-deep: #3e4c8f; --arcade-wash: #eff0ff; }
+.g4-arcade-theme-u4,
+.g4-arcade-theme-u9 { --arcade-accent: #a94d76; --arcade-accent-deep: #783551; --arcade-wash: #fff0f6; }
+.g4-arcade-theme-u5,
+.g4-arcade-theme-u10 { --arcade-accent: #41816c; --arcade-accent-deep: #2e5e4d; --arcade-wash: #eef9f1; }
+.g4-arcade-theme-u6 { --arcade-accent: #5584a5; --arcade-accent-deep: #3d627e; --arcade-wash: #edf7ff; }
+.g4-arcade-theme-u11 { --arcade-accent: #8561a4; --arcade-accent-deep: #63457d; --arcade-wash: #f7efff; }
+
+.g4-arcade-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.g4-arcade-kicker {
+  margin: 0;
+  color: var(--arcade-accent);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.g4-arcade-header h2 {
+  margin: 4px 0 6px;
+  color: var(--arcade-accent-deep);
+  font-size: clamp(23px, 4vw, 35px);
+  line-height: 1.3;
+}
+
+.g4-arcade-header > div > p:last-child {
+  margin: 0;
+  color: #65756a;
+  line-height: 1.7;
+}
+
+.g4-arcade-icon {
+  display: grid;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--arcade-accent) 22%, white);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff, var(--arcade-wash));
+  box-shadow: 0 7px 17px rgba(77, 91, 61, .12);
+  font-size: 27px;
+}
+
+.g4-arcade-intro,
+.g4-arcade-won {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 205px;
+  padding: clamp(18px, 4vw, 32px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--arcade-accent) 20%, white);
+  border-radius: 22px;
+  background: linear-gradient(140deg, #fff, var(--arcade-wash));
+}
+
+.g4-arcade-intro > span,
+.g4-arcade-won > span {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 1px solid #eadfb9;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff, #fff1cd);
+  box-shadow: 0 8px 18px rgba(122, 102, 52, .12);
+  font-size: 37px;
+}
+
+.g4-arcade-intro h3,
+.g4-arcade-won h3 {
+  margin: 5px 0 8px;
+  color: var(--arcade-accent-deep);
+  font-size: clamp(19px, 3vw, 25px);
+}
+
+.g4-arcade-intro > div > p:not(.g4-arcade-kicker),
+.g4-arcade-won > p:not(.g4-arcade-kicker) {
+  margin: 0;
+  color: #64736a;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.g4-arcade-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--arcade-accent), var(--arcade-accent-deep));
+  box-shadow: 0 7px 16px color-mix(in srgb, var(--arcade-accent) 24%, transparent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.g4-arcade-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--arcade-accent) 32%, transparent);
+}
+
+.g4-arcade-button:focus-visible,
+.g4-arcade-choice:focus-visible,
+.g4-arcade-card:focus-visible,
+.g4-arcade-keypad input:focus-visible {
+  outline: 3px solid #e7b94f;
+  outline-offset: 3px;
+}
+
+.g4-arcade-button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.g4-arcade-intro .g4-arcade-button,
+.g4-arcade-won .g4-arcade-button {
+  margin-top: 14px;
+}
+
+.g4-arcade-board {
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid color-mix(in srgb, var(--arcade-accent) 18%, white);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff, var(--arcade-wash));
+}
+
+.g4-arcade-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 13px;
+  color: var(--arcade-accent-deep);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.g4-arcade-progress > span:nth-child(2) { color: #75816d; }
+
+.g4-arcade-progress > div {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6ecdf;
+}
+
+.g4-arcade-progress > div > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--arcade-accent) 55%, white), var(--arcade-accent));
+  transition: width .3s ease;
+}
+
+.g4-arcade-question {
+  margin: 0 0 16px;
+  padding: 15px;
+  border: 1px dashed color-mix(in srgb, var(--arcade-accent) 45%, white);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .76);
+  color: #35423c;
+  font-size: clamp(16px, 2.8vw, 21px);
+  font-weight: 900;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.g4-arcade-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.g4-arcade-choice,
+.g4-arcade-card {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #e1e4d7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 0 rgba(92, 96, 65, .08);
+  color: #34433c;
+  font: inherit;
+  font-weight: 900;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.g4-arcade-choice:hover:not(:disabled),
+.g4-arcade-card:hover:not(:disabled) {
+  border-color: var(--arcade-accent);
+  background: var(--arcade-wash);
+  transform: translateY(-2px);
+}
+
+.g4-arcade-choice > span { font-size: 21px; }
+
+.g4-arcade-sort-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--arcade-accent) 24%, white);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .8);
+  text-align: center;
+}
+
+.g4-arcade-sort-card > span {
+  color: var(--arcade-accent);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.g4-arcade-sort-card > strong {
+  color: var(--arcade-accent-deep);
+  font-size: clamp(26px, 6vw, 42px);
+}
+
+.g4-arcade-sort-card > p { margin: 0; color: #64736a; }
+.g4-arcade-sort-card > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.g4-arcade-button.is-secondary { background: linear-gradient(135deg, #75828a, #59636b); }
+
+.g4-arcade-match-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.g4-arcade-match-grid > div {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+
+.g4-arcade-match-grid h3 {
+  margin: 0 0 3px;
+  color: var(--arcade-accent-deep);
+  font-size: 13px;
+}
+
+.g4-arcade-card {
+  min-height: 55px;
+  justify-content: flex-start;
+  text-align: start;
+  font-size: 13px;
+}
+
+.g4-arcade-card.is-selected {
+  border-color: var(--arcade-accent);
+  background: var(--arcade-wash);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--arcade-accent) 16%, transparent);
+}
+
+.g4-arcade-card.is-matched {
+  border-color: #80a976;
+  background: #edf8e8;
+  color: #4a7142;
+  cursor: default;
+}
+
+.g4-arcade-card:disabled { opacity: .76; }
+
+.g4-arcade-keypad {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.g4-arcade-keypad .g4-arcade-question { width: 100%; }
+.g4-arcade-keypad label { color: var(--arcade-accent-deep); font-weight: 900; }
+
+.g4-arcade-keypad input {
+  width: min(100%, 340px);
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid color-mix(in srgb, var(--arcade-accent) 35%, white);
+  border-radius: 13px;
+  background: #fff;
+  color: #263c34;
+  font: inherit;
+  font-size: 21px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.g4-arcade-feedback {
+  min-height: 24px;
+  margin: 14px 0 0;
+  color: var(--arcade-accent-deep);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.g4-arcade-won {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.g4-arcade-won > span { margin-bottom: 3px; }
+
+@media (max-width: 620px) {
+  .g4-arcade-intro { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .g4-arcade-match-grid { grid-template-columns: 1fr; }
+  .g4-arcade-choice-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g4-arcade-button,
+  .g4-arcade-choice,
+  .g4-arcade-card,
+  .g4-arcade-progress > div > span { transition: none; }
+}

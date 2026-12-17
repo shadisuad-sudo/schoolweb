@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="720" y1="0" x2="720" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#75C6D0"/>
+      <stop offset=".58" stop-color="#C8E8CF"/>
+      <stop offset="1" stop-color="#F7E5AC"/>
+    </linearGradient>
+    <linearGradient id="farHill" x1="720" y1="125" x2="720" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9CCBA2"/>
+      <stop offset="1" stop-color="#5F9A70"/>
+    </linearGradient>
+    <linearGradient id="nearHill" x1="720" y1="235" x2="720" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FAE69"/>
+      <stop offset="1" stop-color="#347451"/>
+    </linearGradient>
+    <linearGradient id="terrace" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E9D5A2"/>
+      <stop offset="1" stop-color="#B99B68"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#FFF8C5"/>
+      <stop offset="1" stop-color="#F7C85C"/>
+    </radialGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+      <feOffset dy="7"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="appleTree">
+      <path d="M56 116c-3 19-4 36-2 53h21c-3-18-2-34 2-53" fill="#79543A"/>
+      <path d="M65 132 34 106m38 20 29-34" stroke="#79543A" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="65" cy="68" r="44" fill="#347B4E"/>
+      <circle cx="36" cy="82" r="29" fill="#4B9658"/>
+      <circle cx="90" cy="86" r="30" fill="#438C50"/>
+      <circle cx="65" cy="43" r="28" fill="#5BA45F"/>
+      <circle cx="42" cy="64" r="5" fill="#D94E43"/>
+      <circle cx="76" cy="52" r="5" fill="#F2C347"/>
+      <circle cx="91" cy="87" r="5" fill="#D94E43"/>
+      <circle cx="58" cy="91" r="5" fill="#E66B4B"/>
+      <circle cx="28" cy="87" r="4" fill="#F2C347"/>
+    </g>
+    <g id="oliveTree">
+      <path d="M47 88c-2 18-3 34-1 48h16c-2-15-1-30 3-46" fill="#72533A"/>
+      <path d="m55 108-23-21m28 22 23-26" stroke="#72533A" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="54" cy="49" r="35" fill="#4B7950"/>
+      <circle cx="30" cy="61" r="23" fill="#668E56"/>
+      <circle cx="77" cy="64" r="23" fill="#5A8651"/>
+      <circle cx="40" cy="56" r="3" fill="#AFC16D"/>
+      <circle cx="66" cy="39" r="3" fill="#D5C46F"/>
+      <circle cx="75" cy="66" r="3" fill="#B5C875"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v420H0z"/>
+  <circle cx="188" cy="92" r="67" fill="#FFF2AE" opacity=".28"/>
+  <circle cx="188" cy="92" r="43" fill="url(#sun)"/>
+  <path d="M400 87c10-20 41-24 56-8 9-27 53-30 68-3 25-8 52 10 51 35H390c-2-10 2-19 10-24Zm671-30c10-17 35-20 48-6 8-23 45-25 57-3 22-7 44 8 44 28h-157c-2-8 1-15 8-19Z" fill="#FFFDF3" opacity=".66"/>
+  <path d="M0 245c113-56 200-71 317-42 96 24 171-15 276-45 103-29 198-5 279 32 91 42 160 25 258-8 132-45 214-19 310 25v213H0V245Z" fill="url(#farHill)"/>
+  <path d="M0 296c157-51 256-29 359 15 101 43 187 26 286-10 104-38 198-36 309 6 102 39 186 24 287-15 91-35 142-35 199-11v139H0V296Z" fill="#83B96F"/>
+  <path d="M0 345c134-68 258-80 376-48 109 30 180 53 292 21 107-31 187-48 300-8 119 43 190 44 300 3 66-25 119-35 172-25v132H0V345Z" fill="url(#nearHill)"/>
+  <g opacity=".95">
+    <path d="M887 169h61v59h-61z" fill="#F4E8C9"/>
+    <path d="m878 170 40-30 41 30h-81Z" fill="#9C5C48"/>
+    <path d="M962 183h48v46h-48z" fill="#E7D7B3"/>
+    <path d="m955 184 31-23 32 23h-63Z" fill="#B16A4D"/>
+    <path d="M1023 159h74v72h-74z" fill="#F8EBD0"/>
+    <path d="m1012 160 48-36 49 36h-97Z" fill="#965745"/>
+    <path d="M1110 181h55v50h-55z" fill="#E9DAB9"/>
+    <path d="m1103 182 35-26 35 26h-70Z" fill="#A75C49"/>
+    <path d="M1176 147h83v84h-83z" fill="#F4E5C5"/>
+    <path d="m1164 148 53-39 54 39h-107Z" fill="#A35F48"/>
+    <path d="M1272 176h65v55h-65z" fill="#E8D6B0"/>
+    <path d="m1263 177 41-29 42 29h-83Z" fill="#965943"/>
+    <path d="M905 190h10v13h-10zm24 0h10v13h-10zm51 6h9v12h-9zm23 0h9v12h-9zm39-15h11v15h-11zm28 0h11v15h-11zm47 8h10v14h-10zm26 0h10v14h-10zm50-25h12v17h-12zm29 0h12v17h-12zm52 9h11v15h-11zm26 0h11v15h-11z" fill="#8BB7A0"/>
+    <path d="M1062 231v-31h20v31" fill="#9D624B"/>
+  </g>
+  <g fill="none" stroke="url(#terrace)" stroke-width="10" opacity=".78">
+    <path d="M0 287c149-56 248-46 365-8 121 39 197 29 308-3 129-37 204-24 318 17"/>
+    <path d="M0 326c141-58 260-61 384-26 125 35 196 50 315 15 128-38 205-45 326-6 94 30 174 38 269 8"/>
+    <path d="M0 369c157-62 277-68 408-34 110 29 202 63 328 24 131-40 224-57 346-18 126 41 215 49 358-6"/>
+  </g>
+  <g opacity=".9">
+    <use href="#oliveTree" transform="translate(82 222) scale(.65)"/>
+    <use href="#oliveTree" transform="translate(300 244) scale(.58)"/>
+    <use href="#oliveTree" transform="translate(533 211) scale(.72)"/>
+    <use href="#oliveTree" transform="translate(760 241) scale(.59)"/>
+    <use href="#oliveTree" transform="translate(1322 219) scale(.67)"/>
+  </g>
+  <g filter="url(#softShadow)">
+    <use href="#appleTree" transform="translate(74 276) scale(.95)"/>
+    <use href="#appleTree" transform="translate(250 287) scale(.76)"/>
+    <use href="#appleTree" transform="translate(429 269) scale(1.02)"/>
+    <use href="#appleTree" transform="translate(648 293) scale(.76)"/>
+    <use href="#appleTree" transform="translate(844 263) scale(1.03)"/>
+    <use href="#appleTree" transform="translate(1082 287) scale(.82)"/>
+    <use href="#appleTree" transform="translate(1272 264) scale(1.02)"/>
+  </g>
+  <path d="M0 395c152-22 236 8 352 0 108-8 196-24 306-8 132 19 218 28 352 3 138-25 264 21 430-5v35H0v-25Z" fill="#286648" opacity=".82"/>
+  <g fill="#E9D3A4" opacity=".9">
+    <path d="m38 390 30-7 17 10-30 8zm102 14 29-7 18 10-29 8zm224-17 31-8 18 10-31 8zm352 12 30-8 20 11-31 8zm315-18 31-8 18 10-31 8zm270 21 32-8 20 11-32 8z"/>
+  </g>
+  <g fill="#FFF8DC" opacity=".75">
+    <circle cx="254" cy="115" r="3"/><circle cx="738" cy="75" r="3"/>
+    <circle cx="824" cy="128" r="2"/><circle cx="1361" cy="98" r="3"/>
+    <circle cx="611" cy="157" r="2"/><circle cx="312" cy="185" r="2"/>
+  </g>
+</svg>

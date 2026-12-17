@@ -170,6 +170,8 @@
 .app-shell .section-tab[data-section="objectives"] { --tab-accent: #a97924; --tab-soft: #fff7df; }
 .app-shell .section-tab[data-section="video"] { --tab-accent: #397da5; --tab-soft: #eaf5fb; }
 .app-shell .section-tab[data-section="game"] { --tab-accent: #7252a0; --tab-soft: #f2edfa; }
+.app-shell .section-tab[data-section="new-game"] { --tab-accent: #428260; --tab-soft: #eaf7eb; }
+.app-shell .section-tab[data-section="arcade-game"] { --tab-accent: #6554b0; --tab-soft: #f0edff; }
 .app-shell .section-tab[data-section="external-game"] { --tab-accent: #218379; --tab-soft: #e8f7f3; }
 .app-shell .section-tab[data-section="presentation"] { --tab-accent: #557d4c; --tab-soft: #eff6e9; }
 .app-shell .section-tab[data-section="assessment"] { --tab-accent: #ad5276; --tab-soft: #fff0f5; }
