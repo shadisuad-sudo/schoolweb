@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { getCurriculum, gradeOptions, subjectOptions } from "../curricula.js";
 import { hasCustomLessonsFor, useCustomLessons } from "../customLessons.js";
-import homeSchoolyardScene from "../assets/home-schoolyard-scene.jpg";
+import homeHeroSchool from "../assets/home-hero-school.jpg";
 import Character from "./Character.jsx";
 import { GradeIllustration, SubjectIcon } from "./EducationIllustrations.jsx";
 
@@ -93,7 +93,7 @@ export default function HomePage() {
             </motion.p>
           </div>
         </div>
-        <img className="home-hero-art" src={homeSchoolyardScene} alt="" draggable="false" />
+        <img className="home-hero-art" src={homeHeroSchool} alt="" draggable="false" />
       </section>
 
       <section className="home-section" aria-labelledby="selection-heading">
