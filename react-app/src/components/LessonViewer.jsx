@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import GameEngine from "./GameEngine.jsx";
-import WarmupSection from "./WarmupSection.jsx";
 import OrchardMultiplesGame from "./OrchardMultiplesGame.jsx";
 import EvenNumbersArcade from "./EvenNumbersArcade.jsx";
 import DivisibilityThreeMazeGame from "./DivisibilityThreeMazeGame.jsx";
@@ -30,7 +29,6 @@ import { useCustomLessons } from "../customLessons.js";
 import { getLessonMediaKey, useLessonMedia } from "../lessonMedia.js";
 import "./LessonExperience.css";
 const sections = [
-  { id: "warmup", label: "التهيئة" },
   { id: "objectives", label: "الأهداف" },
   { id: "video", label: "الفيديو" },
   { id: "game", label: "اللعبة التفاعلية" },
@@ -54,8 +52,6 @@ function SectionTabIcon({ sectionId }) {
   };
 
   switch (sectionId) {
-    case "warmup":
-      return <svg viewBox="0 0 24 24" {...commonProps}><rect x="3" y="5" width="13" height="14" rx="3" /><path d="m16 10 5-3v10l-5-3z" /></svg>;
     case "objectives":
       return <svg viewBox="0 0 24 24" {...commonProps}><circle cx="11" cy="12" r="8" /><circle cx="11" cy="12" r="4" /><path d="m14 14 6 6m-2-6 2 2" /></svg>;
     case "video":
@@ -681,8 +677,6 @@ function PresentationSection({ lesson }) {
 
 function SectionContent({ active, lesson, subject }) {
   switch (active) {
-    case "warmup":
-      return <WarmupSection lesson={lesson} subject={subject} />;
     case "objectives":
       return (
         <div className="content-card">
@@ -751,7 +745,7 @@ export default function LessonViewer() {
   const grade = availableGrades.includes(gradeParam) ? gradeParam : firstAvailableGrade || 1;
   const curriculum = getCurriculum(grade, subject);
   const subjectName = getSubjectLabel(subject);
-  const [sectionState, setSectionState] = useState({ lessonKey: "", section: "warmup" });
+  const [sectionState, setSectionState] = useState({ lessonKey: "", section: "objectives" });
   const matchingCustomLessons = customLessons.filter((item) => item.grade === grade && item.subject === subject);
   const staticUnits = curriculum ? getUnits(curriculum) : [];
   const staticLessons = getLessons(curriculum);
@@ -805,8 +799,8 @@ export default function LessonViewer() {
     && (section.id !== "external-game" || hasExternalGame)
     && (section.id !== "presentation" || getSafePresentationUrls(lessonWithMedia.presentationUrls, lessonWithMedia.presentationUrl).length)
   ));
-  const requestedSection = sectionState.lessonKey === lessonKey ? sectionState.section : "warmup";
-  const activeSection = lessonSections.some((section) => section.id === requestedSection) ? requestedSection : "warmup";
+  const requestedSection = sectionState.lessonKey === lessonKey ? sectionState.section : "objectives";
+  const activeSection = lessonSections.some((section) => section.id === requestedSection) ? requestedSection : "objectives";
   const setActiveSection = (section) => setSectionState({ lessonKey, section });
   const lessonPath = (id, selectedGrade = grade, selectedSubject = subject) => {
     const subjectQuery = selectedSubject === "math" ? "" : `&subject=${selectedSubject}`;
