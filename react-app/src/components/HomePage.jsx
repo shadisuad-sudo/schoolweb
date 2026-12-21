@@ -8,13 +8,13 @@ import Character from "./Character.jsx";
 import { GradeIllustration, SubjectIcon } from "./EducationIllustrations.jsx";
 
 const teachers = [
-  { name: "الأستاذة بدية دراوشة", role: "معلمة", icon: "📚" },
-  { name: "الأستاذة هبة النادي", role: "معلمة", icon: "🌷" },
-  { name: "الأستاذ أحمد أبو طبو", role: "معلم", icon: "✏️" },
-  { name: "الأستاذ أحمد هويدي", role: "معلم", icon: "🪄" },
+  { name: "أ. بدية دراوشة", icon: "📚" },
+  { name: "أ. هبة النادي", icon: "📚" },
+  { name: "أ. أحمد أبو طبو", icon: "📚" },
+  { name: "أ. أحمد هويدي", icon: "📚" },
 ];
 
-function TeamCard({ name, role, icon, featured = false, index = 0 }) {
+function TeamCard({ name, icon, featured = false, index = 0 }) {
   return (
     <motion.article
       className={`team-card${featured ? " is-featured" : ""}`}
@@ -26,7 +26,6 @@ function TeamCard({ name, role, icon, featured = false, index = 0 }) {
     >
       <span className="team-card-icon" aria-hidden="true">{icon}</span>
       <div className="team-card-copy">
-        <span className="team-card-role">{role}</span>
         <h3>{name}</h3>
       </div>
     </motion.article>
@@ -180,8 +179,7 @@ export default function HomePage() {
           <h2 id="team-heading">فريق العمل</h2>
         </div>
         <TeamCard
-          name="الدكتورة سعاد أحمد قريني"
-          role="مشرفة المرحلة"
+          name="د. سعاد أحمد قريني"
           icon="🌟"
           featured
         />
