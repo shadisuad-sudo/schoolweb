@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: "Noto Sans Arabic", "Tahoma", sans-serif;
+  font-family: "Cairo", "Noto Sans Arabic", "Tahoma", sans-serif;
   color: #233344;
   background: #f5f8ee;
   font-synthesis: none;
@@ -20,6 +20,13 @@
   --card: #fffefa;
   --line: #e7eadf;
   --shadow: 0 10px 24px rgba(62, 84, 42, .08);
+  --primary: #6366f1;
+  --primary-light: #a5f3fc;
+  --accent: #f472b6;
+  --accent-light: #ffedd5;
+  --warning: #f59e0b;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, .05);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, .08);
 }
 
 * { box-sizing: border-box; }
