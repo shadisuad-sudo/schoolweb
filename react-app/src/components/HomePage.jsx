@@ -8,13 +8,13 @@ import Character from "./Character.jsx";
 import { GradeIllustration, SubjectIcon } from "./EducationIllustrations.jsx";
 
 const teachers = [
-  { name: "أ. بدية دراوشة", icon: "📚" },
-  { name: "أ. هبة النادي", icon: "📚" },
-  { name: "أ. أحمد أبو طبو", icon: "📚" },
-  { name: "أ. أحمد هويدي", icon: "📚" },
+  { name: "أ. بدية دراوشة" },
+  { name: "أ. هبة النادي" },
+  { name: "أ. أحمد أبو طبو" },
+  { name: "أ. أحمد هويدي" },
 ];
 
-function TeamCard({ name, icon, featured = false, index = 0 }) {
+function TeamCard({ name, featured = false, index = 0 }) {
   return (
     <motion.article
       className={`team-card${featured ? " is-featured" : ""}`}
@@ -24,7 +24,13 @@ function TeamCard({ name, icon, featured = false, index = 0 }) {
       transition={{ duration: 0.45, delay: index * 0.08 }}
       whileHover={{ scale: 1.05, y: -5 }}
     >
-      <span className="team-card-icon" aria-hidden="true">{icon}</span>
+      {featured && (
+        <span className="team-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path d="m24 3 6.2 12.6 13.9 2-10.1 9.8 2.4 13.8L24 34.7l-12.4 6.5L14 27.4 3.9 17.6l13.9-2z" fill="#e8b52d" stroke="#b68517" strokeLinejoin="round" strokeWidth="1.5" />
+          </svg>
+        </span>
+      )}
       <div className="team-card-copy">
         <h3>{name}</h3>
       </div>
@@ -180,7 +186,6 @@ export default function HomePage() {
         </div>
         <TeamCard
           name="د. سعاد أحمد قريني"
-          icon="🌟"
           featured
         />
         <div className="team-grid">

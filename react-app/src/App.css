@@ -58,13 +58,14 @@
 .team-card.is-featured:hover { border-color: #d3aa2f; box-shadow: 0 14px 34px rgba(163, 132, 34, .32), 0 0 24px rgba(235, 198, 78, .32); animation-name: team-glow-gold-hover; }
 .team-card-icon { display: grid; flex: 0 0 66px; place-items: center; width: 66px; height: 66px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 22px; background: rgba(255, 255, 255, .78); font-size: 34px; box-shadow: 0 5px 15px rgba(71, 91, 51, .1); }
 .team-card.is-featured .team-card-icon { flex-basis: 82px; width: 82px; height: 82px; border-radius: 27px; font-size: 43px; }
+.team-card-icon svg { display: block; width: 70%; height: 70%; }
 .team-card-copy { min-width: 0; }
 .team-card-role { display: inline-block; margin-bottom: 5px; color: #64834d; font-size: 13px; font-weight: 800; }
 .team-card.is-featured .team-card-role { color: #947324; }
 .team-card h3 { margin: 0; color: #2c4132; font-size: clamp(17px, 2vw, 21px); font-weight: 900; line-height: 1.55; overflow-wrap: anywhere; }
 .team-card.is-featured h3 { font-size: clamp(20px, 2.5vw, 25px); }
 .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.team-grid .team-card { flex-direction: column; align-items: flex-start; gap: 12px; min-height: 182px; padding: 17px; border-radius: 22px; }
+.team-grid .team-card { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; min-height: 182px; padding: 17px; border-radius: 22px; }
 .team-grid .team-card-icon { flex-basis: 54px; width: 54px; height: 54px; border-radius: 18px; font-size: 28px; }
 .team-grid .team-card h3 { font-size: 17px; }
 @keyframes team-glow {
