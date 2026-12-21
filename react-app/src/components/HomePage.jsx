@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { getCurriculum, gradeOptions, subjectOptions } from "../curricula.js";
 import { hasCustomLessonsFor, useCustomLessons } from "../customLessons.js";
-import homeHeroSchool from "../assets/home-hero-school.jpg";
+import homeHeroSchool from "../assets/home-hero-school.png";
 import Character from "./Character.jsx";
 import { GradeIllustration, SubjectIcon } from "./EducationIllustrations.jsx";
 
